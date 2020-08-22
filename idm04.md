@@ -18,7 +18,7 @@
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Instalación del servidor Red Hat IDM</strong>
+<br><strong>- Creación de un usuario vía GUI</strong>
 <br><strong>- Instalación de Red Hat IDM</strong>
 <br><strong>- Desinstalación de Red Hat IDM</strong>
 <br><strong>- Instalación de Red Hat IDM avanzada</strong>
@@ -27,11 +27,10 @@
 
 <strong>Requisitos:</strong>
 <br><strong>- Sistema IDM instalado</strong>
-<strong>## Instalación del servidor Red Hat IDM</strong>
 
-El proceso de instalación inicia con la habilitación de los repositorios de sistema operativo `rhel-8-for-x86_64-baseos-rpms` y `rhel-8-for-x86_64-appstream-rpms` con los comandos:
+<br><strong>##- Creación de un usuario vía GUI</strong>
 
-`# subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms`
+El proceso de creación de un usuario inicia con el logueo a la pagina de gestión `https://idm.domain01.net`
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm401.png?raw=true" alt="IDM logo"></p>
 
-`# subscription-manager repos --enable=rhel-8-for-x86_64-appstream-rpms`
 
