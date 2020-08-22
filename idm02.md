@@ -139,15 +139,16 @@ El proceso de desinstalación permite recuperar el sistema operativo para su uso
 
 `# ipa-server-install --uninstall`
 
+Posterior la desinstalación, se recomienda reiniciar el sistema para depurar cualquier información en memoria del sistema anterior.
+
+`# init 6`
 
 
+<strong>## Instalación del servidor Red Hat IDM avanzada</strong>
 
-Ahora podemos configurar el servicio con el siguiente comando con parámetros avanzando, donde se deberá customizar según los requerimientos de cada organización
+Conociendo el proceso de instalación, podemos simplificarlo con parámetros avanzados desde la misma instalación, por ejemplo instalemos el sistema con la siguiente linea de comandos analizando las mejoras propuestas por el instructor
 
-
-
-
-`# ipa-server-install --realm=DOMAIN01.NET --domain=domain01.net --ds-password=Passw0rd$ --admin-password=Passw0rd$ --hostname=idm.domain01.net --ip-address=192.168.0.171 --setup-dns --forwarder 192.168.0.120 --reverse-zone=0.168.192.in-addr.arpa --allow-zone-overlap`
+`# ipa-server-install --realm=DOMAIN01.NET --domain=domain01.net --ds-password=Passw0rd$ --admin-password=Passw0rd$ --hostname=idm.domain01.net --ip-address=192.168.0.171 --setup-dns --forwarder 192.168.0.120 --reverse-zone=0.168.192.in-addr.arpa --idstart=60000 --idmax=10000000 --allow-zone-overlap`
 
 
 
