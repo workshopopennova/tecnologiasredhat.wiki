@@ -19,6 +19,8 @@
 <br><strong>- Instalación del servidor Red Hat IDM</strong>
 <br><strong>- Instalación de Red Hat IDM</strong>
 <br><strong>- Desinstalación de Red Hat IDM</strong>
+<br><strong>- Instalación de Red Hat IDM avanzada</strong>
+
 </p>
 
 <strong>Requisitos:</strong>
