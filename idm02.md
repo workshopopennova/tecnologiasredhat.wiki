@@ -101,17 +101,18 @@ Para configurar el sistema usamos el tool `ipa-server-install` el cual realiza l
 `# ipa-server-install`
 
 En caso el dominio ya exista en la red o internet, el instalador nos mostrara la alerta y no permitirá configurar el sistema, en caso se de el error debemos indicarle al sistema que fuerce la configuración a pesar de existir un dominio similar
+
 `# ipa-server-install  --allow-zone-overlap`
 
-Debemos responder las preguntas de instalar con la siguiente configuracion sugerida
+Debemos responder las preguntas de instalar con la siguiente configuración sugerida
 <br>Do you want to configure integrated DNS (BIND)?: <strong>yes</strong>
 <br>Server host name: <strong>idm.domain01.net</strong>
 <br>Please confirm the domain name: <strong>domain01.net</strong>
 <br>Please provide a realm name: <strong>DOMAIN01.NET</strong>
-<br>Directory Manager password: <strong>********</strong>
-<br>Password (confirm): <strong>********</strong>
-<br>IPA admin password: <strong>********</strong>
-<br>Password (confirm): <strong>********</strong>
+<br>Directory Manager password: <strong>Passw0rd$</strong>
+<br>Password (confirm): <strong>Passw0rd$</strong>
+<br>IPA admin password: <strong>Passw0rd$</strong>
+<br>Password (confirm): <strong>Passw0rd$</strong>
 <br>Do you want to configure DNS forwarders?: <strong>no</strong>
 <br>Do you want to search for missing reverse zones?: <strong>no</strong>
 <br>Do you want to configure chrony with NTP server or pool address?: <strong>no</strong>
