@@ -18,7 +18,7 @@
 <strong>Laboratorios:</strong>
 <br><strong>- Instalación del servidor Red Hat IDM</strong>
 <br><strong>- Instalación de Red Hat IDM</strong>
-<br><strong>- Instalación de Red Hat IDM</strong>
+<br><strong>- Desinstalación de Red Hat IDM</strong>
 </p>
 
 <strong>Requisitos:</strong>
@@ -133,10 +133,19 @@ Con la instalación del sistema se debe también aperturar los servicios a trav�
 
 Ahora podemos examinar la plataforma ingresando a la ruta `https://idm.domain01.net`, de ser necesario agregar `192.168.0.171 idm.domain01.net` al archivo hosts de su estación de trabajo.
 
+<strong>## Desinstalación del servidor Red Hat IDM</strong>
+
+El proceso de desinstalación permite recuperar el sistema operativo para su uso en otras aplicaciones, para detener los servicios y desinstalarlos del sistema se debe usar el comando:
+
+`# ipa-server-install --uninstall`
+
 
 
 
 Ahora podemos configurar el servicio con el siguiente comando con parámetros avanzando, donde se deberá customizar según los requerimientos de cada organización
+
+
+
 
 `# ipa-server-install --realm=DOMAIN01.NET --domain=domain01.net --ds-password=Passw0rd$ --admin-password=Passw0rd$ --hostname=idm.domain01.net --ip-address=192.168.0.171 --setup-dns --forwarder 192.168.0.120 --reverse-zone=0.168.192.in-addr.arpa --allow-zone-overlap`
 
