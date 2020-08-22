@@ -21,7 +21,7 @@
 <br><strong>- Instalación de Red Hat IDM</strong>
 </p>
 
-<strong>Instalación del servidor Red Hat IDM</strong>
+<strong>## Instalación del servidor Red Hat IDM</strong>
 
 El proceso de instalación inicia con la habilitación de los repositorios de sistema operativo `rhel-8-for-x86_64-baseos-rpms` y `rhel-8-for-x86_64-appstream-rpms` con los comandos:
 
@@ -73,15 +73,20 @@ Ahora podemos instalar los modulos de dns y el cliente idm
 <br>`# dnf module install idm:DL1/dns`
 <br>`# dnf module install idm:DL1/client`
 
-## Configuración del servidor Red Hat IDM
+<strong>## Configuración del servidor Red Hat IDM</strong>
 
 Una vez instalado los paquetes necesarios para el servidor Red Hat IDM procedemos a configurar el servicio, para ello primero debemos validar que el servidor cumpla una resolución de nombres básica con el comando `dig`
 
-`# dig +short server.example.com`
+`# dig +short idm.domain10.net
 
 En caso de no contar un registro DNS podemos utilizar el registro local en el archivo `/etc/hosts` para cumplir con el proceso de instalación hasta que el administrador de red cree el registro en el DNS corporativo
 
-`# echo "<IP_LOCAL> idm.opennova.pe" >> /etc/hosts`
+`# echo "192.168.0.200 idm.domain10.net" >> /etc/hosts`
+
+Validamos el nuevo registro
+
+`# cat /etc/hosts`
+
 
 
 
