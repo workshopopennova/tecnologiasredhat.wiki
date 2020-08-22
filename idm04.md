@@ -31,6 +31,18 @@
 <br><strong>##- Creación de un usuario vía GUI</strong>
 
 El proceso de creación de un usuario inicia con el logueo a la pagina de gestión `https://idm.domain01.net`
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm401.png?raw=true" alt="IDM logo"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm401.png?raw=true"></p>
+
+
+En la sección de USUARIOS seleccionamos el botón AGREGAR para crear un nuevo usuario
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm402.png?raw=true"></p>
+
+
+Ingresamos los datos del nuevo usuario
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm403.png?raw=true"></p>
+
+Verificamos que el usuario este creado
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm404.png?raw=true"></p>
+
 
 
