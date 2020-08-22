@@ -162,6 +162,8 @@ De ser necesario, volver a configurar las reglas de firewall
 <br>`# firewall-cmd --permanent --add-service=ntp`
 <br>`# firewall-cmd --reload`
 
+Una vez instalado el sistema debería realizar respaldos de la infraestructura, podría apoyarse en soluciones de respaldo sobre plataforma de virtualización o en los comandos `ipa-backup` e `ipa-restore`
+
 
 
 
