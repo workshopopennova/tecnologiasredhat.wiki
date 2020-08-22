@@ -6,7 +6,7 @@
 </p>
 </h1>
 
-<h3>Red Hat Satellite</h3>
+<h3><a href="wiki/sat">Red Hat Satellite</a></h3>
 
 <h3><a href="wiki/idm">Red Hat Identity Management</a></h3>
 
