@@ -100,6 +100,16 @@ Ahora podemos configurar el servicio con el siguiente comando con parámetros av
 
 `# ipa-server-install --realm=DOMAIN01.NET --domain=domain01.net --ds-password=Passw0rd$ --admin-password=Passw0rd$ --hostname=idm.domain01.net --ip-address=192.168.0.171 --setup-dns --forwarder 192.168.0.120 --reverse-zone=0.168.192.in-addr.arpa --allow-zone-overlap`
 
+Con la instalación del sistema se debe también aperturar los servicios a través del firewall, para ello configuramos las reglas de firewall de acceso
+
+<br>`# firewall-cmd --permanent --add-service=http`
+<br>`# firewall-cmd --permanent --add-service=https`
+<br>`# firewall-cmd --permanent --add-service=ldap`
+<br>`# firewall-cmd --permanent --add-service=ldaps`
+<br>`# firewall-cmd --permanent --add-service=kerberos`
+<br>`# firewall-cmd --permanent --add-service=dns`
+<br>`# firewall-cmd --permanent --add-service=ntp`
+
 
 
 
