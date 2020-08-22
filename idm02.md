@@ -96,9 +96,28 @@ Validamos el nuevo registro
 
 `# cat /etc/hosts`
 
-Ahora podemos configurar el servicio con el siguiente comando con parámetros avanzando, donde se deberá customizar según los requerimientos de cada organización
+Para configurar el sistema usamos el tool `ipa-server-install` el cual realiza las preguntas necesarias para generar la configuracion del sistema
 
-`# ipa-server-install --realm=DOMAIN01.NET --domain=domain01.net --ds-password=Passw0rd$ --admin-password=Passw0rd$ --hostname=idm.domain01.net --ip-address=192.168.0.171 --setup-dns --forwarder 192.168.0.120 --reverse-zone=0.168.192.in-addr.arpa --allow-zone-overlap`
+`# ipa-server-install`
+
+En caso el dominio ya exista en la red o internet, el instalador nos mostrara la alerta y no permitirá configurar el sistema, en caso se de el error debemos indicarle al sistema que fuerce la configuración a pesar de existir un dominio similar
+`# ipa-server-install  --allow-zone-overlap`
+
+Debemos responder las preguntas de instalar con la siguiente configuracion sugerida
+<br>Do you want to configure integrated DNS (BIND)?: <strong>yes</strong>
+<br>Server host name: <strong>idm.domain01.net</strong>
+<br>Please confirm the domain name: <strong>domain01.net</strong>
+<br>Please provide a realm name: <strong>DOMAIN01.NET</strong>
+<br>Directory Manager password: <strong>********</strong>
+<br>Password (confirm): <strong>********</strong>
+<br>IPA admin password: <strong>********</strong>
+<br>Password (confirm): <strong>********</strong>
+<br>Do you want to configure DNS forwarders?: <strong>no</strong>
+<br>Do you want to search for missing reverse zones?: <strong>no</strong>
+<br>Do you want to configure chrony with NTP server or pool address?: <strong>no</strong>
+<br>
+<br>Finalmente se confirman los cambios
+<br>Continue to configure the system with these values?: <strong>yes</strong>
 
 Con la instalación del sistema se debe también aperturar los servicios a través del firewall, para ello configuramos las reglas de firewall de acceso
 
@@ -112,6 +131,14 @@ Con la instalación del sistema se debe también aperturar los servicios a trav�
 <br>`# firewall-cmd --reload`
 
 Ahora podemos examinar la plataforma ingresando a la ruta `https://idm.domain01.net`, de ser necesario agregar `192.168.0.171 idm.domain01.net` al archivo hosts de su estación de trabajo.
+
+
+
+
+Ahora podemos configurar el servicio con el siguiente comando con parámetros avanzando, donde se deberá customizar según los requerimientos de cada organización
+
+`# ipa-server-install --realm=DOMAIN01.NET --domain=domain01.net --ds-password=Passw0rd$ --admin-password=Passw0rd$ --hostname=idm.domain01.net --ip-address=192.168.0.171 --setup-dns --forwarder 192.168.0.120 --reverse-zone=0.168.192.in-addr.arpa --allow-zone-overlap`
+
 
 
 
