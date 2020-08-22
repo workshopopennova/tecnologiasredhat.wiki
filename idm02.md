@@ -96,7 +96,8 @@ Validamos el nuevo registro
 
 `# cat /etc/hosts`
 
-Ahora podemos configurar el servicio
+Ahora podemos configurar el servicio con el siguiente comando con parámetros avanzando, donde se deberá customizar según los requerimientos de cada organización
+
 `# ipa-server-install --realm=DOMAIN01.NET --domain=domain01.net --ds-password=Passw0rd$ --admin-password=Passw0rd$ --hostname=idm.domain01.net --ip-address=192.168.0.171 --setup-dns --forwarder 192.168.0.120 --reverse-zone=0.168.192.in-addr.arpa --allow-zone-overlap`
 
 
