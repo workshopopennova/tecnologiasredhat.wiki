@@ -33,8 +33,11 @@
 | nano | Es un editor de texto para sistemas Unix basado en curses. |
 
 
-# Editando archivos con vi-vim (Teoria)
+# Editando archivos con Vi-Vim (Teoria)
+Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basico:
 ![Vi-Vim2](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel005.png)
+
+# Atajos para Vim (Teoria)
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
