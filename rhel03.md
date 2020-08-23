@@ -20,34 +20,18 @@
 * Manejo de vi,vim,nano para edición de archivos de configuración y conocer atajos para trabajar de forma eficiente.
 
 
-# Sistema de archivos linux conceptos (Teoría - Quiz)
+# Utilizando editores de texto y atajos. (Teoría - practica)
 
-![Linux FS](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel001.png)
+![Vi-Vim](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel004.png)
 
 **El siguiente cuadro referencial indica en resumen la función de cada directorio del sistema de archivos linux**
 
-| Directorio | Descripción |
+| Editores | Descripción |
 | --- | --- |
-| / | Jerarquía Principal, conocida como raíz |
-| /bin | Binarios y/o programas y/o ejecutables de usuarios regulares |
-| /boot | Ejecutables, drivers, archivos de configuración de arranque |
-| /dev | Dispositivos físicos y lógicos |
-| /etc | Archivos de configuración del sistema operativo |
-| /home | Espacio de trabajo de usuarios regulares |
-| /lib | Librerías 32 bits |
-| /lib64 | Librerías 64 bits |
-| /mnt | Directorio sugerido para montar recursos de tipo NAS como cliente |
-| /opt | Directorio sugerido para instalación de software de terceros |
-| /run | Directorio de datos relevantes de procesos en ejecución (se destruye y recrea al reinicio) |
-| /usr | Jerarquía secundaria, destinada a usuarios |
-| /root | Espacio de trabajo del usuario root |
-| /sbin | Binarios y/o programas y/o ejecutables de super usuario |
-| /srv | Data para servicios provistas por el sistema |
-| /media | Montaje para dispositivos como usb, cdrom, dvd |
-| /sys | Directorio de archivos virtual, exporta información sobre dispositivos y sus controladoras |
-| /tmp | Archivos temporales |
-| /proc | Directorio de archivos virtual, documenta el kernel y estado de procesos como archivos de texto |
-| /var | Archivos Variables |
+| vi | Significa Visual. Es un editor de texto que es un primer intento de un editor de texto visual. |
+| vim | Son las siglas de Vi IMproved. Es una implementación del estándar Vi con muchas adiciones. Es la implementación del estándar más utilizada. |
+| nano | Es un editor de texto para sistemas Unix basado en curses. |
+
 
 # Describiendo el sistema de archivos linux conceptos (Test)
 1. ¿Que directorio contiene información sobre dispositivos lógicos?
