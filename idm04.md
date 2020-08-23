@@ -107,12 +107,15 @@ Finalmente aceptamos los cambios
 <h3><br><strong>## Creación de un grupo de usuarios vía CLI</strong></h3>
 
 El proceso de creación de un grupo se realiza con los siguientes comandos
+
 `# ipa group-add redes --desc="Administradores de Red"`
 
 Para agregar uno o mas usuarios al grupo usamos
+
 `# ipa group-add-member redes --users=luis.fernandez --users=pedro.benitez`
 
 Para remover uno o mas usuarios al grupo usamos
+
 `# ipa group-remove-member redes --users=luis.fernandez --users=pedro.benitez`
 
 
