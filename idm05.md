@@ -117,11 +117,30 @@ Verificamos el comportamiento del servicio de correo en el log
 El mismo servidor IDM puede configurar diferentes dominios, estos dominios se dividen en zonas y se recomienda ademas de crear la zona de resolución directa también la inversa, para ellos ingresamos a la sección de Servicios de Red y Zonas DNS
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm511.png?raw=true"></p>
 
+Agregamos una zona nueva
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm512.png?raw=true"></p>
 
+Registramos la zona directa nueva
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm513.png?raw=true"></p>
 
+Agregamos una zona nueva
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm514.png?raw=true"></p>
 
+Registramos la zona inversa nueva
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm515.png?raw=true"></p>
 
+Ingresamos a la zona nueva
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm516.png?raw=true"></p>
 
+Agregamos un nuevo registro DNS
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm517.png?raw=true"></p>
+
+Ingresamos los datos del registro
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm518.png?raw=true"></p>
+
+Validamos el nuevo registro
+<br>`# dig +short client.example.com`
+<br>`# nslookup client.example.com`
 
 
 
