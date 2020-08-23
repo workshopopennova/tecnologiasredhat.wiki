@@ -1,13 +1,13 @@
-<h1>Creación de registros en el DNS de IDM</h1>
+<h1>Definición de reglas de acceso</h1>
 
 <p>
 <strong>Meta:</strong>
-<br>Administrar el servicio DNS en el IDM.
+<br>Administrar los permisos a los sistemas a través de reglas de acceso a recursos.
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Crear registros DNS
-<br>- Integrar la plataforma a un DNS externo
+<br>- Crear reglas de acceso
+<br>- Aplicar reglas de acceso
 </p>
 <p>
 <strong>Secciones:</strong>
@@ -16,8 +16,8 @@
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Configurar forwarders</strong>
-<br><strong>- Creación de registros DNS</strong>
+<br><strong>- Crear reglas sudo</strong>
+<br><strong>- Crear grupos de reglas sudo</strong>
 <br><strong>- Configurar registros especiales</strong>
 <br><strong>- Configurar zonas DNS</strong>
 </p>
@@ -25,7 +25,7 @@
 <strong>Requisitos:</strong>
 <br><strong>- Sistema IDM instalado</strong>
 
-<h3><br><strong>## Configurar forwarders</strong></h3>
+<h3><br><strong>## Crear reglas sudo</strong></h3>
 
 La resolución de DNS se realiza a través del servidor IDM pero solo dentro de nuestro dominio registrado, existen registros DNS de acceso externo publico que deben ser resueltos, en este caso se requiere enviar estas peticiones a un servidor externo, aquí es importante la configuración de forwarders, para iniciar este procedimiento nos logueamos en la plataforma
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm501.png?raw=true"></p>
