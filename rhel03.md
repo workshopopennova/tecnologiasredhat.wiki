@@ -97,7 +97,7 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 | / | Buscar una palabra dentro de un archivo.|
 | :set nu | Poner numeración a las lineas en un archivo.|
 | :set nonu | Quitar numeración a las lineas en un archivo.|
-| :<numero de linea> | Ir a una linea especifica.|
+| :\<numero_de _linea\> | Ir a una linea especifica.|
 | ciw,caw | Cambiar una palabra.|
 | cc,c$,C | Reemplazar una linea.|
 | r | Reemplazar un carácter.|
