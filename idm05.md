@@ -16,7 +16,7 @@
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Creación de un usuario vía GUI</strong>
+<br><strong>- Configurar forwarders</strong>
 <br><strong>- Creación de un usuario vía CLI</strong>
 <br><strong>- Creación de un grupo de usuarios vía GUI</strong>
 <br><strong>- Creación de un grupo de usuarios vía CLI</strong>
@@ -28,18 +28,16 @@
 <strong>Requisitos:</strong>
 <br><strong>- Sistema IDM instalado</strong>
 
-<h3><br><strong>## Creación de un usuario vía GUI</strong></h3>
+<h3><br><strong>## Configurar forwarders</strong></h3>
 
-El proceso de creación de un usuario inicia con el logueo a la pagina de gestión `https://idm.domain01.net`
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm401.png?raw=true"></p>
+La resolución de DNS se realiza a través del servidor IDM pero solo dentro de nuestro dominio registrado, existen registros DNS de acceso externo publico que deben ser resueltos, en este caso se requiere enviar estas peticiones a un servidor externo, aquí es importante la configuración de forwarders, para iniciar este procedimiento nos logueamos en la plataforma
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm501.png?raw=true"></p>
+
+Ingresamos a la seccion de Servicios de Red y la configuración DNS
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm502.png?raw=true"></p>
 
 
-En la sección de USUARIOS seleccionamos el botón AGREGAR para crear un nuevo usuario
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm402.png?raw=true"></p>
 
-
-Ingresamos los datos del nuevo usuario
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm403.png?raw=true"></p>
 
 Verificamos que el usuario este creado
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm404.png?raw=true"></p>
