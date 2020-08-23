@@ -81,6 +81,16 @@ Le damos click al botón AGREGAR
 Ingresamos los datos del registro MX
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm510.png?raw=true"></p>
 
+Para validar la resolución del registro de correo usamos
+<br>`# nslookup`
+<br>`# > set q=mx`
+<br>`# > domain01.net`
+
+También podemos usar
+<br>`# dig domain01.net MX`
+
+
+
 
 
 
