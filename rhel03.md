@@ -55,6 +55,14 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 
 # Atajos para Vim (Teoria)
 
+**Atajos de Edición**
+| Key | Descripción |
+| --- | --- |
+| i | Cambie al modo de inserción y comience a insertar antes de la posición actual del cursor.|
+| I | Mueva el cursor al inicio de la línea actual y cambie al modo de inserción.|
+| a | Cambie al modo de inserción y comience a insertar después de la posición actual del cursor.|
+| A | Mueva el cursor al final de la línea actual y cambie al modo de inserción.|
+
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
