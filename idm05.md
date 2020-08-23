@@ -148,6 +148,8 @@ Podemos ejecutar el mismo procedimiento con la linea de comandos
 <br>`# client.opennovalabs.net.`
 <br>`# dig +short client.opennovalabs.net`
 
+<p><strong>Usando lo aprendido cree un dominio minombre.net con registros para 100 servidores</strong></p>
+
 
 
 
