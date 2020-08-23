@@ -169,12 +169,32 @@ SyslogFacility AUTHPRIV
 #MaxSessions 10
 
 #PubkeyAuthentication yes
-**:set nu**
+:set nu
 ```
 
-2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
+2. Modificar la directiva de #LoginGraceTime 2m yes a LoginGraceTime 5m  utilizando la función de buscar (/), luego edite y grabe sin salir del archivo.
 ```
 [root@nova ~]# fdisk /dev/nvme0n2 
+ ...
+ 37 #LoginGraceTime 2m
+ 38 #PermitRootLogin yes
+ 39 #StrictModes yes
+ 40 #MaxAuthTries 6
+ 41 #MaxSessions 10
+ 42
+ 43 #PubkeyAuthentication yes
+/LoginGraceTime       
+```
+Modificar como sigue:
+```
+ 37 LoginGraceTime 5m
+ 38 #PermitRootLogin yes
+ 39 #StrictModes yes
+ 40 #MaxAuthTries 6
+ 41 #MaxSessions 10
+ 42
+ 43 #PubkeyAuthentication yes
+/LoginGraceTime       
 ```
 3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
 ```
