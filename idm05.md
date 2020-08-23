@@ -151,6 +151,7 @@ Podemos ejecutar el mismo procedimiento con la linea de comandos
 
 <strong>RETO: Usando lo aprendido cree un dominio `minombre.net` con registros reservados para 100 servidores, intente automatizar el proceso</strong>
 
+<p><br><a href="idm">volver</a></p>
 
 
 
