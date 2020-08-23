@@ -114,19 +114,62 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 
 
 # Laboratorio: Editando archivos de configuración utilizando atajos.
-
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
-1. Editar el archivo ssh_config_template ubicado en el home del usuario root
-2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
-3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
-4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
-5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
+1. Editar el archivo sshd_config_template ubicado en el home del usuario root, entre al archive y coloque el modo de numeración de linea.
+2. Modificar la directiva de #LoginGraceTime 2m yes a LoginGraceTime 5m  utilizando la función de buscar (/), luego edite y grabe sin salir del archivo.
+3. Modificar la directiva #ListenAddress 0.0.0.0 a ListenAddress <ipv4_asignada> utilizando el modo de ejecución :%s/\<old\>/\<new\>/g
+4. Copiar las primeras 10 lineas del archivo sshd_config_template y pegarlas al final del archivo.
+5. Grabar los cambios en un nuevo archivo que se llame sshd_config_template_final.
 
 Solución:
 
-1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
+1. Editar el archivo sshd_config_template ubicado en el home del usuario root, entre al archive y coloque el modo de numeración de linea.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# vim sshd_config
+#       $OpenBSD: sshd_config,v 1.100 2016/08/15 12:32:04 naddy Exp $
+
+# This is the sshd server system-wide configuration file.  See
+# sshd_config(5) for more information.
+
+# This sshd was compiled with PATH=/usr/local/bin:/usr/bin
+
+# The strategy used for options in the default sshd_config shipped with
+# OpenSSH is to specify options with their default value where
+# possible, but leave them commented.  Uncommented options override the
+# default value.
+
+# If you want to change the port on a SELinux system, you have to tell
+# SELinux about this change.
+# semanage port -a -t ssh_port_t -p tcp #PORTNUMBER
+#
+#Port 22
+#AddressFamily any
+#ListenAddress 0.0.0.0
+#ListenAddress ::
+
+HostKey /etc/ssh/ssh_host_rsa_key
+#HostKey /etc/ssh/ssh_host_dsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+# Ciphers and keying
+#RekeyLimit default none
+
+# Logging
+#SyslogFacility AUTH
+SyslogFacility AUTHPRIV
+#LogLevel INFO
+
+# Authentication:
+
+#LoginGraceTime 2m
+#PermitRootLogin yes
+#StrictModes yes
+#MaxAuthTries 6
+#MaxSessions 10
+
+#PubkeyAuthentication yes
+**:set nu**
 ```
 
 2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
