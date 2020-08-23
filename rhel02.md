@@ -136,22 +136,71 @@ Solución:
 
 1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# ls -l /dev/sda*
+brw-rw----. 1 root disk 8, 0 Aug 23 13:39 /dev/sda
+brw-rw----. 1 root disk 8, 1 Aug 23 13:39 /dev/sda1
+brw-rw----. 1 root disk 8, 2 Aug 23 13:39 /dev/sda2 
 ```
 
 2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# ls -l  /etc/ssh/sshd_config
+-rw-------. 1 root root 4120 Aug  7 02:25 /etc/ssh/sshd_config 
 ```
 3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# ls -l /var/log/messages
+-rw-------. 1 root root 1695 Aug 23 15:01 /var/log/messages
+[root@nova ~]# ls -l /var/log/secure
+-rw-------. 1 root root 372 Aug 23 15:00 /var/log/secure
 ```
 4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# ls -l /boot/vmlinuz-3.10.0-862.el7.x86_64
+-rwxr-xr-x. 1 root root 6381872 Mar 21  2018 /boot/vmlinuz-3.10.0-862.el7.x86_64 
+[root@nova ~]# ls -l /boot/initramfs-3.10.0-862.el7.x86_64.img
+-rw-------. 1 root root 45580048 Aug  6 20:22 /boot/initramfs-3.10.0-862.el7.x86_64.img
 ```
 5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# ls -l /usr/lib/
+total 156
+drwxr-xr-x.  2 root root  4096 Feb 20  2018 binfmt.d
+drwxr-xr-x.  3 root root  4096 Dec 14  2017 debug
+drwxr-xr-x.  4 root root  4096 Aug  6 20:18 dracut
+drwxr-xr-x.  8 root root  4096 Aug  6 20:17 firewalld
+drwxr-xr-x. 83 root root 16384 Aug  6 20:19 firmware
+dr-xr-xr-x.  2 root root  4096 Dec 14  2017 games
+drwxr-xr-x.  3 root root  4096 Aug  6 20:17 grub
+drwxr-xr-x.  2 root root  4096 Aug  7 02:18 hsqldb
+drwxr-xr-x.  2 root root  4096 Aug  7 02:17 java
+drwxr-xr-x.  2 root root  4096 Jul  2  2015 java-1.5.0
+drwxr-xr-x.  2 root root  4096 Jul  2  2015 java-1.6.0
+drwxr-xr-x.  2 root root  4096 Jul  2  2015 java-1.7.0
+drwxr-xr-x.  2 root root  4096 Jul  2  2015 java-1.8.0
+drwxr-xr-x.  2 root root  4096 Jul  2  2015 java-ext
+drwxr-xr-x.  3 root root  4096 Aug  7 02:17 jvm
+drwxr-xr-x.  2 root root  4096 Jul  2  2015 jvm-commmon
+drwxr-xr-x.  3 root root  4096 Aug  7 02:17 jvm-exports
+drwxr-xr-x.  4 root root  4096 Aug  7 02:17 jvm-private
+drwxr-xr-x.  6 root root  4096 Aug  6 20:18 kbd
+drwxr-xr-x.  2 root root  4096 Aug  6 20:18 kdump
+drwxr-xr-x.  3 root root  4096 Feb 20  2018 kernel
+drwxr-xr-x.  2 root root  4096 Aug  6 20:18 locale
+drwxr-xr-x.  2 root root  4096 Aug  6 20:18 modprobe.d
+drwxr-xr-x.  3 root root  4096 Aug  6 20:18 modules
+drwxr-xr-x.  2 root root  4096 Feb 20  2018 modules-load.d
+drwxr-xr-x.  4 root root  4096 Aug  6 20:18 NetworkManager
+drwxr-xr-x.  2 root root  4096 Aug  6 20:18 polkit-1
+drwxr-xr-x.  3 root root  4096 Aug  6 20:18 python2.7
+drwxr-xr-x.  5 root root  4096 Aug  7 02:17 rpm
+lrwxrwxrwx.  1 root root    30 Aug  6 20:19 sendmail -> /etc/alternatives/mta-sendmail
+lrwxrwxrwx.  1 root root    24 Aug  6 20:18 sendmail.postfix -> ../sbin/sendmail.postfix
+dr-xr-xr-x.  2 root root  4096 Dec 14  2017 sse2
+drwxr-xr-x.  2 root root  4096 Aug  7 02:18 sysctl.d
+drwxr-xr-x. 13 root root  4096 Aug  7 02:17 systemd
+drwxr-xr-x.  2 root root  4096 Aug  7 02:18 tmpfiles.d
+drwxr-xr-x. 12 root root  4096 Aug  6 20:18 tuned
+drwxr-xr-x.  4 root root  4096 Aug  6 20:18 udev
+drwxr-xr-x.  2 root root  4096 Aug  6 20:18 yum-plugins 
 ```
