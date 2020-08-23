@@ -33,9 +33,14 @@
 La resolución de DNS se realiza a través del servidor IDM pero solo dentro de nuestro dominio registrado, existen registros DNS de acceso externo publico que deben ser resueltos, en este caso se requiere enviar estas peticiones a un servidor externo, aquí es importante la configuración de forwarders, para iniciar este procedimiento nos logueamos en la plataforma
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm501.png?raw=true"></p>
 
-Ingresamos a la seccion de Servicios de Red y la configuración DNS
+Ingresamos a la sección de Servicios de Red y la configuración DNS
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm502.png?raw=true"></p>
 
+Seleccionamos el único servidor DNS configurado
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm503.png?raw=true"></p>
+
+Con el botón AGREGAR, ingresamos un nuevo registro de forwarder para la resolución de registros externos a nuestro dominio
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm504.png?raw=true"></p>
 
 
 
