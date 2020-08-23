@@ -99,16 +99,18 @@ Para validar la integración del servicio con un correo externo, ejecutamos
 
 <br>`# useradd andy`
 <br>`# mail andy`
-<br>`Subject: cp02`
+<br>`Subject: cp01`
 <br>`cp01`
 <br>`.`
 <br>`EOT`
 <br>
 <br>`# mail andy@domain01.net`
 <br>`Subject: cp02`
-<br>`cp01`
+<br>`cp02`
 <br>`.`
 <br>`EOT`
+
+Verificamos el comportamiento del servicio de correo en el log
 
 
 
