@@ -50,11 +50,71 @@
 | /var | Archivos Variables |
 
 # Describiendo el sistema de archivos linux conceptos (Test)
-Que directorio contiene información sobre dispositivos lógicos?
-- a) /tmp
-- b) /boot
-- c) /devs
-- d) /dev
+1. ¿Que directorio contiene información sobre dispositivos lógicos?
+<br> a) /tmp
+<br> b) /boot
+<br> c) /devs
+<br> d) /dev
+
+2. ¿Que directorio contiene archivos de configuración persistentes?
+<br> a) /root
+<br> b) /etc
+<br> c) /mnt
+<br> d) /sbin
+
+3. ¿Que directorio contiene la información de logs del sistema?
+<br> a) /tmp
+<br> b) /srv
+<br> c) /var/cache
+<br> d) /var/log
+
+4. ¿Que directorio contiene información de procesos en ejecución?
+<br> a) /root
+<br> b) /opt
+<br> c) /ran
+<br> d) /run
+
+5. ¿Que directorio es utilizado para la instalación de software de terceros?
+<br> a) /bin
+<br> b) /opt
+<br> c) /media
+<br> d) /usr
+
+6. ¿Cuales de los siguientes directorios son temporales?
+<br> a) /tmp ; /var/tmp
+<br> b) /var/cache ; /var
+<br> c) /proc ; /sys
+<br> d) /mnt ; /srv
+
+7. ¿Que directorio contiene información de arranque del sistema?
+<br> a) /proc
+<br> b) /boot
+<br> c) /etc
+<br> d) /usr/local
+
+8. ¿Que directorio contiene los binarios del super usuario?
+<br> a) /sbin
+<br> b) /bin
+<br> c) /var
+<br> d) /dev
+
+9. ¿Que directorio es considerado la raíz del sistema?
+<br> a) /
+<br> b) /root
+<br> c) /home
+<br> d) /boot
+
+10. ¿Que directorio es utilizado como sugerencia para publicar recursos de servicios?
+<br> a) /srv
+<br> b) /mnt
+<br> c) /opt
+<br> d) /media
+
+
+
+
+
+
 
 # Crear y remover particiones de disco de tipo MBR con la herramienta fdisk
 En esta seccion aprenderemos el uso de la herramienta fdisk, que es un comando utilitario que nos va permitir poder administrar las particiones de un disco especifico dentro del sistema operativo linux.
