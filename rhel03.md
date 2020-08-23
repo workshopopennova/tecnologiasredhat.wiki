@@ -94,14 +94,14 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 **Atajos Varios**
 | Key | Descripción |
 | --- | --- |
-| ciw, caw | Cambiar una palabra.|
-| cc,c$,C | Reemplazar una linea.|
+| ciw;caw | Cambiar una palabra.|
+| cc;c$;C | Reemplazar una linea.|
 | r | Reemplazar un carácter.|
 | ~ | Cambiar de Lower a Upper Case y viceversa.|
-| dd,D | Borrar una linea.|
+| dd;D | Borrar una linea.|
 | x | Borrar un caracter.|
 | yy | Copiar una linea.|
-| yiw,yaw | Copiar una palabra.|
+| yiw;yaw | Copiar una palabra.|
 | p | Pegar lineas o palabras copiadas.|
 | u | Deshacer un cambio.|
 | Ctrl + r | Recuperar un cambio.|
