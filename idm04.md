@@ -118,6 +118,9 @@ Para remover uno o mas usuarios al grupo usamos
 
 `# ipa group-remove-member redes --users=luis.fernandez --users=pedro.benitez`
 
+<h3><br><strong>## Gestión por Rest APIs</strong></h3>
+
+El instructor demostrara la creación de un usuario apoyándose en los REST APIs disponibles en la plataforma
 
 
 
