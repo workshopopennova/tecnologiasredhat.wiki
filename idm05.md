@@ -148,7 +148,8 @@ Podemos ejecutar el mismo procedimiento con la linea de comandos
 <br>`# client.opennovalabs.net.`
 <br>`# dig +short client.opennovalabs.net`
 
-<p><strong>RETO: Usando lo aprendido cree un dominio `minombre.net` con registros reservados para 100 servidores</strong></p>
+
+<strong>RETO: Usando lo aprendido cree un dominio `minombre.net` con registros reservados para 100 servidores</strong>
 
 
 
