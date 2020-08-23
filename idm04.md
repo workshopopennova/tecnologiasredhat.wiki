@@ -84,6 +84,11 @@ Otra opción de creación es la contraseña aleatoria con el comando
 <br>Rosa,Acosta
 <br>
 
+<h3><br><strong>## Creación de un grupo de usuarios vía GUI</strong></h3>
+
+El proceso de creación de un grupo y asignación de usuarios en ese grupo inicia con la creación de un usuario ingresando a la sección IDENTIDAD > GRUPOS y el botón de AGREGAR
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm405.png?raw=true"></p>
+
 
 
 
