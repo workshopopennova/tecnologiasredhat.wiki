@@ -1,33 +1,56 @@
-# 6. Administracion de almacenamiento basico
-![](https://www.solvetic.com/uploads/tutorials/monthly_06_2019/60e7200835a36ef6344510d63d6132f8.png)
+# 1. Sistema de archivos linux
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel002.png)
 
 **Meta:**
-  * Entender los conceptos y procedimientos necesarios para la creacion y administracion de particiones linux.
+  * Entender los conceptos necesarios para la administración del sistema de archivos linux.
 
 **Objetivos:** 
-  * Administrar particiones linux simples
-  * Administrar particiones swap
+  * Describir como se organizan los archivos en Linux, y cual es el propósito de cada directorio en la jerarquía del sistema de archivos.
 
 **Secciones:**
-  * Particionamiento, formateo y montaje persistente de particiones linux simples.(Teorico - Practico)
-  * Particionamient, formateo y montaje persisten de particiones swap.(Teorico - Practico)
+  * Describiendo el sistema de archivos linux conceptos. (Teoría - Quiz)
 
 **Laboratorio:**
-  * Caso practico de creacion de particiones linux y swap.
+  * Explorando el sistema de archivos linux.
 
-# Particionamiento, formateo y montaje persistente de particiones linux simples
+# Describiendo el sistema de archivos linux conceptos (Teoría - Quiz)
 
 **Objetivos**:
-  Despues de completar esta seccion el estudiante estara preparado para:
-* Crear y remover particiones de disco de tipo MBR con la herramienta fdisk.
-* Crear y remover particiones de disco de tipo GPT con la herramienta gdisk.
-* Crear y remover particiones de disco de tipo MBR y GPT con la herramienta parted.
-* Formatear los dispositivos con formatos de archivo como: EXT3, EXT4, XFS.
-* Montar de manera persistente las particiones y hacerlas disponibles.
+  Después de completar esta sección el estudiante estará preparado para:
+* Describir la jerarquía de sistema de archivos linux.
+* Desplazarse e interactuar sobre el sistema de archivos linux.
 
-# Master Boot Record (MBR) vs GUID Partition Table (GPT)
+# Sistema de archivos linux conceptos (Teoría - Quiz)
 
-![MBR VS GPT](https://github.com/jaimemarianoz/on134/blob/master/Imagenes/cap06_img01.JPG)
+![Linux FS](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel001.png)
+
+**El siguiente cuadro referencial indica en resumen la función de cada directorio del sistema de archivos linux**
+
+| Directorio | Descripción |
+| --- | --- |
+| / | Jerarquía Principal, conocida como raíz |
+| /bin | Binarios y/o programas y/o ejecutables de usuarios regulares |
+| /boot | Ejecutables, drivers, archivos de configuración de arranque |
+| /dev | Dispositivos físicos y lógicos |
+| /etc | Archivos de configuración del sistema operativo |
+| /home | Espacio de trabajo de usuarios regulares |
+| /lib | Librerías 32 bits |
+| /lib64 | Librerías 64 bits |
+| /mnt | Directorio sugerido para montar recursos de tipo NAS como cliente |
+| /opt | Directorio sugerido para instalación de software de terceros |
+| /run | Directorio de datos relevantes de procesos en ejecución (se destruye y recrea al reinicio) |
+| /usr | Jerarquía secundaria, destinada a usuarios |
+| /root | Espacio de trabajo del usuario root |
+| /sbin | Binarios y/o programas y/o ejecutables de super usuario |
+| /srv | Data para servicios provistas por el sistema |
+| /media | Montaje para dispositivos como usb, cdrom, dvd |
+| /sys | Directorio de archivos virtual, exporta información sobre dispositivos y sus controladoras |
+| /tmp | Archivos temporales |
+| /proc | Directorio de archivos virtual, documenta el kernel y estado de procesos como archivos de texto |
+| /var | Archivos Variables |
+
+
+
 
 # Crear y remover particiones de disco de tipo MBR con la herramienta fdisk
 En esta seccion aprenderemos el uso de la herramienta fdisk, que es un comando utilitario que nos va permitir poder administrar las particiones de un disco especifico dentro del sistema operativo linux.
