@@ -15,7 +15,7 @@ Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 
 
 <h2>Tabla de contenidos</h2>
 <br><a href="rhel02">- Sistema de archivos linux</a>
-<br>- Creación y edición de archivos
-<br>- Instalación de paquetes de software
-<br>- Compresión de archivos y búsquedas
-<br>- Manejo básico de usuarios y grupos
+<br><a href="rhel03">- Creación y edición de archivos
+<br><a href="rhel04">- Instalación de paquetes de software
+<br><a href="rhel05">- Compresión de archivos y búsquedas
+<br><a href="rhel06">- Manejo básico de usuarios y grupos
