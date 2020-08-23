@@ -62,6 +62,20 @@ Para validar la resolución del registro DNS ingresamos al servidor con el DNS s
 <br>`# dig +short satellite.domain01.net`
 <br>`# nslookup satellite.domain01.net`
 
+Este procedimiento puede realizarse tambien con la linea de comandos:
+<br>`# kinit admin@DOMAIN01.NET`
+<br>`# ipa dnsrecord-add domain01.net client --a-rec 192.168.0.181`
+<br>`# ipa dnsrecord-add 0.168.192.in-addr.arpa. 181 --ptr-rec client.domain01.net.`
+<br>`# dig +short client.domain01.net`
+<br>`# nslookup client.domain01.net`
+
+
+
+
+
+
+
+
 
 
 
