@@ -105,7 +105,7 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 | p | Pegar lineas o palabras copiadas.|
 | u | Deshacer un cambio.|
 | Ctrl + r | Recuperar un cambio.|
-|:%s/<old>/<new>/g| Reemplazar una palabra por una nueva.|
+|:%s/\<old>\/\<new>\/g| Reemplazar una palabra por una nueva.|
 
 
 
