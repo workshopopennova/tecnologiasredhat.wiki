@@ -62,6 +62,31 @@ Otra opción de creación es la contraseña aleatoria con el comando
 
 `# ipa user-add jamie.zamudio --first=Jaime --last=Zamudio --random`
 
+Con lo aprendido en esta sección intente crear los siguientes usuarios en un procedimiento automatizado
+
+Juan,Perez
+Pedro,Rodríguez
+Maria,Gómez
+Luis,Fernández
+Andy,López
+Jorge,Díaz
+Mario,Martínez
+Esteban,Pérez
+Jose,García
+Jorge,Sánchez
+Jaime,Romero
+Edgar,Sosa
+Julio,Torres
+Victor,Álvarez
+Paul,Ruiz
+Renzo,Ramírez
+Carlos,Flores
+Pedro,Benítez
+Rosa,Acosta
+
+
+
+
 
 
 
