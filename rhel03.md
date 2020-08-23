@@ -66,6 +66,21 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 | O | Abra una nueva línea sobre la actual y cambie al modo de inserción.|
 | R | Cambie al modo de reemplazo, comenzando en el carácter debajo del cursor.|
 
+**Atajos de Movimiento**
+| Key | Descripción |
+| --- | --- |
+| h | Mover el cursor hacia la izquierda.|
+| j | Mover el cursor hacia abajo.|
+| k | Mover el cursor hacia arriba.|
+| l | Mover el cursor hacia la derecha.|
+| H | Mover el cursor al inicio.|
+| M | Mover el cursor al medio.|
+| L | Mover el cursor al final.|
+| gg | Mover el cursor al inicio.|
+| G | Mover el cursor al final.|
+| ^ | Mover el cursor al inicio de la linea.|
+| $ | Mover el cursor al final de la linea.|
+
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
