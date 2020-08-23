@@ -19,9 +19,11 @@
 <p>
 <strong>Laboratorios:</strong>
 <br><strong>- Creación de un usuario vía GUI</strong>
-<br><strong>- Instalación de Red Hat IDM</strong>
-<br><strong>- Desinstalación de Red Hat IDM</strong>
-<br><strong>- Instalación de Red Hat IDM avanzada</strong>
+<br><strong>- Creación de un usuario vía CLI</strong>
+<br><strong>- Creación de un grupo de usuarios vía GUI</strong>
+<br><strong>- Creación de un grupo de usuarios vía CLI</strong>
+<br><strong>- Gestión por Rest APIs</strong>
+
 
 </p>
 
