@@ -45,9 +45,26 @@ Con el botón AGREGAR, ingresamos un nuevo registro de forwarder para la resoluc
 Finalizamos la configuración con el botón GUARDAR
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm505.png?raw=true"></p>
 
-<h3><br><strong>## Creación de un usuario vía CLI</strong></h3>
+<h3><br><strong>## Creación de registros DNS</strong></h3>
+Para crear registros nuevos en la zona DNS que se implemento durante el proceso de instalación ingresamos a la sección de Servicios de Red y Zonas DNS
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm506.png?raw=true"></p>
 
-Desde el terminal Linux, podemos crear los usuarios del IDM, como primero paso debemos autenticarnos como administrador con el comando
+Seleccionamos la zona DNS creada en el proceso de instalación
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm507.png?raw=true"></p>
+
+Le damos click al botón AGREGAR
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm508.png?raw=true"></p>
+
+Ingresamos los datos del nuevo registro, es importante seleccionar el check de registro inverso para que se cree el registro de IP a Nombre adicional al de Nombre a IP
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm509.png?raw=true"></p>
+
+
+
+
+
+
+
+
 
 `# kinit admin@DOMAIN01.NET`
 
