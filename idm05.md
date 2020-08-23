@@ -142,6 +142,18 @@ Validamos el nuevo registro
 <br>`# dig +short client.example.com`
 <br>`# nslookup client.example.com`
 
+Podemos ejecutar el mismo procedimiento con la linea de comandos
+<br>`# kinit admin@DOMAIN01.NET`
+<br>`# ipa dnszone-add opennovalabs.net`
+<br>`# ipa dnszone-add 1.16.172.in-addr.arpa.`
+<br>`# ipa dnsrecord-add opennovalabs.net client --a-rec 172.16.1.181`
+<br>`# ipa dnsrecord-add 1.16.172.in-addr.arpa. 181 --ptr-rec`
+<br>`# client.opennovalabs.net.`
+<br>`# dig +short client.opennovalabs.net`
+
+
+
+
 
 
 
