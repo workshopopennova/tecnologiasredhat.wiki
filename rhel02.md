@@ -13,7 +13,7 @@
 **Laboratorio:**
   * Explorando el sistema de archivos linux.
 
-# Describiendo el sistema de archivos linux conceptos (Teoría - Quiz)
+# Describiendo el sistema de archivos linux conceptos (Teoría)
 
 **Objetivos**:
   Después de completar esta sección el estudiante estará preparado para:
@@ -49,8 +49,12 @@
 | /proc | Directorio de archivos virtual, documenta el kernel y estado de procesos como archivos de texto |
 | /var | Archivos Variables |
 
-
-
+# Describiendo el sistema de archivos linux conceptos (Test)
+Que directorio contiene información sobre dispositivos lógicos?
+- a) /tmp
+- b) /boot
+- c) /devs
+- d) /dev
 
 # Crear y remover particiones de disco de tipo MBR con la herramienta fdisk
 En esta seccion aprenderemos el uso de la herramienta fdisk, que es un comando utilitario que nos va permitir poder administrar las particiones de un disco especifico dentro del sistema operativo linux.
