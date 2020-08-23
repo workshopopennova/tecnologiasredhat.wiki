@@ -19,7 +19,7 @@ Manual de procedimientos del workshop de la solución Red Hat Identity Managemen
 <br>- Navegación por la UI de Red Hat IDM y conocimiento de sus componentes
 <br><a href="idm04">- Creación de usuarios y políticas de usuario</a>
 <br><a href="idm05">- Creación de registros en el DNS de IDM</a>
-<br>- Definición de reglas de acceso
+<br><a href="idm06">- Definición de reglas de acceso</a>
 <br>- Registrar una maquina cliente al IDM y valida su funcionamiento
 <br>- Lineamientos de aseguramiento
 <br>- Gestión de auditoria
