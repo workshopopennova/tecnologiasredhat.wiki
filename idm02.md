@@ -164,6 +164,9 @@ De ser necesario, volver a configurar las reglas de firewall
 
 Una vez instalado el sistema debería realizar respaldos de la infraestructura, podría apoyarse en soluciones de respaldo sobre plataforma de virtualización o en los comandos `ipa-backup` e `ipa-restore`
 
+<p><br><a href="idm">volver</a></p>
+
+
 
 
 
