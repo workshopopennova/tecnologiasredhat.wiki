@@ -58,18 +58,9 @@ Para setear la contraseña usamos
 
 `# ipa passwd juan.reyes`
 
+Otra opción de creación es la contraseña aleatoria con el comando
 
-
-
-
-
-El proceso de creación de un usuario inicia con el logueo a la pagina de gestión `https://idm.domain01.net`
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm401.png?raw=true"></p>
-
-
-En la sección de USUARIOS seleccionamos el botón AGREGAR para crear un nuevo usuario
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm402.png?raw=true"></p>
-
+`# ipa user-add jamie.zamudio.3 --first=Jaime --last=Zamudio --random`
 
 
 
