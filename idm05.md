@@ -112,6 +112,10 @@ Para validar la integración del servicio con un correo externo, ejecutamos
 
 Verificamos el comportamiento del servicio de correo en el log
 
+<h3><br><strong>## Configurar zonas DNS</strong></h3>
+
+El mismo servidor IDM puede configurar diferentes dominios, estos dominios se dividen en zonas y se recomienda ademas de crear la zona de resolución directa también la inversa, para ellos ingresamos a la sección de Servicios de Red y Zonas DNS
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm511.png?raw=true"></p>
 
 
 
