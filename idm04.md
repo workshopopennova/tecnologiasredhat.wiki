@@ -44,5 +44,32 @@ Ingresamos los datos del nuevo usuario
 Verificamos que el usuario este creado
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm404.png?raw=true"></p>
 
+<br><strong>##- Creación de un usuario vía CLI</strong>
+
+Desde el terminal Linux, podemos crear los usuarios del IDM, como primero paso debemos autenticarnos como administrador con el comando
+
+`# kinit admin@DOMAIN01.NET`
+
+Luego podemos crear un usuario con el domando
+
+`# ipa user-add juan.reyes --first=Juan --last=Reyes`
+
+Para setear la contraseña usamos
+
+`# ipa passwd juan.reyes`
+
+
+
+
+
+
+El proceso de creación de un usuario inicia con el logueo a la pagina de gestión `https://idm.domain01.net`
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm401.png?raw=true"></p>
+
+
+En la sección de USUARIOS seleccionamos el botón AGREGAR para crear un nuevo usuario
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm402.png?raw=true"></p>
+
+
 
 
