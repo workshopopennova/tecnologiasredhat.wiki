@@ -14,8 +14,7 @@ Workshop elaborado para el cliente ABC  <br>
 Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 8.2 - Introduccion
 
 <h2>Tabla de contenidos</h2>
-<br>- Introducción a Red Hat Enteprise Linux
-<br><a href="sat02">- Sistema de archivos linux</a>
+<br><a href="rhel02">- Sistema de archivos linux</a>
 <br>- Creación y edición de archivos
 <br>- Instalación de paquetes de software
 <br>- Compresión de archivos y búsquedas
