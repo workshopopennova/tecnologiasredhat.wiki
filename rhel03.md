@@ -119,7 +119,8 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 2. Modificar la directiva de #LoginGraceTime 2m yes a LoginGraceTime 5m  utilizando la función de buscar (/), luego edite y grabe sin salir del archivo.
 3. Modificar la directiva #ListenAddress 0.0.0.0 a ListenAddress <ipv4_asignada> utilizando el modo de ejecución :%s/\<old\>/\<new\>/g
 4. Copiar las primeras 10 lineas del archivo sshd_config_template y pegarlas al final del archivo.
-5. Grabar los cambios en un nuevo archivo que se llame sshd_config_template_final.
+5. Modificar la directiva #Banner none a Banner /etc/issue que se encuentra en la linea 123, utilizando el modo de ejecucion :\<number_line\> 
+6. Grabar los cambios en un nuevo archivo que se llame sshd_config_template_final.
 
 Solución:
 
@@ -239,11 +240,79 @@ ListenAddress 192.168.0.110
 ...
 ```
  
-4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
+4. Copiar las primeras 10 lineas del archivo sshd_config_template y pegarlas al final del archivo.
+En el modo normal digitar **10yy**, esto hará que al final del archivo se indique **10 lines yanked**, luego presionar **Shift + g (G)** y finalmente el caracter **p** para pegar.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# vim sshd_config_template
+#       $OpenBSD: sshd_config,v 1.100 2016/08/15 12:32:04 naddy Exp $
+
+# This is the sshd server system-wide configuration file.  See
+# sshd_config(5) for more information.
+
+# This sshd was compiled with PATH=/usr/local/bin:/usr/bin
+
+# The strategy used for options in the default sshd_config shipped with
+# OpenSSH is to specify options with their default value where
+# possible, but leave them commented.  Uncommented options override the
+# default value.
+
+# If you want to change the port on a SELinux system, you have to tell
+# SELinux about this change.
+# semanage port -a -t ssh_port_t -p tcp #PORTNUMBER
+10 lines yanked                                         
 ```
-5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
+Pegar al final:
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+...
+KerberosAuthentication no
+PubkeyAuthentication yes
+UsePAM yes
+AuthorizedKeysCommand /usr/bin/sss_ssh_authorizedkeys
+GSSAPIAuthentication yes
+ChallengeResponseAuthentication yes
+AuthorizedKeysCommandUser nobody
+#       $OpenBSD: sshd_config,v 1.100 2016/08/15 12:32:04 naddy Exp $
+
+# This is the sshd server system-wide configuration file.  See
+# sshd_config(5) for more information.
+
+# This sshd was compiled with PATH=/usr/local/bin:/usr/bin
+
+# The strategy used for options in the default sshd_config shipped with
+# OpenSSH is to specify options with their default value where
+# possible, but leave them commented.  Uncommented options override the
+```
+5. Modificar la directiva #Banner none a Banner /etc/issue que se encuentra en la linea 123, utilizando el modo de ejecucion :\<number_line\> 
+```
+[root@nova ~]# vim sshd_config_template
+...
+123 #Banner none
+...
+154 # The strategy used for options in the default sshd_config shipped with
+155 # OpenSSH is to specify options with their default value where
+156 # possible, but leave them commented.  Uncommented options override the
+:123                                                                            
+```
+Modificar como sigue:
+```
+...
+123 Banner /etc/issue
+...
+154 # The strategy used for options in the default sshd_config shipped with
+155 # OpenSSH is to specify options with their default value where
+156 # possible, but leave them commented.  Uncommented options override the
+```
+6. Grabar los cambios en un nuevo archivo que se llame sshd_config_template_final.
+```
+[root@nova ~]# vim sshd_config_template
+...
+149 # This is the sshd server system-wide configuration file.  See
+150 # sshd_config(5) for more information.
+151
+152 # This sshd was compiled with PATH=/usr/local/bin:/usr/bin
+153
+154 # The strategy used for options in the default sshd_config shipped with
+155 # OpenSSH is to specify options with their default value where
+156 # possible, but leave them commented.  Uncommented options override the
+:w /root/sshd_config_template_final
 ```
