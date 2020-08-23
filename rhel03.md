@@ -125,7 +125,7 @@ Solución:
 
 1. Editar el archivo sshd_config_template ubicado en el home del usuario root, entre al archive y coloque el modo de numeración de linea.
 ```
-[root@nova ~]# vim sshd_config
+[root@nova ~]# vim sshd_config_template
 #       $OpenBSD: sshd_config,v 1.100 2016/08/15 12:32:04 naddy Exp $
 
 # This is the sshd server system-wide configuration file.  See
@@ -174,7 +174,7 @@ SyslogFacility AUTHPRIV
 
 2. Modificar la directiva de #LoginGraceTime 2m yes a LoginGraceTime 5m  utilizando la función de buscar (/), luego edite y grabe sin salir del archivo.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# vim sshd_config_template
  ...
  37 #LoginGraceTime 2m
  38 #PermitRootLogin yes
@@ -196,10 +196,49 @@ Modificar como sigue:
  43 #PubkeyAuthentication yes
 /LoginGraceTime       
 ```
-3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
+3. Modificar la directiva #ListenAddress 0.0.0.0 a ListenAddress <ipv4_asignada> utilizando el modo de ejecución :%s/\<old\>/\<new\>/g
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# vim sshd_config_template
+#Port 22
+#AddressFamily any
+#ListenAddress 0.0.0.0
+#ListenAddress ::
+
+HostKey /etc/ssh/ssh_host_rsa_key
+#HostKey /etc/ssh/ssh_host_dsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+# Ciphers and keying
+#RekeyLimit default none
+
+# Logging
+#SyslogFacility AUTH
+SyslogFacility AUTHPRIV
+#LogLevel INFO
+
+# Authentication:
+
+#LoginGraceTime 2m
+#PermitRootLogin yes
+#StrictModes yes
+#MaxAuthTries 6
+#MaxSessions 10
+
+#PubkeyAuthentication yes
+:%s/#ListenAddress 0.0.0.0/ListenAddress 192.168.0.110/g
 ```
+Validar resultado:
+
+```
+...
+#Port 22
+#AddressFamily any
+ListenAddress 192.168.0.110
+#ListenAddress ::
+...
+```
+ 
 4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
 ```
 [root@nova ~]# fdisk /dev/nvme0n2 
