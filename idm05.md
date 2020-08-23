@@ -89,6 +89,29 @@ Para validar la resolución del registro de correo usamos
 También podemos usar
 <br>`# dig domain01.net MX`
 
+dnf install -y postfix mailx
+systemctl restart postfix
+
+En un segundo terminal ejecutamos
+`# tail -f /var/log/maillog`
+
+Para validar la integración del servicio con un correo externo, ejecutamos
+
+<br>`# useradd andy`
+<br>`# mail andy`
+<br>`Subject: cp02`
+<br>`cp01`
+<br>`.`
+<br>`EOT`
+<br>
+<br>`# mail andy@domain01.net`
+<br>`Subject: cp02`
+<br>`cp01`
+<br>`.`
+<br>`EOT`
+
+
+
 
 
 
