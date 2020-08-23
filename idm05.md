@@ -69,6 +69,8 @@ Este procedimiento puede realizarse tambien con la linea de comandos:
 <br>`# dig +short client.domain01.net`
 <br>`# nslookup client.domain01.net`
 
+<p><h3><strong>Con lo aprendido cree un registro DNS `mail` que redireccion a la IP `192.168.0.120`  </strong></h3></p>
+
 
 
 
