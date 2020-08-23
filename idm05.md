@@ -17,12 +17,9 @@
 <p>
 <strong>Laboratorios:</strong>
 <br><strong>- Configurar forwarders</strong>
-<br><strong>- Creación de un usuario vía CLI</strong>
-<br><strong>- Creación de un grupo de usuarios vía GUI</strong>
-<br><strong>- Creación de un grupo de usuarios vía CLI</strong>
-<br><strong>- Gestión por Rest APIs</strong>
-
-
+<br><strong>- Creación de registros DNS</strong>
+<br><strong>- Configurar registros especiales</strong>
+<br><strong>- Configurar zonas DNS</strong>
 </p>
 
 <strong>Requisitos:</strong>
