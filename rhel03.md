@@ -37,6 +37,22 @@
 Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basico:
 ![Vi-Vim2](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel005.png)
 
+**Modo normal**
+  * Es el modo predeterminado.
+  * Permite un movimiento rápido por el texto.
+  * Modificación rápida de texto.
+  * Cambiar a otros modos.
+
+**Modo de inserción**
+  * Modificar el archivo insertando nuevo texto
+
+**Modo visual**
+  * Seleccionar parte del texto para operar sobre él.
+
+**Modo de comando o ejecución de comando**
+  * Operación básica del editor (abrir, cerrar, escribir ...)
+  * Edición masiva a través de `comandos ex`
+
 # Atajos para Vim (Teoria)
 
 # Laboratorio: Explorando el sistema de archivos linux
