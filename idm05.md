@@ -42,10 +42,8 @@ Seleccionamos el único servidor DNS configurado
 Con el botón AGREGAR, ingresamos un nuevo registro de forwarder para la resolución de registros externos a nuestro dominio
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm504.png?raw=true"></p>
 
-
-
-Verificamos que el usuario este creado
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm404.png?raw=true"></p>
+Finalizamos la configuración con el botón GUARDAR
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm505.png?raw=true"></p>
 
 <h3><br><strong>## Creación de un usuario vía CLI</strong></h3>
 
