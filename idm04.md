@@ -64,24 +64,25 @@ Otra opción de creación es la contraseña aleatoria con el comando
 
 Con lo aprendido en esta sección intente crear los siguientes usuarios en un procedimiento automatizado
 <br>Juan,Perez
-<br>Pedro,Rodríguez
-<br>Maria,Gómez
-<br>Luis,Fernández
-<br>Andy,López
-<br>Jorge,Díaz
-<br>Mario,Martínez
-<br>Esteban,Pérez
-<br>Jose,García
-<br>Jorge,Sánchez
+<br>Pedro,Rodriguez
+<br>Maria,Gomez
+<br>Luis,Fernandez
+<br>Andy,Lopez
+<br>Jorge,Diaz
+<br>Mario,Martinez
+<br>Esteban,Perez
+<br>Jose,Garcia
+<br>Jorge,Sanchez
 <br>Jaime,Romero
 <br>Edgar,Sosa
 <br>Julio,Torres
-<br>Victor,Álvarez
+<br>Victor,Alvarez
 <br>Paul,Ruiz
-<br>Renzo,Ramírez
+<br>Renzo,Ramirez
 <br>Carlos,Flores
-<br>Pedro,Benítez
+<br>Pedro,Benitez
 <br>Rosa,Acosta
+
 
 
 
