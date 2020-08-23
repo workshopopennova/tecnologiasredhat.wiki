@@ -93,9 +93,9 @@
 <br> d) /usr/local
 
 8. ¿Que directorio contiene los binarios del super usuario?
-<br> a) /sbin
+<br> a) /var
 <br> b) /bin
-<br> c) /var
+<br> c) /sbin
 <br> d) /dev
 
 9. ¿Que directorio es considerado la raíz del sistema?
@@ -109,6 +109,25 @@
 <br> b) /mnt
 <br> c) /opt
 <br> d) /media
+
+Solucionario:
+| Pregunta| Alternativa |
+| --- | --- |
+| 1 | d |
+| 2 | b |
+| 3 | d |
+| 4 | d |
+| 5 | b |
+| 6 | a |
+| 7 | b |
+| 8 | c |
+| 9 | a |
+| 10 | a |
+
+# Laboratorio: Explorando el sistema de archivos linux
+En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
+1. 
+
 
 
 
