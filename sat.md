@@ -11,16 +11,22 @@ Workshop elaborado para el cliente ABC  <br>
 
 <h2>Alcance</h2>
 
-Manual de procedimientos del workshop de la solución Red Hat Identity Management versión X sobre plataforma Red Hat Enterprise Linux 8.2
+Manual de procedimientos del workshop de la solución Red Hat Satellite versión X sobre plataforma Red Hat Enterprise Linux 8.2
 
 <h2>Tabla de contenidos</h2>
-<br>- Introducción a Red Hat Satellite
+<br>- Introduccion a Red Hat Satellite
 <br><a href="sat02">- Entendimiento y visualización del proceso de instalación</a>
-<br>- Navegación por la UI de Red Hat IDM y conocimiento de sus componentes
-<br>- Creación de usuarios y políticas de usuario
-<br>- Creación de registros en el DNS de IDM
-<br>- Definición de reglas de acceso
-<br>- Registrar una maquina cliente al IDM y valida su funcionamiento
-<br>- Lineamientos de aseguramiento
-<br>- Gestión de auditoria
-<br>- Tareas de mantenimiento sobre la infraestructura de Red Hat IDM
+<br>- Navegación por la UI de Red Hat Satellite y conocimiento de sus componentes 
+<br>- Navegacion por la UI de accees.redhat.com y su integración con RH Sateliite
+<br>- Entendimiento y Gestion de organizaciones
+<br>- Entendimiento y Gestione de usuarios
+<br>- Registro de por lo menos 1 maquina a Red Hat Satellite de forma manual o a través de Activation Key
+<br>- Entendimiento y Gestion de paquetes de software
+<br>- Validación de los reportes sacados por RH Satellite
+<br>- Gestion de vistas
+<br>- Visualizacion de despliegue automatizado
+<br>- Visualizacion de despliegue de capsula
+<br>- Tareas de mantenimiento sobre la infraestructura de RH Satellite
+<br>- Ejemplo de casos de soporte y acceso a la documentación oficial
+<br>- Realizar por lo menos una tarea automatizada con puppet y/o ansible
+<br>- Actualizacion de un sistema cliente
