@@ -94,18 +94,18 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 **Atajos Varios**
 | Key | Descripción |
 | --- | --- |
-| ciw, caw | Guarde y salga del archivo actual.|
-| cc,c$,C | Guarde el archivo actual si hay cambios sin guardar, luego salga.|
-| r | Guarde el archivo actual y permanezca en el editor.|
-| ~ | Guarde el archivo actual con un nombre de archivo diferente.|
-| dd,D | Salga del archivo actual (solo si no hay cambios sin guardar).|
-| x | Salga del archivo actual, ignorando los cambios no guardados.|
-| yy | Salga del archivo actual, ignorando los cambios no guardados.|
-| yiw,yaw | Salga del archivo actual, ignorando los cambios no guardados.|
-| p | Salga del archivo actual, ignorando los cambios no guardados.|
-| u | Salga del archivo actual, ignorando los cambios no guardados.|
-| Ctrl + r | Salga del archivo actual, ignorando los cambios no guardados.|
-|:%s/<old>/<new>/g|asd|
+| ciw, caw | Cambiar una palabra.|
+| cc,c$,C | Reemplazar una linea.|
+| r | Reemplazar un carácter.|
+| ~ | Cambiar de Lower a Upper Case y viceversa.|
+| dd,D | Borrar una linea.|
+| x | Borrar un caracter.|
+| yy | Copiar una linea.|
+| yiw,yaw | Copiar una palabra.|
+| p | Pegar lineas o palabras copiadas.|
+| u | Deshacer un cambio.|
+| Ctrl + r | Recuperar un cambio.|
+|:%s/<old>/<new>/g| Reemplazar una palabra por una nueva.|
 
 
 
