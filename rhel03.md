@@ -84,12 +84,28 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 **Atajos para guardar**
 | Key | Descripción |
 | --- | --- |
-| :wq | Mover el cursor hacia la izquierda.|
-| :x | Mover el cursor hacia abajo.|
-| :w | Mover el cursor hacia arriba.|
-| :w <filename> | Mover el cursor hacia la derecha.|
-| :q | Mover el cursor al inicio.|
-| :q! | Mover el cursor al medio.|
+| :wq | Guarde y salga del archivo actual.|
+| :x | Guarde el archivo actual si hay cambios sin guardar, luego salga.|
+| :w | Guarde el archivo actual y permanezca en el editor.|
+| :w <filename> | Guarde el archivo actual con un nombre de archivo diferente.|
+| :q | Salga del archivo actual (solo si no hay cambios sin guardar).|
+| :q! | Salga del archivo actual, ignorando los cambios no guardados.|
+
+**Atajos Varios**
+| Key | Descripción |
+| --- | --- |
+| ciw, caw | Guarde y salga del archivo actual.|
+| cc,c$,C | Guarde el archivo actual si hay cambios sin guardar, luego salga.|
+| r | Guarde el archivo actual y permanezca en el editor.|
+| ~ | Guarde el archivo actual con un nombre de archivo diferente.|
+| dd,D | Salga del archivo actual (solo si no hay cambios sin guardar).|
+| x | Salga del archivo actual, ignorando los cambios no guardados.|
+| yy | Salga del archivo actual, ignorando los cambios no guardados.|
+| yiw,yaw | Salga del archivo actual, ignorando los cambios no guardados.|
+| p | Salga del archivo actual, ignorando los cambios no guardados.|
+| u | Salga del archivo actual, ignorando los cambios no guardados.|
+| Ctrl + r | Salga del archivo actual, ignorando los cambios no guardados.|
+|:%s/<old>/<new>/g|asd|
 
 
 
