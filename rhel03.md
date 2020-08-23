@@ -62,6 +62,9 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 | I | Mueva el cursor al inicio de la línea actual y cambie al modo de inserción.|
 | a | Cambie al modo de inserción y comience a insertar después de la posición actual del cursor.|
 | A | Mueva el cursor al final de la línea actual y cambie al modo de inserción.|
+| o | Abra una nueva línea debajo de la actual y cambie al modo de inserción.|
+| O | Abra una nueva línea sobre la actual y cambie al modo de inserción.|
+| R | Cambie al modo de reemplazo, comenzando en el carácter debajo del cursor.|
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
