@@ -94,6 +94,10 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 **Atajos Varios**
 | Key | Descripción |
 | --- | --- |
+| / | Buscar una palabra dentro de un archivo.|
+| :set nu | Poner numeración a las lineas en un archivo.|
+| :set nonu | Quitar numeración a las lineas en un archivo.|
+| :<numero de linea> | Ir a una linea especifica.|
 | ciw,caw | Cambiar una palabra.|
 | cc,c$,C | Reemplazar una linea.|
 | r | Reemplazar un carácter.|
@@ -109,9 +113,10 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 
 
 
-# Laboratorio: Explorando el sistema de archivos linux
+# Laboratorio: Editando archivos de configuración utilizando atajos.
+
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
-1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
+1. Editar el archivo ssh_config_template ubicado en el home del usuario root
 2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
 3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
 4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
