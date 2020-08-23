@@ -75,6 +75,12 @@ Este procedimiento puede realizarse tambien con la linea de comandos:
 
 Algunos registros DNS son de tipo especial, estos permiten publicar servicios especificos, en el siguiente ejemplo crearemos un registro de dominio de correo que redireccione los correos a un servidor SMTP
 
+Le damos click al botón AGREGAR
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm508.png?raw=true"></p>
+
+Ingresamos los datos del registro MX
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm510.png?raw=true"></p>
+
 
 
 
