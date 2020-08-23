@@ -58,6 +58,12 @@ Le damos click al botón AGREGAR
 Ingresamos los datos del nuevo registro, es importante seleccionar el check de registro inverso para que se cree el registro de IP a Nombre adicional al de Nombre a IP
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm509.png?raw=true"></p>
 
+Para validar la resolución del registro DNS ingresamos al servidor con el DNS server configurado, primero nos aseguramos que el archivo de configuración `/etc/sysconfig/network-scripts/ifcfg-ens***` tenga el DNS con nuestro servidor. Luego usamos el comando DIG o NSLOOKUP para validar la resolución
+<br>`# dig +short satellite.domain01.net`
+<br>`# nslookup satellite.domain01.net`
+
+
+
 
 
 
