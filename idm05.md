@@ -69,8 +69,11 @@ Este procedimiento puede realizarse tambien con la linea de comandos:
 <br>`# dig +short client.domain01.net`
 <br>`# nslookup client.domain01.net`
 
-<strong>Con lo aprendido cree un registro DNS `mail` que redireccion a la IP `192.168.0.120`  </strong>
+<strong>Con lo aprendido cree un registro DNS `mail` que redireccione a la IP `192.168.0.120`</strong>
 
+<h3><br><strong>## Configurar registros especiales</strong></h3>
+
+Algunos registros DNS son de tipo especial, estos permiten publicar servicios especificos, en el siguiente ejemplo crearemos un registro de dominio de correo que redireccione los correos a un servidor SMTP
 
 
 
