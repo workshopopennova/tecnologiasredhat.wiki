@@ -2,13 +2,17 @@
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel002.png)
 
 **Meta:**
-  * Entender los conceptos necesarios para la administración del sistema de archivos linux.
+  * Descargar, instalar, actualizar y administrar paqueteria de software Red Hat.
 
 **Objetivos:** 
-  * Describir como se organizan los archivos en Linux, y cual es el propósito de cada directorio en la jerarquía del sistema de archivos.
+  * Entender el proceso de registro de suscripción utilizando Red Hat Subscription Management.
+  * Aprender a utilizar el utilitario yum para la gestión de paqueteria de software.
+  * Habilitar y des-habilitar repositorios locales de software.
 
 **Secciones:**
-  * Describiendo el sistema de archivos linux conceptos. (Teoría - Quiz)
+  * Registrando sistemas vía Red Hat Subscription Management (Demostrativo)
+  * Utilizando el gestor de paqueteria yum (Demostrativo)
+  * Configurando repositorios locales con yum (Demostrativo)
 
 **Laboratorio:**
   * Explorando el sistema de archivos linux.
