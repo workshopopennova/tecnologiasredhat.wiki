@@ -122,7 +122,9 @@ Para remover uno o mas usuarios al grupo usamos
 
 <h3><br><strong>## Gestión por Rest APIs</strong></h3>
 
-El instructor demostrara la creación de un usuario apoyándose en los REST APIs disponibles en la plataforma
+El instructor demostrara la creación de un usuario apoyándose en los REST APIs disponibles en la plataforma con el material disponible ejecutando el comando
+
+`# git clone https://github.com/workshopopennova/examples.git`
 
 
 
