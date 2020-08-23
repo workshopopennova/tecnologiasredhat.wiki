@@ -1,15 +1,13 @@
-<h1>Creación de usuarios y políticas de usuario</h1>
+<h1>Creación de registros en el DNS de IDM</h1>
 
 <p>
 <strong>Meta:</strong>
-<br>Administrar los usuarios del sistema IDM.
+<br>Administrar el servicio DNS en el IDM.
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Crear usuarios
-<br>- Gestionar grupos
-<br>- Definir políticas de usuarios
-
+<br>- Crear registros DNS
+<br>- Integrar la plataforma a un DNS externo
 </p>
 <p>
 <strong>Secciones:</strong>
