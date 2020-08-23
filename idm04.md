@@ -60,7 +60,9 @@ Para setear la contraseña usamos
 
 Otra opción de creación es la contraseña aleatoria con el comando
 
-`# ipa user-add jamie.zamudio.3 --first=Jaime --last=Zamudio --random`
+`# ipa user-add jamie.zamudio --first=Jaime --last=Zamudio --random`
+
+
 
 
 
