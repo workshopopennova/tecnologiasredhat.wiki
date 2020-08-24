@@ -122,6 +122,15 @@ Seleccionamos el grupo de comandos
 
 En este punto la regla se encuentra activa, la validación de la regla se realizara cuando tenga un equipo cliente registrado
 
+La regla ya fue creada, sin embargo tambien existe la necesidad de aumentar los comandos sudo en el grupo, para ello podemos apoyarnos en la linea de comandos para agregar comandos nuevos
+<br>`# kinit admin@DOMAIN01.NET`
+<br>`# ipa sudocmd-add /usr/bin/less --desc="Comando LESS"`
+<br>`# ipa sudocmd-add /usr/bin/more --desc="Comando MORE"`
+<br>`# ipa sudocmdgroup-add-member --sudocmds '/usr/bin/more' gestionarchivos`
+<br>`# ipa sudocmdgroup-add-member --sudocmds '/usr/bin/less' gestionarchivos`
+<br>`# ipa sudocmdgroup-show gestionarchivos`
+
+
 
 <br>`# `
 
