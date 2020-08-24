@@ -30,6 +30,34 @@ Red Hat Subscription Management le permite a los usuarios realizar un seguimient
 ![RHSM02](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel008.png)
 Red Hat Subscription-Manager el registro y uso de una suscripción es un proceso que consta de dos partes. Primero, registre el sistema, luego aplique la suscripción.
 
+1. Registre de suscripción
+```
+[root@nova ~]# subscription-manager register
+Registering to: subscription.rhsm.redhat.com:443/subscription
+Username: <username>
+Password: ********
+```
+2. Adjuntar la suscripción
+Listar suscripciones disponibles, si se tienen mas de un tipo de suscripciones se puede utilizar el dato del Pool ID, para asociar una suscripciones en particular.
+```
+[root@nova ~]# subscription-manager list --available
++-------------------------------------------+
+    Available Subscriptions
++-------------------------------------------+
+...
+Subscription Name:   Red Hat Cloud Infrastructure, Premium (4 Sockets)
+...
+Pool ID: 123asdzxc123asdzxc123asdzxccvbnh
+```
+**Ajuntar suscripción automática**
+```
+[root@nova ~]# subscription-manager attach --auto
+```
+**Ajuntar suscripción indicando el Pool ID especifico**
+```
+[root@nova ~]# subscription-manager attach --pool=<POOL_ID>
+```
+
 # Utilizando el gestor de paqueteria yum (Teórico - Demostrativo)
 
 **Objetivos**:
@@ -61,81 +89,6 @@ Red Hat Subscription-Manager el registro y uso de una suscripción es un proceso
 | /tmp | Archivos temporales |
 | /proc | Directorio de archivos virtual, documenta el kernel y estado de procesos como archivos de texto |
 | /var | Archivos Variables |
-
-# Describiendo el sistema de archivos linux conceptos (Test)
-1. ¿Que directorio contiene información sobre dispositivos lógicos?
-<br> a) /tmp
-<br> b) /boot
-<br> c) /devs
-<br> d) /dev
-
-2. ¿Que directorio contiene archivos de configuración persistentes?
-<br> a) /root
-<br> b) /etc
-<br> c) /mnt
-<br> d) /sbin
-
-3. ¿Que directorio contiene la información de logs del sistema?
-<br> a) /tmp
-<br> b) /srv
-<br> c) /var/cache
-<br> d) /var/log
-
-4. ¿Que directorio contiene información de procesos en ejecución?
-<br> a) /root
-<br> b) /opt
-<br> c) /ran
-<br> d) /run
-
-5. ¿Que directorio es utilizado para la instalación de software de terceros?
-<br> a) /bin
-<br> b) /opt
-<br> c) /media
-<br> d) /usr
-
-6. ¿Cuales de los siguientes directorios son temporales?
-<br> a) /tmp ; /var/tmp
-<br> b) /var/cache ; /var
-<br> c) /proc ; /sys
-<br> d) /mnt ; /srv
-
-7. ¿Que directorio contiene información de arranque del sistema?
-<br> a) /proc
-<br> b) /boot
-<br> c) /etc
-<br> d) /usr/local
-
-8. ¿Que directorio contiene los binarios del super usuario?
-<br> a) /var
-<br> b) /bin
-<br> c) /sbin
-<br> d) /dev
-
-9. ¿Que directorio es considerado la raíz del sistema?
-<br> a) /
-<br> b) /root
-<br> c) /home
-<br> d) /boot
-
-10. ¿Que directorio es utilizado como sugerencia para publicar recursos de servicios?
-<br> a) /srv
-<br> b) /mnt
-<br> c) /opt
-<br> d) /media
-
-Solucionario:
-| Pregunta| Alternativa |
-| --- | --- |
-| 1 | d |
-| 2 | b |
-| 3 | d |
-| 4 | d |
-| 5 | b |
-| 6 | a |
-| 7 | b |
-| 8 | c |
-| 9 | a |
-| 10 | a |
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
