@@ -1,13 +1,13 @@
-<h1>Entendimiento y visualización del proceso de instalación</h1>
+<h1>Registrar una maquina cliente al IDM y valida su funcionamiento</h1>
 
 <p>
 <strong>Meta:</strong>
-<br>Entender el proceso de instalación de la solución Red Hat Identity Management así como el diseño básico para una correcta implementación.
+<br>Entender el proceso de instalación del cliente IDM para ejecutar operaciones en el.
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Implementar Red Hat Identity Management
-<br>- Actualizar la instalación de Red Hat Identity Management
+<br>- Instalar el cliente IDM
+<br>- Aplicar políticas de acceso al cliente IDM
 </p>
 <p>
 <strong>Secciones:</strong>
@@ -16,7 +16,7 @@
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Instalación del servidor Red Hat IDM</strong>
+<br><strong>- Instalación del cliente Red Hat IDM</strong>
 <br><strong>- Instalación de Red Hat IDM</strong>
 <br><strong>- Desinstalación de Red Hat IDM</strong>
 <br><strong>- Instalación de Red Hat IDM avanzada</strong>
@@ -32,7 +32,7 @@
 <br><strong>- Alumno 05:</strong><br>  - idm: 192.168.0.175 client: 192.168.0.185
 </p>
 
-<strong>## Instalación del servidor Red Hat IDM</strong>
+<strong>## Instalación del cliente Red Hat IDM</strong>
 
 El proceso de instalación inicia con la habilitación de los repositorios de sistema operativo `rhel-8-for-x86_64-baseos-rpms` y `rhel-8-for-x86_64-appstream-rpms` con los comandos:
 
