@@ -41,6 +41,8 @@
 | -J, --xz | Usa xz para compresion (.tar.xz).|
 
 **Ejemplos .tar**
+<br>
+<br>
 **Crear archivo .tar**
 ```
 [root@nova ~]# tar -cvf etc.tar /etc
@@ -54,8 +56,9 @@
 ```
 [root@nova ~]# tar -xvf etc.tar
 ```
+**Ejemplo .tar.gz**
 <br>
-**Ejemplos .tar.gz**
+<br>
 **Crear archivo .tar.gz**
 ```
 [root@nova ~]# tar -zcvf etc.tar.gz /etc
@@ -69,9 +72,10 @@
 ```
 [root@nova ~]# tar -zxvf etc.tar.gz
 ```
-<br>
 **Ejemplos .tar.bz2**
 **NOTA:Validar que el paquete bzip2 este instalado**
+<br>
+<br>
 **Crear archivo .tar.bz2**
 ```
 [root@nova ~]# tar -jcvf etc.tar.bz2 /etc
@@ -85,8 +89,10 @@
 ```
 [root@nova ~]# tar -jxvf etc.tar.gz
 ```
-<br>
+
 **Ejemplos .tar.xz**
+<br>
+<br>
 **Crear archivo .tar.xz**
 ```
 [root@nova ~]# tar -Jcvf etc.tar.xz /etc
