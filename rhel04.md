@@ -5,12 +5,12 @@
   * Descargar, instalar, actualizar y administrar paqueteria de software Red Hat.
 
 **Objetivos:** 
-  * Entender el proceso de registro de suscripción utilizando Red Hat Subscription Management.
+  * Entender el proceso de registro de suscripción utilizando Red Hat Subscription Management (RHSM).
   * Aprender a utilizar el utilitario yum para la gestión de paqueteria de software.
   * Habilitar y des-habilitar repositorios locales de software.
 
 **Secciones:**
-  * Registrando sistemas vía Red Hat Subscription Management (Teórico - Demostrativo)
+  * Registrando sistemas vía Red Hat Subscription Manager (Teórico - Demostrativo)
   * Utilizando el gestor de paqueteria yum (Teórico - Demostrativo)
   * Configurando repositorios locales con yum (Demostrativo)
 
@@ -23,11 +23,11 @@
   Después de completar esta sección el estudiante estará preparado para:
 * Realizar el registro de suscripciones en el portal de Red Hat.
 
-# Red Hat Subscription Management (Demostración)
-
+# Red Hat Subscription Management y Red Hat Subscription Manager (Demostración)
+![RHSM01](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel007.png)
 Red Hat Subscription Management le permite a los usuarios realizar un seguimiento de la calidad y consumo de sus suscripciones.
 Red Hat Subscription-Manager el registro y uso de una suscripción es un proceso que consta de dos partes. Primero, registre el sistema, luego aplique la suscripción.
-
+![RHSM02](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel008.png)
 # Utilizando el gestor de paqueteria yum (Teórico - Demostrativo)
 
 **Objetivos**:
