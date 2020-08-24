@@ -134,5 +134,5 @@ La regla ya fue creada, sin embargo tambien existe la necesidad de aumentar los 
 
 
 
-<br>`# `
+<p><br><a href="idm">volver</a></p>
 
