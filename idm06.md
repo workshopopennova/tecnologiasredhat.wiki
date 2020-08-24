@@ -57,8 +57,20 @@ Ahora volvemos a intentar el cambio de usuario y grupo
 <br>`# chgrp named b`
 
 Esto resuelve el problema de permisos en el sistema, sin embargo es un proceso que deberia realizarse en cada uno de los sistemas operativos de la empresa, en este aspecto IDM permite crear una base de datos centralizada de permisos el cual se replicara en cada uno de los sistema registrados.
-El primer paso es crear los comandos SUDO en la plataforma de IDM
+El primer paso es crear los comandos SUDO en la plataforma de IDM con el inicio de sesion
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm501.png?raw=true"></p>
 
+Ingresamos a la sección de POLITICA > SUDO > Comandos SUDO
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm519.png?raw=true"></p>
+
+Seleccionamos el botón AGREGAR
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm520.png?raw=true"></p>
+
+Ingresamos los datos del comando chown
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm521.png?raw=true"></p>
+
+Ingresamos los datos del comando chgrp
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm522.png?raw=true"></p>
 
 <br>`# `
 
