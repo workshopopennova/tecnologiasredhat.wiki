@@ -185,12 +185,7 @@ Una vez termine con la estructura de grupos, defina 3 grupos de comandos
 Defina 3 grupos de usuarios para la gestión de esos permisos en los 3 ambientes, ademas cree un 4to grupo que tenga los 3 grupos de comandos en toda la infraestructura de servidores
 
 
-
-
-
-
-
-
+<p><br><a href="idm">volver</a></p>
 
 
 
