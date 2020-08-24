@@ -81,7 +81,7 @@
 [root@nova ~]# tar -jcvf etc.tar.bz2 /etc
 [root@nova ~]# ls -l /root/etc.tar.bz2
 ```
-**Listar archivo .tar.gz**
+**Listar archivo .tar.bz2**
 ```
 [root@nova ~]# tar -tvf /root/etc.tar.bz2
 ```
@@ -106,7 +106,6 @@
 ```
 [root@nova ~]# tar -Jxvf etc.tar.xz
 ```
-<br>
 **Verificar los pesos para determinar cual tiene mejor compresion**
 ```
 [root@nova ~]# du -sh etc.*
@@ -115,7 +114,225 @@
 5.0M    etc.tar.gz
 3.1M    etc.tar.xz
 ```
+**Instalando sosreport para recolectar datos para soporte**
+```
+[root@nova ~]# yum install sos -y
+[root@nova ~]# sosreport
 
+sosreport (version 3.8)
+
+This command will collect diagnostic and configuration information from
+this Red Hat Enterprise Linux system and installed applications.
+
+An archive containing the collected information will be generated in
+/var/tmp/sos.kh8e48bc and may be provided to a Red Hat support
+representative.
+
+Any information provided to Red Hat will be treated in accordance with
+the published support policies at:
+
+  https://access.redhat.com/support/
+
+The generated archive may contain data considered sensitive and its
+content should be reviewed by the originating organization before being
+passed to any third party.
+
+No changes will be made to system configuration.
+
+Press ENTER to continue, or CTRL-C to quit.
+
+Please enter the case id that you are generating this report for []: 100203040
+
+ Setting up archive ...
+ Setting up plugins ...
+[plugin:networking] skipped command 'ip -s macsec show': required kernel modules or services not present (kmods=[macsec] services=[]). Use '--allow-system-changes' to enable collection.
+[plugin:networking] skipped command 'ss -peaonmi': required kernel modules or services not present (kmods=[tcp_diag,udp_diag,inet_diag,unix_diag,netlink_diag,af_packet_diag] services=[]). Use '--allow-system-changes' to enable collection.
+ Running plugins. Please wait ...
+
+  Finishing plugins              [Running: yum]                                           ]
+  Finished running plugins
+Creating compressed archive...
+
+Your sosreport has been generated and saved in:
+  /var/tmp/sosreport-nova-100203040-2020-08-24-whaaabp.tar.xz
+
+The checksum is: e51bed0ebdbc593f2dc1802bc336bcb7
+
+Please send this file to your support representative.
+```
+# Describiendo las opciones de búsqueda de archivos. (Teoría - Demostración)
+**Objetivos**:
+  Después de completar esta sección el estudiante estará preparado para:
+* Utilizar los comandos de búsqueda locate y find.
+
+# Búsquedas con locate y find (Teoría - Demostración).
+![tar1](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel012.png)
+
+**locate**, es un utilitario que permite hacer búsquedas rápidas dentro del sistema operativo.
+Para utilizar locate debemos tener instalado el paquete mlocate.
+```
+[root@nova ~]# yum install -y mlocate
+```
+```
+[root@nova ~]# updatedb
+[root@nova ~]# locate sshd_config
+/etc/ssh/sshd_config
+/root/etc/ssh/sshd_config
+/usr/share/man/man5/sshd_config.5.gz
+```
+Con la opcion **-i** podemos ignorar el case-sensitive
+```
+[root@nova ~]# locate -i message
+...
+/usr/share/vim/vim80/lang/zh_TW.UTF-8/LC_MESSAGES
+/usr/share/vim/vim80/lang/zh_TW.UTF-8/LC_MESSAGES/vim.mo
+/usr/share/vim/vim80/syntax/messages.vim
+/usr/share/vim/vim80/syntax/msmessages.vim
+```
+
+**find**, es un utilitario que permite hacer búsquedas avanzadas dentro del sistema operativo.
+**Su estructura es:**
+<br>
+**find \<startingdirectory\> \<options\> \<search term\>**
+
+**Ejemplos:**
+**Búsqueda en directorios específicos en tiempo real**
+```
+[root@nova ~]# find /etc -name sshd_config
+/etc/ssh/sshd_config
+```
+**Ingorar case-sensitive**
+```
+[root@nova ~]# find / -iname message
+/var/log/MESSAGE
+/usr/lib/modules/4.18.0-193.el8.x86_64/kernel/drivers/message
+/usr/share/mime/message
+```
+**Busqueda basada en propietario**
+<br>
+**user**
+```
+[root@nova ~]# find / -user nova 2> /dev/null
+/var/spool/mail/nova
+/home/nova
+/home/nova/.bash_logout
+/home/nova/.bash_profile
+/home/nova/.bashrc
+```
+**group**
+```
+[root@nova ~]# find / -group nova 2> /dev/null
+/home/nova
+/home/nova/.bash_logout
+/home/nova/.bash_profile
+/home/nova/.bashrc
+```
+**uid**
+```
+[root@nova ~]# find / -uid 1000 2> /dev/null
+/var/spool/mail/nova
+/home/nova
+/home/nova/.bash_logout
+/home/nova/.bash_profile
+/home/nova/.bashrc
+```
+**gid**
+```
+[root@nova ~]# find / -gid 1000 2> /dev/null
+/home/nova
+/home/nova/.bash_logout
+/home/nova/.bash_profile
+/home/nova/.bashrc
+```
+**user and group**
+```
+[root@nova ~]# find / -user root -group mail 2> /dev/null
+```
+
+**Busquedas basadas en permisos**
+<br>
+**perm**
+```
+[root@nova ~]# find /root/find -perm 600
+/root/find/file600
+[root@nova find]# ls -l /root/find/file600
+-rw-------. 1 root root 0 Aug 24 02:16 /root/find/file600
+```
+```
+[root@nova ~]# find /root/find -perm -644
+/root/find
+/root/find/file644
+/root/find/file664
+[root@nova find]# ls -l
+total 0
+-rw-------. 1 root root 0 Aug 24 02:16 file600
+-rw-r--r--. 1 root root 0 Aug 24 02:16 file644
+-rw-rw-r--. 1 root root 0 Aug 24 02:17 file664
+[root@nova find]# ls -ld /root/find/
+drwxr-xr-x. 2 root root 51 Aug 24 02:20 /root/find/
+```
+```
+[root@nova ~]# find /root/find -perm /004
+/root/find
+/root/find/file644
+/root/find/file664
+[root@nova find]# ls -ld /root/find/
+drwxr-xr-x. 2 root root 51 Aug 24 02:20 /root/find/
+```
+**Busquedas basadas en tamaño**
+<br>
+**size**
+```
+[root@nova ~]# dd if=/dev/urandom of=/root/find/size10M bs=1M count=10
+```
+```
+[root@nova ~]# find /root/find -size 10M
+/root/find/size10M
+```
+```
+[root@nova ~]# find /root/find -size -10M
+/root/find
+/root/find/file600
+/root/find/file644
+/root/find/file664
+```
+```
+[root@nova ~]# find /root/find -size +10M
+[root@nova ~]#
+```
+**Busquedas basadas en minutos**
+<br>
+**mmin**
+```
+[root@nova ~]# find / -mmin 60
+```
+```
+[root@nova ~]# find / -mmin -60
+```
+```
+[root@nova ~]# find / -mmin +60
+```
+
+**Busquedas basadas en tipo**
+<br>
+**f - file**
+```
+[root@nova find]# find /etc -name sshd -type f
+/etc/pam.d/sshd
+/etc/sysconfig/sshd
+```
+**d - directory**
+```
+[root@nova find]# find /etc -name ssh -type d
+/etc/ssh
+```
+**b - bloque**
+```
+[root@nova find]# find /dev -type b
+/dev/sda2
+/dev/sda1
+/dev/sda
+```
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
