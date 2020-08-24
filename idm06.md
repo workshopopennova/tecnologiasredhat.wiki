@@ -87,11 +87,19 @@ Seleccionamos el grupo nuevo
 Agregamos comandos al nuevo grupo
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm527.png?raw=true"></p>
 
-Seleccionamos los comandos disponibles en la derecha y los trasladamos a la izquierda
+Seleccionamos los comandos disponibles en la izquierda y los trasladamos a la derecha
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm528.png?raw=true"></p>
 
 Aceptamos los cambios
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm529.png?raw=true"></p>
+
+Creamos un nuevo usuario en la plataforma IDM y lo agregamos a un grupo
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm530.png?raw=true"></p>
+
+Ahora vamos a la sección POLITICAS > SUDO > REGLAS para crear nuestra primera regla de acceso
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm531.png?raw=true"></p>
+
+
 
 
 <br>`# `
