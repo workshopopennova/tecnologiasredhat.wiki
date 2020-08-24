@@ -1,128 +1,115 @@
-# 1. Sistema de archivos linux
-![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel002.png)
+# 4. Compresión de archivos y búsquedas.
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel010.png)
 
 **Meta:**
-  * Entender los conceptos necesarios para la administración del sistema de archivos linux.
+  * Entender los conceptos necesarios para la compresión de archivos y búsquedas 
 
 **Objetivos:** 
-  * Describir como se organizan los archivos en Linux, y cual es el propósito de cada directorio en la jerarquía del sistema de archivos.
+  * Describir como se realizan las compresiones y búsquedas dentro del sistema operativo linux.
 
 **Secciones:**
-  * Describiendo el sistema de archivos linux conceptos. (Teoría - Quiz)
+  * Describiendo la herramienta de compresión tar. (Teoría - Demostración)
+  * Describiendo las opciones de búsqueda de archivos. (Teoría - Demostración)
 
 **Laboratorio:**
-  * Explorando el sistema de archivos linux.
+  * Respaldo de directorios y búsqueda de archivos.
+  * Generación de SOS Report.
 
-# Describiendo el sistema de archivos linux conceptos (Teoría)
+# Describiendo la herramienta de compresión tar. (Teoría - Demostración)
 
 **Objetivos**:
   Después de completar esta sección el estudiante estará preparado para:
-* Describir la jerarquía de sistema de archivos linux.
-* Desplazarse e interactuar sobre el sistema de archivos linux.
+* Gestionar la compresión de archivos con tar en sus diferentes formatos mas utilizados.
 
-# Sistema de archivos linux conceptos (Teoría - Quiz)
+# Compresión de archivos TAR (Teoría - Demostración).
+![tar1](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel011.png)
+<br>
+**Tar** es una herramienta de línea de comando utilizada para crear y manipular archivos de almacenamiento en sistemas Linux y Unix.
 
-![Linux FS](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel001.png)
+**El siguiente cuadro referencial indica en resumen de las opciones y funciones de **tar**.**
 
-**El siguiente cuadro referencial indica en resumen la función de cada directorio del sistema de archivos linux**
-
-| Directorio | Descripción |
+| Opción | Descripción |
 | --- | --- |
-| / | Jerarquía Principal, conocida como raíz |
-| /bin | Binarios y/o programas y/o ejecutables de usuarios regulares |
-| /boot | Ejecutables, drivers, archivos de configuración de arranque |
-| /dev | Dispositivos físicos y lógicos |
-| /etc | Archivos de configuración del sistema operativo |
-| /home | Espacio de trabajo de usuarios regulares |
-| /lib | Librerías 32 bits |
-| /lib64 | Librerías 64 bits |
-| /mnt | Directorio sugerido para montar recursos de tipo NAS como cliente |
-| /opt | Directorio sugerido para instalación de software de terceros |
-| /run | Directorio de datos relevantes de procesos en ejecución (se destruye y recrea al reinicio) |
-| /usr | Jerarquía secundaria, destinada a usuarios |
-| /root | Espacio de trabajo del usuario root |
-| /sbin | Binarios y/o programas y/o ejecutables de super usuario |
-| /srv | Data para servicios provistas por el sistema |
-| /media | Montaje para dispositivos como usb, cdrom, dvd |
-| /sys | Directorio de archivos virtual, exporta información sobre dispositivos y sus controladoras |
-| /tmp | Archivos temporales |
-| /proc | Directorio de archivos virtual, documenta el kernel y estado de procesos como archivos de texto |
-| /var | Archivos Variables |
+| -c, --create | Crea un nuevo archivo.|
+| -x, --extract | Extrae de un archivo existente.|
+| -t, --list | Lista la tabla de contenido de un archivo.|
+| -v, --verbose | Muestra que archivos son archivados o extraidos|
+| -f, --file= | Nombre del archivo.|
+| -p, --preserve-permissions | Preserva los permisos de los archivos cuando estos son extraidos.|
+| -z, --gzip | Usa gzip para compresion (.tar.gz).|
+| -j, --bzip2 | Usa bzip2 para compresion (.tar.bz2). |
+| -J, --xz | Usa xz para compresion (.tar.xz).|
 
-# Describiendo el sistema de archivos linux conceptos (Test)
-1. ¿Que directorio contiene información sobre dispositivos lógicos?
-<br> a) /tmp
-<br> b) /boot
-<br> c) /devs
-<br> d) /dev
+**Ejemplos .tar**
+**Crear archivo .tar**
+```
+[root@nova ~]# tar -cvf etc.tar /etc
+[root@nova ~]# ls -l /root/etc.tar
+```
+**Listar archivo .tar**
+```
+[root@nova ~]# tar -tvf /root/etc.tar
+```
+**Extraer archivo .tar**
+```
+[root@nova ~]# tar -xvf etc.tar
+```
+<br>
+**Ejemplos .tar.gz**
+**Crear archivo .tar.gz**
+```
+[root@nova ~]# tar -zcvf etc.tar.gz /etc
+[root@nova ~]# ls -l /root/etc.tar.gz
+```
+**Listar archivo .tar.gz**
+```
+[root@nova ~]# tar -tvf /root/etc.tar.gz
+```
+**Extraer archivo .tar.gz**
+```
+[root@nova ~]# tar -zxvf etc.tar.gz
+```
+<br>
+**Ejemplos .tar.bz2**
+**NOTA:Validar que el paquete bzip2 este instalado**
+**Crear archivo .tar.bz2**
+```
+[root@nova ~]# tar -jcvf etc.tar.bz2 /etc
+[root@nova ~]# ls -l /root/etc.tar.bz2
+```
+**Listar archivo .tar.gz**
+```
+[root@nova ~]# tar -tvf /root/etc.tar.bz2
+```
+**Extraer archivo .tar.bz2**
+```
+[root@nova ~]# tar -jxvf etc.tar.gz
+```
+<br>
+**Ejemplos .tar.xz**
+**Crear archivo .tar.xz**
+```
+[root@nova ~]# tar -Jcvf etc.tar.xz /etc
+[root@nova ~]# ls -l /root/etc.tar.xz
+```
+**Listar archivo .tar.xz**
+```
+[root@nova ~]# tar -tvf /root/etc.tar.xz
+```
+**Extraer archivo .tar.xz**
+```
+[root@nova ~]# tar -Jxvf etc.tar.xz
+```
+<br>
+**Verificar los pesos para determinar cual tiene mejor compresion**
+```
+[root@nova ~]# du -sh etc.*
+21M     etc.tar
+3.6M    etc.tar.bz2
+5.0M    etc.tar.gz
+3.1M    etc.tar.xz
+```
 
-2. ¿Que directorio contiene archivos de configuración persistentes?
-<br> a) /root
-<br> b) /etc
-<br> c) /mnt
-<br> d) /sbin
-
-3. ¿Que directorio contiene la información de logs del sistema?
-<br> a) /tmp
-<br> b) /srv
-<br> c) /var/cache
-<br> d) /var/log
-
-4. ¿Que directorio contiene información de procesos en ejecución?
-<br> a) /root
-<br> b) /opt
-<br> c) /ran
-<br> d) /run
-
-5. ¿Que directorio es utilizado para la instalación de software de terceros?
-<br> a) /bin
-<br> b) /opt
-<br> c) /media
-<br> d) /usr
-
-6. ¿Cuales de los siguientes directorios son temporales?
-<br> a) /tmp ; /var/tmp
-<br> b) /var/cache ; /var
-<br> c) /proc ; /sys
-<br> d) /mnt ; /srv
-
-7. ¿Que directorio contiene información de arranque del sistema?
-<br> a) /proc
-<br> b) /boot
-<br> c) /etc
-<br> d) /usr/local
-
-8. ¿Que directorio contiene los binarios del super usuario?
-<br> a) /var
-<br> b) /bin
-<br> c) /sbin
-<br> d) /dev
-
-9. ¿Que directorio es considerado la raíz del sistema?
-<br> a) /
-<br> b) /root
-<br> c) /home
-<br> d) /boot
-
-10. ¿Que directorio es utilizado como sugerencia para publicar recursos de servicios?
-<br> a) /srv
-<br> b) /mnt
-<br> c) /opt
-<br> d) /media
-
-Solucionario:
-| Pregunta| Alternativa |
-| --- | --- |
-| 1 | d |
-| 2 | b |
-| 3 | d |
-| 4 | d |
-| 5 | b |
-| 6 | a |
-| 7 | b |
-| 8 | c |
-| 9 | a |
-| 10 | a |
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
