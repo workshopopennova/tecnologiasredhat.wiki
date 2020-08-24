@@ -23,7 +23,7 @@
   Después de completar esta sección el estudiante estará preparado para:
 * Realizar el registro de suscripciones en el portal de Red Hat.
 
-# Red Hat Subscription Management y Red Hat Subscription Manager (Demostración)
+# Red Hat Subscription Management y Red Hat Subscription Manager (Teórico - Demostración)
 ![RHSM01](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel007.png)
 Red Hat Subscription Management le permite a los usuarios realizar un seguimiento de la calidad y consumo de sus suscripciones.
 
@@ -57,38 +57,55 @@ Pool ID: 123asdzxc123asdzxc123asdzxccvbnh
 ```
 [root@nova ~]# subscription-manager attach --pool=<POOL_ID>
 ```
+**Verificar los repositorios habilitados por defecto**
+```
+[root@nova ~]# subscription-manager repos --list | grep -B 2 Enabled.*1
+Repo Name: Red Hat Enterprise Linux 7 Server (RPMs)
+Repo URL:  https://cdn.redhat.com/content/dist/rhel/server/7/$releasever/$basearch/os
+Enabled:   1
+```
+**Validar el registro automático vía yum**
+```
+[root@nova ~]# yum clean all
+[root@nova ~]# yum repolist
+[root@satellite ~]# yum repolist
+repo id                                          repo name                                                                            status
+rhel-7-server-rpms/7Server/x86_64                Red Hat Enterprise Linux 7 Server (RPMs)                                             172+29,253
+```
 
-# Utilizando el gestor de paqueteria yum (Teórico - Demostrativo)
+**Quitar registros de un sistema**
+```
+[root@nova ~]# subscription-manager remove --all
+[root@nova ~]# subscription-manager unregister
+[root@nova ~]# subscription-manager clean
+[root@nova ~]# yum clean all
+```
+# Utilizando el gestor de paqueteria yum (Teórico - Demostración)
 
 **Objetivos**:
   Después de completar esta sección el estudiante estará preparado para:
 * Administrar la paqueteria de software mediante el uso de yum.
-![Linux FS](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel001.png)
 
+# Administrando paqueteria de software con yum (Teórico - Demostración)
+![Linux FS](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel009.png)
+<br>
+<br>**Encontrar software con Yum**
 **El siguiente cuadro referencial indica en resumen la función de cada directorio del sistema de archivos linux**
 
 | Directorio | Descripción |
 | --- | --- |
-| / | Jerarquía Principal, conocida como raíz |
-| /bin | Binarios y/o programas y/o ejecutables de usuarios regulares |
-| /boot | Ejecutables, drivers, archivos de configuración de arranque |
-| /dev | Dispositivos físicos y lógicos |
-| /etc | Archivos de configuración del sistema operativo |
-| /home | Espacio de trabajo de usuarios regulares |
-| /lib | Librerías 32 bits |
-| /lib64 | Librerías 64 bits |
-| /mnt | Directorio sugerido para montar recursos de tipo NAS como cliente |
-| /opt | Directorio sugerido para instalación de software de terceros |
-| /run | Directorio de datos relevantes de procesos en ejecución (se destruye y recrea al reinicio) |
-| /usr | Jerarquía secundaria, destinada a usuarios |
-| /root | Espacio de trabajo del usuario root |
-| /sbin | Binarios y/o programas y/o ejecutables de super usuario |
-| /srv | Data para servicios provistas por el sistema |
-| /media | Montaje para dispositivos como usb, cdrom, dvd |
-| /sys | Directorio de archivos virtual, exporta información sobre dispositivos y sus controladoras |
-| /tmp | Archivos temporales |
-| /proc | Directorio de archivos virtual, documenta el kernel y estado de procesos como archivos de texto |
-| /var | Archivos Variables |
+| yum list '<packagename>'| Muestra los paquetes instalados y disponibles.|
+| yum search '<packagename>'|Enumera los paquetes por palabras clave que se encuentran solo en los campos de nombre y resume.|
+| yum info '<packagename>'| Muestra información detallada sobre le paquete en consulta.|
+| yum provides '<pathname>' | Muestra paquetes que coinciden con el nombre de ruta especificada. |
+| yum install '<packagename>'| Instala el paquete y sus dependencias de software. |
+| yum update '<packagename>' | Actualiza el paquete de software y sus dependencias relacionadas.|
+| yum remove '<packagename>' | Remueve el paquete de software instalado.|
+| yum history | Muestra el listado de paquetes instalados y removidos.|
+| yum history undo '<num>' | Retorna al estando anterior antes de instalar o remover un paquete, esta opción borra incluso las dependencias.|
+| yum group list |Lista grupo de paquetes. Si se le agrega la palabra 'hidden' mostrara la lista completa incluida ocultos.|
+| yum group info '<groupname>'| Muestra la información del grupo de paquetes a instalar.|
+| yum group install '<groupname>'| Instala el grupo de paquetes indicado.|
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
