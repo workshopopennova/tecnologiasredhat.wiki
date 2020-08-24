@@ -88,5 +88,10 @@ Ahora ya podemos configurar el cliente IDM
 <br>`# ipa-client-install`
 <br>`Do you want to configure chrony with NTP server or pool address?: no`
 <br>`Continue to configure the system with these values?: yes`
+<br>`User authorized to enroll computers: admin`
+<br>`Password for admin@DOMAIN01.NET: ********`
+<br>`The ipa-client-install command was successful`
+
+
 
 
