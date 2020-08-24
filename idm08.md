@@ -1,12 +1,12 @@
-<h1>Registrar una maquina cliente al IDM y valida su funcionamiento</h1>
+<h1>Lineamientos de aseguramiento</h1>
 
 <p>
 <strong>Meta:</strong>
-<br>Entender el proceso de instalación del cliente IDM para ejecutar operaciones en el.
+<br>Establecer lineamientos de seguridad.
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Instalar el cliente IDM
+<br>- Implementar políticas de contraseñas
 <br>- Aplicar políticas de acceso al cliente IDM
 </p>
 <p>
@@ -16,7 +16,7 @@
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Instalación del cliente Red Hat IDM</strong>
+<br><strong>- Establecer políticas de contraseñas</strong>
 <br><strong>- Configuración del cliente Red Hat IDM</strong>
 <br><strong>- Validación de la regla SUDO</strong>
 <br><strong>- Gestión de equipos</strong>
@@ -24,15 +24,11 @@
 </p>
 
 <strong>Requisitos:</strong>
-<br><strong>- Sistema Operativo RHEL 8.2</strong>
-<br><strong>- Alumno 01:</strong><br>  - idm: 192.168.0.171 client: 192.168.0.181
-<br><strong>- Alumno 02:</strong><br>  - idm: 192.168.0.172 client: 192.168.0.182
-<br><strong>- Alumno 03:</strong><br>  - idm: 192.168.0.173 client: 192.168.0.183
-<br><strong>- Alumno 04:</strong><br>  - idm: 192.168.0.174 client: 192.168.0.184
-<br><strong>- Alumno 05:</strong><br>  - idm: 192.168.0.175 client: 192.168.0.185
+<br><strong>- Servidor IDM</strong>
+<br><strong>- Cliente IDM</strong><br>
 </p>
 
-<h3><strong>## Instalación del cliente Red Hat IDM</strong></h3>
+<h3><strong>## Establecer políticas de contraseñas</strong></h3>
 
 El proceso de instalación inicia con la habilitación de los repositorios de sistema operativo `rhel-8-for-x86_64-baseos-rpms` y `rhel-8-for-x86_64-appstream-rpms` con los comandos:
 
