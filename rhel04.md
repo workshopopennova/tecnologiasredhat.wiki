@@ -21,8 +21,12 @@
 
 **Objetivos**:
   Después de completar esta sección el estudiante estará preparado para:
-* Realizar el registro de suscripciones en el Portal de Red Hat
+* Realizar el registro de suscripciones en el portal de Red Hat.
 
+# Red Hat Subscription Management (Demostración)
+
+Red Hat Subscription Management le permite a los usuarios realizar un seguimiento de la calidad y consumo de sus suscripciones.
+Red Hat Subscription-Manager el registro y uso de una suscripción es un proceso que consta de dos partes. Primero, registre el sistema, luego aplique la suscripción.
 
 # Utilizando el gestor de paqueteria yum (Teórico - Demostrativo)
 
