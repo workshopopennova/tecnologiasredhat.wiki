@@ -120,19 +120,19 @@ A continuación se presenta 3 servicios críticos de la empresa
 <br> - Web institucional
 <br> - Tramite documentario
 Estos 3 servicios estan conformados por los siguientes servidores
-<br><h4>Sistema de facturación</h4>
-<br><h5>webfact</h5>
-<br><h5>appfact</h5>
-<br><h5>dbfact</h5>
-<br><h4>Web institucional</h4>
-<br><h5>balancer</h5>
-<br><h5>web01</h5>
-<br><h5>web02</h5>
-<br><h5>web03</h5>
-<br><h4>Tramite documentario</h4>
-<br><h5>webstd</h5>
-<br><h5>appstd</h5>
-<br><h5>dbstd</h5>
+<br><strong>Sistema de facturación</strong>
+<br>webfact
+<br>appfact
+<br>dbfact
+<br><strong>Web institucional</strong>
+<br>balancer
+<br>web01
+<br>web02
+<br>web03
+<br><strong>Tramite documentario</strong>
+<br>webstd
+<br>appstd
+<br>dbstd
 
 Todos los sistemas existen en 3 ambientes
 <br><h4>produccion</h4>
