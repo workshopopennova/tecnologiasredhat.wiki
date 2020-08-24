@@ -84,3 +84,9 @@ A diferencia del servidor IDM el cliente debe integrarse por DNS completamente, 
 <br>`# vi /etc/sysconfig/network-scripts/ifcfg-ens*`
 <br>`DNS1=<IP del IDM Server>`
 
+Ahora ya podemos configurar el cliente IDM
+`# ipa-client-install`
+`Do you want to configure chrony with NTP server or pool address?: no`
+`Continue to configure the system with these values?: yes`
+
+
