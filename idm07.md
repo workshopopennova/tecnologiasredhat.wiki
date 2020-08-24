@@ -85,8 +85,8 @@ A diferencia del servidor IDM el cliente debe integrarse por DNS completamente, 
 <br>`DNS1=<IP del IDM Server>`
 
 Ahora ya podemos configurar el cliente IDM
-`# ipa-client-install`
-`Do you want to configure chrony with NTP server or pool address?: no`
-`Continue to configure the system with these values?: yes`
+<br>`# ipa-client-install`
+<br>`Do you want to configure chrony with NTP server or pool address?: no`
+<br>`Continue to configure the system with these values?: yes`
 
 
