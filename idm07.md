@@ -120,13 +120,36 @@ A continuación se presenta 3 servicios críticos de la empresa
 <br> - Web institucional
 <br> - Tramite documentario
 Estos 3 servicios estan conformados por los siguientes servidores
-<br><h3>Sistema de facturación</h3>
-<br><h3>Web institucional</h3>
-<br><h3> - Tramite documentario</h3>
+<br><h4>Sistema de facturación</h4>
+<br><h5>webfact</h5>
+<br><h5>appfact</h5>
+<br><h5>dbfact</h5>
+<br><h4>Web institucional</h4>
+<br><h5>balancer</h5>
+<br><h5>web01</h5>
+<br><h5>web02</h5>
+<br><h5>web03</h5>
+<br><h4>Tramite documentario</h4>
+<br><h5>webstd</h5>
+<br><h5>appstd</h5>
+<br><h5>dbstd</h5>
+
+Todos los sistemas existen en 3 ambientes
+<br><h4>produccion</h4>
+<br><h4>desarrollo</h4>
+<br><h4>qa</h4>
+
+Para crear un grupo de servidores ingresamos a la sección IDENTIDAD > GRUPOS > EQUIPOS
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm604.png?raw=true"></p>
+
+Para validar los integrantes de un grupo de equipos podemos usar la linea de comandos
+<br>`# kinit admin@DOMAIN01.NET`
+<br>`# ipa hostgroup-show test`
+
+Se requiere una estructura de grupos que divida primero a los servidores por ambiente, luego por sistema para que finalmente el grupo desarrollo administre todos los servidores de desarrollo, de la misma manera qa deberá administrar los servidores de qa y finalmente producción tiene un grupo definido por cada servicio, es decir facturación tiene acceso al grupo de servidores de facturación, web tendrá acceso solo al grupo del web institucional y std a los servidores del sistema de tramite documentarlo.
 
 
 
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm601.png?raw=true"></p>
 
 
 
