@@ -1,4 +1,4 @@
-# 1. Sistema de archivos linux
+# 1. Instalación de paquetes de software
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel002.png)
 
 **Meta:**
@@ -10,22 +10,25 @@
   * Habilitar y des-habilitar repositorios locales de software.
 
 **Secciones:**
-  * Registrando sistemas vía Red Hat Subscription Management (Demostrativo)
-  * Utilizando el gestor de paqueteria yum (Demostrativo)
+  * Registrando sistemas vía Red Hat Subscription Management (Teórico - Demostrativo)
+  * Utilizando el gestor de paqueteria yum (Teórico - Demostrativo)
   * Configurando repositorios locales con yum (Demostrativo)
 
 **Laboratorio:**
-  * Explorando el sistema de archivos linux.
+  * Configurando repositorio local e instalando software.
 
-# Describiendo el sistema de archivos linux conceptos (Teoría)
+# Registrando sistemas vía Red Hat Subscription Management (Teórico - Demostrativo)
 
 **Objetivos**:
   Después de completar esta sección el estudiante estará preparado para:
-* Describir la jerarquía de sistema de archivos linux.
-* Desplazarse e interactuar sobre el sistema de archivos linux.
+* Realizar el registro de suscripciones en el Portal de Red Hat
 
-# Sistema de archivos linux conceptos (Teoría - Quiz)
 
+# Utilizando el gestor de paqueteria yum (Teórico - Demostrativo)
+
+**Objetivos**:
+  Después de completar esta sección el estudiante estará preparado para:
+* Administrar la paqueteria de software mediante el uso de yum.
 ![Linux FS](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel001.png)
 
 **El siguiente cuadro referencial indica en resumen la función de cada directorio del sistema de archivos linux**
