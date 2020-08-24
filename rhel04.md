@@ -30,15 +30,15 @@ Red Hat Subscription Management le permite a los usuarios realizar un seguimient
 ![RHSM02](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel008.png)
 Red Hat Subscription-Manager el registro y uso de una suscripción es un proceso que consta de dos partes. Primero, registre el sistema, luego aplique la suscripción.
 
-1. Registre de suscripción
+**1. Registro de suscripción**
 ```
 [root@nova ~]# subscription-manager register
 Registering to: subscription.rhsm.redhat.com:443/subscription
 Username: <username>
 Password: ********
 ```
-2. Adjuntar la suscripción
-Listar suscripciones disponibles, si se tienen mas de un tipo de suscripciones se puede utilizar el dato del Pool ID, para asociar una suscripciones en particular.
+**2. Adjuntar la suscripción**
+<br>Listar suscripciones disponibles, si se tienen mas de un tipo de suscripciones se puede utilizar el dato del Pool ID, para asociar una suscripciones en particular.
 ```
 [root@nova ~]# subscription-manager list --available
 +-------------------------------------------+
