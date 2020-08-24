@@ -32,7 +32,7 @@
 <br><strong>- Alumno 05:</strong><br>  - idm: 192.168.0.175 client: 192.168.0.185
 </p>
 
-<strong>## Instalación del cliente Red Hat IDM</strong>
+<h3><strong>## Instalación del cliente Red Hat IDM</strong></h3>
 
 El proceso de instalación inicia con la habilitación de los repositorios de sistema operativo `rhel-8-for-x86_64-baseos-rpms` y `rhel-8-for-x86_64-appstream-rpms` con los comandos:
 
@@ -74,7 +74,7 @@ Finalmente, el proceso de instalación se podrá iniciar con el comando:
 
 `# dnf module install idm:DL1/client`
 
-<strong>## Configuración del cliente Red Hat IDM</strong>
+<h3><strong>## Configuración del cliente Red Hat IDM</strong></h3>
 
 Una vez instalado los paquetes necesarios para el servidor Red Hat IDM procedemos a configurar el servicio, para ello primero debemos validar que el servidor cumpla una resolución de nombres básica con el comando `dig`
 
