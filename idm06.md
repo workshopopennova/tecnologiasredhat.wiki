@@ -72,5 +72,27 @@ Ingresamos los datos del comando chown
 Ingresamos los datos del comando chgrp
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm522.png?raw=true"></p>
 
+De esta manera registramos todos los comandos que el administrador desea delegar, sin embargo multiples roles requieren multiples permisos, por ello estos comandos de archivos los agruparemos en un GRUPO DE COMANDOS SUDO para facilitar su gestión 
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm524.png?raw=true"></p>
+
+Agregamos el grupo de comandos nuevo
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm524.png?raw=true"></p>
+
+Ingresamos los datos del grupo nuevo
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm525.png?raw=true"></p>
+
+Seleccionamos el grupo nuevo
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm526.png?raw=true"></p>
+
+Agregamos comandos al nuevo grupo
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm527.png?raw=true"></p>
+
+Seleccionamos los comandos disponibles en la derecha y los trasladamos a la izquierda
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm528.png?raw=true"></p>
+
+Aceptamos los cambios
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm529.png?raw=true"></p>
+
+
 <br>`# `
 
