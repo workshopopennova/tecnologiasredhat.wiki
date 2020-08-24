@@ -26,126 +26,12 @@
 <br><strong>- Sistema IDM instalado</strong>
 
 <h3><br><strong>## Crear reglas sudo</strong></h3>
+En ambientes donde varios usuarios usan uno o más sistemas Linux, es necesario otorgar distintos permisos o privilegios para que estos puedan hacer uso de comandos propios del usuario administrador 'root'. Totalmente fuera de lugar e impensable es 'entregar' la contraseña de root para que los usuarios puedan hacer uso de los programas propios de sus funciones pero que son propiedad de 'root'. Por otro lado, hacer uso del comando su tampoco es práctico porque es lo mismo, necesitan la contraseña de root, asi que la mejor alternativa es hacer uso de sudo.
 
-La resolución de DNS se realiza a través del servidor IDM pero solo dentro de nuestro dominio registrado, existen registros DNS de acceso externo publico que deben ser resueltos, en este caso se requiere enviar estas peticiones a un servidor externo, aquí es importante la configuración de forwarders, para iniciar este procedimiento nos logueamos en la plataforma
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm501.png?raw=true"></p>
+SUDO permite implementar un control de acceso altamente granulado de que usuarios ejecutan que comandos. Si un usuario normal desea ejecutar un comando de root (o de cualquier otro usuario), sudo verifica en su lista de permisos y si está permitido la ejecución de ese comando para ese usuario, entonces sudo se encarga de ejecutarlo. Es decir, sudo es un programa que basado en una lista de control (/etc/sudoers) permite (o no) la ejecución al usuario que lo invocó sobre un determinado programa propiedad de otro usuario, generalmente del administrador del sistema 'root'.
 
-Ingresamos a la sección de Servicios de Red y la configuración DNS
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm502.png?raw=true"></p>
 
-Seleccionamos el único servidor DNS configurado
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm503.png?raw=true"></p>
 
-Con el botón AGREGAR, ingresamos un nuevo registro de forwarder para la resolución de registros externos a nuestro dominio
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm504.png?raw=true"></p>
-
-Finalizamos la configuración con el botón GUARDAR
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm505.png?raw=true"></p>
-
-<h3><br><strong>## Creación de registros DNS</strong></h3>
-Para crear registros nuevos en la zona DNS que se implemento durante el proceso de instalación ingresamos a la sección de Servicios de Red y Zonas DNS
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm506.png?raw=true"></p>
-
-Seleccionamos la zona DNS creada en el proceso de instalación
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm507.png?raw=true"></p>
-
-Le damos click al botón AGREGAR
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm508.png?raw=true"></p>
-
-Ingresamos los datos del nuevo registro, es importante seleccionar el check de registro inverso para que se cree el registro de IP a Nombre adicional al de Nombre a IP
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm509.png?raw=true"></p>
-
-Para validar la resolución del registro DNS ingresamos al servidor con el DNS server configurado, primero nos aseguramos que el archivo de configuración `/etc/sysconfig/network-scripts/ifcfg-ens***` tenga el DNS con nuestro servidor. Luego usamos el comando DIG o NSLOOKUP para validar la resolución
-<br>`# dig +short satellite.domain01.net`
-<br>`# nslookup satellite.domain01.net`
-
-Este procedimiento puede realizarse tambien con la linea de comandos:
-<br>`# kinit admin@DOMAIN01.NET`
-<br>`# ipa dnsrecord-add domain01.net client --a-rec 192.168.0.181`
-<br>`# ipa dnsrecord-add 0.168.192.in-addr.arpa. 181 --ptr-rec client.domain01.net.`
-<br>`# dig +short client.domain01.net`
-<br>`# nslookup client.domain01.net`
-
-<strong>Con lo aprendido cree un registro DNS `mail` que redireccione a la IP `192.168.0.120`</strong>
-
-<h3><br><strong>## Configurar registros especiales</strong></h3>
-
-Algunos registros DNS son de tipo especial, estos permiten publicar servicios especificos, en el siguiente ejemplo crearemos un registro de dominio de correo que redireccione los correos a un servidor SMTP
-
-Le damos click al botón AGREGAR
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm508.png?raw=true"></p>
-
-Ingresamos los datos del registro MX
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm510.png?raw=true"></p>
-
-Para validar la resolución del registro de correo usamos
-<br>`# nslookup`
-<br>`# > set q=mx`
-<br>`# > domain01.net`
-
-También podemos usar
-<br>`# dig domain01.net MX`
-
-En un segundo terminal ejecutamos
-
-`# tail -f /var/log/maillog`
-
-Para validar la integración del servicio con un correo externo, ejecutamos
-
-<br>`# dnf install -y postfix mailx`
-<br>`# systemctl restart postfix`
-<br>`# useradd andy`
-<br>`# mail andy`
-<br>`Subject: cp01`
-<br>`cp01`
-<br>`.`
-<br>`EOT`
-<br>
-<br>`# mail andy@domain01.net`
-<br>`Subject: cp02`
-<br>`cp02`
-<br>`.`
-<br>`EOT`
-
-Verificamos el comportamiento del servicio de correo en el log
-
-<h3><br><strong>## Configurar zonas DNS</strong></h3>
-
-El mismo servidor IDM puede configurar diferentes dominios, estos dominios se dividen en zonas y se recomienda ademas de crear la zona de resolución directa también la inversa, para ellos ingresamos a la sección de Servicios de Red y Zonas DNS
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm511.png?raw=true"></p>
-
-Agregamos una zona nueva
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm512.png?raw=true"></p>
-
-Registramos la zona directa nueva
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm513.png?raw=true"></p>
-
-Agregamos una zona nueva
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm514.png?raw=true"></p>
-
-Registramos la zona inversa nueva
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm515.png?raw=true"></p>
-
-Ingresamos a la zona nueva
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm516.png?raw=true"></p>
-
-Agregamos un nuevo registro DNS
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm517.png?raw=true"></p>
-
-Ingresamos los datos del registro
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm518.png?raw=true"></p>
-
-Validamos el nuevo registro
-<br>`# dig +short client.example.com`
-<br>`# nslookup client.example.com`
-
-Podemos ejecutar el mismo procedimiento con la linea de comandos
-<br>`# kinit admin@DOMAIN01.NET`
-<br>`# ipa dnszone-add opennovalabs.net`
-<br>`# ipa dnszone-add 1.16.172.in-addr.arpa.`
-<br>`# ipa dnsrecord-add opennovalabs.net client --a-rec 172.16.1.181`
-<br>`# ipa dnsrecord-add 1.16.172.in-addr.arpa. 181 --ptr-rec`
-<br>`# client.opennovalabs.net.`
 <br>`# dig +short client.opennovalabs.net`
 
 
