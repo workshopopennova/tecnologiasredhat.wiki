@@ -1,26 +1,28 @@
-# 1. Sistema de archivos linux
+# 1. Manejo básico de usuarios y grupos.
+
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel002.png)
 
 **Meta:**
-  * Entender los conceptos necesarios para la administración del sistema de archivos linux.
+  * Entender los conceptos necesarios para la administración de usuarios y grupos.
 
 **Objetivos:** 
-  * Describir como se organizan los archivos en Linux, y cual es el propósito de cada directorio en la jerarquía del sistema de archivos.
+  * Entender el procedimiento de creación de usuarios y grupos locales dentro del sistema operativo linux.
 
 **Secciones:**
-  * Describiendo el sistema de archivos linux conceptos. (Teoría - Quiz)
+  * Creación de usuarios locales. (Teoría - Demostración)
+  * Creación de grupos locales. (Teoría - Demostración)
+
 
 **Laboratorio:**
-  * Explorando el sistema de archivos linux.
+  * Creación de usuarios y asignación de grupos locales.
 
-# Describiendo el sistema de archivos linux conceptos (Teoría)
+# Creación de usuarios locales. (Teoría - Demostración)
 
 **Objetivos**:
   Después de completar esta sección el estudiante estará preparado para:
-* Describir la jerarquía de sistema de archivos linux.
-* Desplazarse e interactuar sobre el sistema de archivos linux.
+* Crear usuarios locales y entender los archivos de configuración implicados.
 
-# Sistema de archivos linux conceptos (Teoría - Quiz)
+# Usuarios Locales Linux (Teoría - Demostración)
 
 ![Linux FS](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel001.png)
 
