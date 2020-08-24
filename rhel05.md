@@ -336,32 +336,67 @@ drwxr-xr-x. 2 root root 51 Aug 24 02:20 /root/find/
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
-1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
-2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
-3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
-4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
-5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
+1. Ubicar archivos que tengan la palabra sshd en todo el sistema.
+2. Ubicar archivos que tengan la palabra networkmanager.conf y que ignoren el case-sensitive.
+3. Ubicar dentro de /dev los dispositivos de tipo bloque.
+4. Ubicar los archivos que le pertenecen al usuario nova.
+5. Ubicar los archivos que tengan la extensión .repo.
 
 Solución:
 
-1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
+1. Ubicar archivos que tengan la palabra sshd en todo el sistema.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova find]# locate sshd
+/etc/pam.d/sshd
+/etc/ssh/sshd_config
+/etc/sysconfig/sshd
+/etc/systemd/system/multi-user.target.wants/sshd.service
+/usr/lib/systemd/system/sshd-keygen.target
+/usr/lib/systemd/system/sshd-keygen@.service
+/usr/lib/systemd/system/sshd.service
+/usr/lib/systemd/system/sshd.socket
+/usr/lib/systemd/system/sshd@.service
+/usr/lib64/fipscheck/sshd.hmac
+/usr/libexec/openssh/sshd-keygen
+/usr/sbin/sshd
+/usr/share/man/man5/sshd_config.5.gz
+/usr/share/man/man8/sshd.8.gz
+/usr/share/vim/vim80/syntax/sshdconfig.vim
+/var/empty/sshd 
 ```
 
-2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
+2. Ubicar archivos que tengan la palabra networkmanager.conf y que ignoren el case-sensitive.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova find]# locate -i networkmanager.conf
+/etc/NetworkManager/NetworkManager.conf
+/etc/dbus-1/system.d/org.freedesktop.NetworkManager.conf
+/usr/share/man/man5/NetworkManager.conf.5.gz
 ```
-3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
+3. Ubicar dentro de /dev los dispositivos de tipo bloque.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova find]# find /dev -type b
+/dev/loop0
+/dev/dm-1
+/dev/dm-0
+/dev/sr0
+/dev/sda2
+/dev/sda1
+/dev/sda
 ```
-4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
+4. Ubicar los archivos que le pertenecen al usuario nova.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova find]# find / -user nova 2> /dev/null
+/var/spool/mail/nova
+/home/nova
+/home/nova/.bash_logout
+/home/nova/.bash_profile
+/home/nova/.bashrc 
 ```
-5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
+5. Ubicar los archivos que tengan la extensión .repo.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# find / -name *.repo
+/etc/yum.repos.d/redhat.repo
+/etc/yum.repos.d/rhel82.repo
+/var/lib/rhsm/repo_server_val/redhat.repo
+/mnt/rhel82/media.repo
 ```
