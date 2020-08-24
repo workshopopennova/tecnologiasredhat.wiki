@@ -47,8 +47,9 @@ Ahora intentamos cambiar el grupo de un archivo
 En ambos casos no podremos realizar las operaciones porque los comandos `chown` y `chgrp` son de acceso privilegia solo de `root`. Para permitir el acceso al nuevo usuario con el comando `visudo` creamos un grupo de comandos `ARCHIVOS` para que el usuario nuevo pueda usarlos
 <br>`# su - root`
 <br>`# visudo`
-<br>`  Cmnd_Alias ARCHIVOS = /usr/bin/chgrp, /usr/bin/chown`
-<br>`  Cmnd_Alias ARCHIVOS = /usr/bin/chgrp, /usr/bin/chown`
+<br>`Cmnd_Alias ARCHIVOS = /usr/bin/chgrp, /usr/bin/chown`
+<br>`andy ALL = ARCHIVOS
+`
 
 Ahora volvemos a intentar el cambio de usuario y grupo
 <br>`# chown named a`
