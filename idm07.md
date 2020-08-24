@@ -169,6 +169,25 @@ Todos los sistemas existen en 3 ambientes
 
 Se requiere una estructura de grupos que divida primero a los servidores por ambiente, luego por sistema para que finalmente el grupo desarrollo administre todos los servidores de desarrollo, de la misma manera qa deberá administrar los servidores de qa y finalmente producción tiene un grupo definido por cada servicio, es decir facturación tiene acceso al grupo de servidores de facturación, web tendrá acceso solo al grupo del web institucional y std a los servidores del sistema de tramite documentarlo.
 
+Una vez termine con la estructura de grupos, defina 3 grupos de comandos
+<br><strong>redes</strong>
+<br>/usr/sbin/ifcfg
+<br>/usr/sbin/ifdown
+<br>/usr/sbin/ifstat
+<br>/usr/sbin/ifup
+<br><strong>almacenamiento</strong>
+<br>/usr/sbin/cfdisk
+<br>/usr/sbin/fdisk
+<br>/usr/sbin/sfdisk
+<br><strong>restart</strong>
+<br>/usr/sbin/init
+
+Defina 3 grupos de usuarios para la gestión de esos permisos en los 3 ambientes, ademas cree un 4to grupo que tenga los 3 grupos de comandos en toda la infraestructura de servidores
+
+
+
+
+
 
 
 
