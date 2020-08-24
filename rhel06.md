@@ -1,6 +1,6 @@
 # 1. Manejo básico de usuarios y grupos.
 
-![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel002.png)
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel013.png)
 
 **Meta:**
   * Entender los conceptos necesarios para la administración de usuarios y grupos.
@@ -23,9 +23,39 @@
 * Crear usuarios locales y entender los archivos de configuración implicados.
 
 # Usuarios Locales Linux (Teoría - Demostración)
+Hay tres tipos principales de cuentas de usuario: **superusuario, usuarios del sistema y usuarios habituales.**
 
-![Linux FS](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel001.png)
-
+**Superusuario**
+<br>
+La cuenta de superusuario es para la administración del sistema. El nombre del superusuario es root y la cuenta tiene UID 0. 
+El superusuario tiene acceso completo al sistema.
+<br>
+<br>
+**Usuario de sistema o Usuario de servicio**
+<br>
+El sistema tiene cuentas de usuario del sistema que son utilizadas por procesos que brindan soporte servicios. Estos procesos, o demonios, generalmente no necesitan ejecutarse como superusuario. Son cuentas no privilegiadas asignadas que les permiten proteger sus archivos y otros recursos de entre sí y de los usuarios regulares del sistema. Los usuarios no inician sesión de forma interactiva mediante un sistema cuenta de usuario.
+<br>
+<br>
+**Usuario o Usuario regular**
+<br>
+La mayoría de los usuarios tienen cuentas de usuario regulares que utilizan para su trabajo diario. Como sistema usuarios, los usuarios habituales tienen acceso limitado al sistema.
+<br>
+<br>
+**UID ranges**
+<br>
+<br>
+El **UID 0** siempre se asigna a la cuenta de superusuario, **root.**
+<br>
+<br>
+El **UID 1-200** es un rango de **"usuarios del sistema"** **asignados estáticamente** a los procesos del sistema por **Red Hat.**
+<br>
+<br>
+El **UID 201-999** es un rango de **"usuarios del sistema"** que **utilizan** los **procesos del sistema** que **no poseen archivos en el sistema de archivos.**
+<br>
+<br>
+El **UID 1000+** es el rango disponible para su asignación a **usuarios regulares.**
+<br>
+<br>
 **El siguiente cuadro referencial indica en resumen la función de cada directorio del sistema de archivos linux**
 
 | Directorio | Descripción |
@@ -40,91 +70,7 @@
 | /lib64 | Librerías 64 bits |
 | /mnt | Directorio sugerido para montar recursos de tipo NAS como cliente |
 | /opt | Directorio sugerido para instalación de software de terceros |
-| /run | Directorio de datos relevantes de procesos en ejecución (se destruye y recrea al reinicio) |
-| /usr | Jerarquía secundaria, destinada a usuarios |
-| /root | Espacio de trabajo del usuario root |
-| /sbin | Binarios y/o programas y/o ejecutables de super usuario |
-| /srv | Data para servicios provistas por el sistema |
-| /media | Montaje para dispositivos como usb, cdrom, dvd |
-| /sys | Directorio de archivos virtual, exporta información sobre dispositivos y sus controladoras |
-| /tmp | Archivos temporales |
-| /proc | Directorio de archivos virtual, documenta el kernel y estado de procesos como archivos de texto |
-| /var | Archivos Variables |
 
-# Describiendo el sistema de archivos linux conceptos (Test)
-1. ¿Que directorio contiene información sobre dispositivos lógicos?
-<br> a) /tmp
-<br> b) /boot
-<br> c) /devs
-<br> d) /dev
-
-2. ¿Que directorio contiene archivos de configuración persistentes?
-<br> a) /root
-<br> b) /etc
-<br> c) /mnt
-<br> d) /sbin
-
-3. ¿Que directorio contiene la información de logs del sistema?
-<br> a) /tmp
-<br> b) /srv
-<br> c) /var/cache
-<br> d) /var/log
-
-4. ¿Que directorio contiene información de procesos en ejecución?
-<br> a) /root
-<br> b) /opt
-<br> c) /ran
-<br> d) /run
-
-5. ¿Que directorio es utilizado para la instalación de software de terceros?
-<br> a) /bin
-<br> b) /opt
-<br> c) /media
-<br> d) /usr
-
-6. ¿Cuales de los siguientes directorios son temporales?
-<br> a) /tmp ; /var/tmp
-<br> b) /var/cache ; /var
-<br> c) /proc ; /sys
-<br> d) /mnt ; /srv
-
-7. ¿Que directorio contiene información de arranque del sistema?
-<br> a) /proc
-<br> b) /boot
-<br> c) /etc
-<br> d) /usr/local
-
-8. ¿Que directorio contiene los binarios del super usuario?
-<br> a) /var
-<br> b) /bin
-<br> c) /sbin
-<br> d) /dev
-
-9. ¿Que directorio es considerado la raíz del sistema?
-<br> a) /
-<br> b) /root
-<br> c) /home
-<br> d) /boot
-
-10. ¿Que directorio es utilizado como sugerencia para publicar recursos de servicios?
-<br> a) /srv
-<br> b) /mnt
-<br> c) /opt
-<br> d) /media
-
-Solucionario:
-| Pregunta| Alternativa |
-| --- | --- |
-| 1 | d |
-| 2 | b |
-| 3 | d |
-| 4 | d |
-| 5 | b |
-| 6 | a |
-| 7 | b |
-| 8 | c |
-| 9 | a |
-| 10 | a |
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
