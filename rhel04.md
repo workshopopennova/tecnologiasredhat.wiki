@@ -89,7 +89,6 @@ rhel-7-server-rpms/7Server/x86_64                Red Hat Enterprise Linux 7 Serv
 # Administrando paqueteria de software con yum (Teórico - Demostración)
 ![Linux FS](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel009.png)
 <br>
-<br>**Encontrar software con Yum**
 **El siguiente cuadro referencial indica en resumen la función de cada directorio del sistema de archivos linux**
 
 | Directorio | Descripción |
@@ -113,45 +112,105 @@ rhel-7-server-rpms/7Server/x86_64                Red Hat Enterprise Linux 7 Serv
 * Gestionar repositorios locales
 
 # Creando repositorios locales mediante la ISO (Demostrativo)
-<br> A continuación se indicaran los pasos necesario para la creación de repositorios locales mediante el uso de la ISO
-**1. Descargar la iso de la version de sistema operativo a utilizar**
-<br> Descargar la iso necesario de la pagina de Red Hat [Descargar ISO](https://access.redhat.com/downloads/)
-<br> Deberán autenticarse utilizando sus credenciales Red Hat.
+A continuación se indicaran los pasos necesario para la creación de repositorios locales mediante el uso de la ISO
+<br>
+**1. Descargar la iso de la versión de sistema operativo a utilizar**
+<br> Descargar la iso necesario de la pagina de Red Hat [Descargar ISO](https://access.redhat.com/downloads/). Deberán autenticarse utilizando sus credenciales Red Hat.
 
-**1. Crear una carpeta en el sistema y montar la iso 
+**2. Crear una carpeta en el sistema y montar la iso**
 ```
 [root@nova ~]# mkdir /mnt/rhel82 ; mount -o loop /root/rhel82.iso /mnt/rhel82
 ```
+**3. Configuración del repositorio local**
+```
+[root@nova ~]# cat /etc/yum.repos.d/rhel82.repo
+[rhel82-BaseOS]
+name=RHEL82 BaseOS Local Repository
+baseurl=file:///mnt/rhel82/BaseOS
+enabled=1
+gpgecheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+[rhel82-AppStream]
+name=RHEL82 AppStream Local Repository
+baseurl=file:///mnt/rhel82/AppStream
+enabled=1
+gpgecheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+```
+**Verificar que el repositorio cargue sin problema**
+```
+[root@nova ~]# yum repolist
+Updating Subscription Management repositories.
+Unable to read consumer identity
+This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
+repo id                                                               repo name
+rhel82-AppStream                                                      RHEL82 AppStream Local Repository
+rhel82-BaseOS                                                         RHEL82 BaseOS Local Repository
+[root@nova ~]# yum list all
+```
+**Instalar software para validar que el repositorio es funcional**
+```
+[root@nova ~]# yum install -y vim git net-tools
+```
 
-# Administrando paqueteria de software con yum (Teórico - Demostración)
-# Laboratorio: Explorando el sistema de archivos linux
+# Laboratorio: Configurando repositorio local e instalando software
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
-1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
-2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
-3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
-4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
-5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
+1. Configurar un repositorio local con la iso y/o url proporcionada. El nombre del repositorio deberá ser rhel82.repo y debera contener las directivas de configuración para los repositorios BaseOS y AppStream.
+2. Instalar el paquete de software git.
+3. Instalar el grupo de paquetes Networking Tools.
+4. Instalar el servicio vsftpd.
+5. Instalar el servicio httpd
+6. Desinstalar el servicio httpd y sus dependencias
+
 
 Solución:
 
-1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
+1. Configurar un repositorio local con la iso y/o url proporcionada. El nombre del repositorio deberá ser rhel82.repo y debera contener las directivas de configuración para los repositorios BaseOS y AppStream.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# cat /etc/yum.repos.d/rhel82.repo
+[rhel82-BaseOS]
+name=RHEL82 BaseOS Local Repository
+baseurl=file:///mnt/rhel82/BaseOS
+enabled=1
+gpgecheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+[rhel82-AppStream]
+name=RHEL82 AppStream Local Repository
+baseurl=file:///mnt/rhel82/AppStream
+enabled=1
+gpgecheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ```
 
-2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
+2. Instalar el paquete de software git.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# yum install -y git
 ```
-3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
+3. Instalar el grupo de paquetes Networking Tools.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# yum group install 'Networking Tools'
 ```
-4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
+4. Instalar el servicio vsftpd.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# yum install -y vsftpd 
 ```
-5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
+5. Instalar el servicio httpd
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# yum install -y httpd
+```
+6. Desinstalar el servicio httpd y sus dependencias
+<br> En este punto con el comando yum history validar que ID contiene la instalación previa de httpd para poder deshacer el cambio.
+```
+[root@nova ~]# yum history
+Updating Subscription Management repositories.
+Unable to read consumer identity
+This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
+ID     | Command line             | Date and time    | Action(s)      | Altered
+-------------------------------------------------------------------------------
+     4 | install httpd            | 2020-08-24 00:33 | Install        |   10
+     3 | group install Networking | 2020-08-24 00:29 | Install        |   13
+     2 | install -y vim git net-t | 2020-08-24 00:21 | Install        |   53
+     1 |                          | 2020-08-23 23:43 | Install        |  422 EE
+[root@nova ~]# yum history undo 4
+
 ```
