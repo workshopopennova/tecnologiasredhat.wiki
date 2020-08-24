@@ -94,19 +94,37 @@ rhel-7-server-rpms/7Server/x86_64                Red Hat Enterprise Linux 7 Serv
 
 | Directorio | Descripción |
 | --- | --- |
-| yum list '<packagename>'| Muestra los paquetes instalados y disponibles.|
-| yum search '<packagename>'|Enumera los paquetes por palabras clave que se encuentran solo en los campos de nombre y resume.|
-| yum info '<packagename>'| Muestra información detallada sobre le paquete en consulta.|
-| yum provides '<pathname>' | Muestra paquetes que coinciden con el nombre de ruta especificada. |
-| yum install '<packagename>'| Instala el paquete y sus dependencias de software. |
-| yum update '<packagename>' | Actualiza el paquete de software y sus dependencias relacionadas.|
-| yum remove '<packagename>' | Remueve el paquete de software instalado.|
+| yum list '\<packagename\>'| Muestra los paquetes instalados y disponibles.|
+| yum search '\<packagename>\'|Enumera los paquetes por palabras clave que se encuentran solo en los campos de nombre y resume.|
+| yum info '\<packagename>\'| Muestra información detallada sobre le paquete en consulta.|
+| yum provides '\<pathname>\' | Muestra paquetes que coinciden con el nombre de ruta especificada. |
+| yum install '\<packagename>\'| Instala el paquete y sus dependencias de software. |
+| yum update '\<packagename>\' | Actualiza el paquete de software y sus dependencias relacionadas.|
+| yum remove '\<packagename>\' | Remueve el paquete de software instalado.|
 | yum history | Muestra el listado de paquetes instalados y removidos.|
-| yum history undo '<num>' | Retorna al estando anterior antes de instalar o remover un paquete, esta opción borra incluso las dependencias.|
+| yum history undo '\<num>\' | Retorna al estando anterior antes de instalar o remover un paquete, esta opción borra incluso las dependencias.|
 | yum group list |Lista grupo de paquetes. Si se le agrega la palabra 'hidden' mostrara la lista completa incluida ocultos.|
-| yum group info '<groupname>'| Muestra la información del grupo de paquetes a instalar.|
-| yum group install '<groupname>'| Instala el grupo de paquetes indicado.|
+| yum group info '\<groupname>\'| Muestra la información del grupo de paquetes a instalar.|
+| yum group install '\<groupname>\'| Instala el grupo de paquetes indicado.|
 
+# Configurando repositorios locales con yum (Demostrativo)
+**Objetivos**:
+  Después de completar esta sección el estudiante estará preparado para:
+* Gestionar repositorios locales
+
+# Creando repositorios locales mediante la ISO (Demostrativo)
+<br>**Creación de repositorios locales editando archivos**
+<br>**A continuación se indicaran los pasos necesario para la creación de repositorios locales mediante el uso de la ISO**
+<br>**1. Descargar la iso de la version de sistema operativo a utilizar 
+<br> Descargar la iso necesario de la pagina de Red Hat [Descargar ISO](https://access.redhat.com/downloads/)
+<br> Deberán autenticarse utilizando sus credenciales Red Hat.
+
+<br>**1. Crear una carpeta en el sistema y montar la iso 
+```
+[root@nova ~]# mkdir /mnt/rhel82 ; mount -o loop /root/rhel82.iso /mnt/rhel82
+```
+
+# Administrando paqueteria de software con yum (Teórico - Demostración)
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
