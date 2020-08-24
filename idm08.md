@@ -1,0 +1,100 @@
+<h1>Registrar una maquina cliente al IDM y valida su funcionamiento</h1>
+
+<p>
+<strong>Meta:</strong>
+<br>Entender el proceso de instalación del cliente IDM para ejecutar operaciones en el.
+</p>
+<p>
+<strong>Objetivos:</strong>
+<br>- Instalar el cliente IDM
+<br>- Aplicar políticas de acceso al cliente IDM
+</p>
+<p>
+<strong>Secciones:</strong>
+<br>-  .(Teórico - Practico)
+<br>- Particionamient, formateo y montaje persisten de particiones swap.(Teórico - Practico)
+</p>
+<p>
+<strong>Laboratorios:</strong>
+<br><strong>- Instalación del cliente Red Hat IDM</strong>
+<br><strong>- Configuración del cliente Red Hat IDM</strong>
+<br><strong>- Validación de la regla SUDO</strong>
+<br><strong>- Gestión de equipos</strong>
+
+</p>
+
+<strong>Requisitos:</strong>
+<br><strong>- Sistema Operativo RHEL 8.2</strong>
+<br><strong>- Alumno 01:</strong><br>  - idm: 192.168.0.171 client: 192.168.0.181
+<br><strong>- Alumno 02:</strong><br>  - idm: 192.168.0.172 client: 192.168.0.182
+<br><strong>- Alumno 03:</strong><br>  - idm: 192.168.0.173 client: 192.168.0.183
+<br><strong>- Alumno 04:</strong><br>  - idm: 192.168.0.174 client: 192.168.0.184
+<br><strong>- Alumno 05:</strong><br>  - idm: 192.168.0.175 client: 192.168.0.185
+</p>
+
+<h3><strong>## Instalación del cliente Red Hat IDM</strong></h3>
+
+El proceso de instalación inicia con la habilitación de los repositorios de sistema operativo `rhel-8-for-x86_64-baseos-rpms` y `rhel-8-for-x86_64-appstream-rpms` con los comandos:
+
+`# subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms`
+
+`# subscription-manager repos --enable=rhel-8-for-x86_64-appstream-rpms`
+
+
+En caso de no contar con una suscripción activa, se puede utilizar un repositorio creado a partir del ISO de RHEL 8.2 editando el archivo de configuración de repositorio en la ruta `/etc/yum.repos.d/rhel.repo` con el siguiente contenido:
+```text
+[BaseOS]
+name=BaseOS
+enabled=1
+baseurl=<ruta de la ISO montada>/BaseOS
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+###
+[AppStream]
+name=AppStream
+enabled=1
+baseurl=<ruta de la ISO montada>/AppStream
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+###
+```
+
+
+El comando `dnf repolist` nos permitirá validar la disponibilidad de los repositorios ya sean por suscripción o por ISO
+
+`# dnf repolist`
+
+Al validar la disponibilidad de los repositorios se podrá activar el módulo de IDM con:
+
+`# dnf module enable idm:DL1`
+
+`# dnf distro-sync`
+
+Finalmente, el proceso de instalación se podrá iniciar con el comando:
+
+`# dnf module install idm:DL1/client`
+
+<h3><strong>## Configuración del cliente Red Hat IDM</strong></h3>
+
+Una vez instalado los paquetes necesarios para el servidor Red Hat IDM procedemos a configurar el servicio, para ello primero debemos validar que el servidor cumpla una resolución de nombres básica con el comando `dig`
+
+`# dig +short idm.domain01.net`
+
+A diferencia del servidor IDM el cliente debe integrarse por DNS completamente, por eso debemos cambiar la configuración del adaptador de red de la siguiente manera
+<br>`# vi /etc/sysconfig/network-scripts/ifcfg-ens*`
+<br>`DNS1=<IP del IDM Server>`
+
+Ahora ya podemos configurar el cliente IDM
+<br>`# ipa-client-install`
+<br>`Do you want to configure chrony with NTP server or pool address?: no`
+<br>`Continue to configure the system with these values?: yes`
+<br>`User authorized to enroll computers: admin`
+<br>`Password for admin@DOMAIN01.NET: ********`
+<br>`The ipa-client-install command was successful`
+
+El cliente IDM ya se encuentra instalado y configurado, ahora se podrán realizar las validaciones de las políticas de acceso definidas en el capitulo anterior
+
+<h3><br><strong>## Validación de la regla SUDO</strong></h3>
+
+Durante la creación de la regla SUDO respondimos a la sección de QUIEN y QUE pueden ejecutar la política, ahora podemos responder a la pregunta DONDE, para ellos modificamos la regla en la siguiente sección
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm601.png?raw=true"></p>
