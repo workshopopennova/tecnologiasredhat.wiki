@@ -31,7 +31,6 @@ En ambientes donde varios usuarios usan uno o más sistemas Linux, es necesario 
 SUDO permite implementar un control de acceso altamente granulado de que usuarios ejecutan que comandos. Si un usuario normal desea ejecutar un comando de root (o de cualquier otro usuario), sudo verifica en su lista de permisos y si está permitido la ejecución de ese comando para ese usuario, entonces sudo se encarga de ejecutarlo. Es decir, sudo es un programa que basado en una lista de control (/etc/sudoers) permite (o no) la ejecución al usuario que lo invocó sobre un determinado programa propiedad de otro usuario, generalmente del administrador del sistema 'root'.
 
 Para entender el concepto de SUDO con el usuario root creamos un usuario nuevo
-<br>`# `
 <br>`# useradd andy `
 <br>`# passwd andy`
 
@@ -40,18 +39,22 @@ Cambiamos al usuario nuevo y creamos algunos archivos
 <br>`# touch a b`
 
 Ahora intentamos cambiar el usuario de un archivo
-<br>'# chown named a'
+<br>`# chown named a`
 
 Ahora intentamos cambiar el grupo de un archivo
-<br>'# chgrp named b'
+<br>`# chgrp named b`
+
+En ambos casos no podremos realizar las operaciones porque los comandos `chown` y `chgrp` son de acceso privilegia solo de `root`. Para permitir el acceso al nuevo usuario con el comando `visudo` creamos un grupo de comandos `ARCHIVOS` para que el usuario nuevo pueda usarlos
+<br>`# su - root`
+<br>`# visudo`
+<br>`  Cmnd_Alias ARCHIVOS = /usr/bin/chgrp, /usr/bin/chown`
+<br>`  Cmnd_Alias ARCHIVOS = /usr/bin/chgrp, /usr/bin/chown`
+
+Ahora volvemos a intentar el cambio de usuario y grupo
+<br>`# chown named a`
+<br>`# chgrp named b`
 
 
 
-<br>`# dig +short client.opennovalabs.net`
-
-
-<strong>RETO: Usando lo aprendido cree un dominio `minombre.net` con registros reservados para 100 servidores, intente automatizar el proceso</strong>
-
-<p><br><a href="idm">volver</a></p>
-
+<br>`# `
 
