@@ -1,5 +1,5 @@
-# 1. Instalación de paquetes de software
-![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel002.png)
+# 3. Instalación de paquetes de software
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel006.png)
 
 **Meta:**
   * Descargar, instalar, actualizar y administrar paqueteria de software Red Hat.
