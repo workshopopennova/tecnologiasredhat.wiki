@@ -114,12 +114,22 @@ Con la regla terminada podemos ingresar a un terminal y validar el acceso desde 
 
 <h3><br><strong>## Gestión de equipos</strong></h3>
 
+
 Considerando que los servicios informáticos están formados por grupos de servidores divididos en ambientes como producción, desarrollo y qa, es necesario gestionar los equipos en grupos para dividirlos por su función o ambiente.
+
+Para crear un grupo de servidores ingresamos a la sección IDENTIDAD > GRUPOS > EQUIPOS
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm604.png?raw=true"></p>
+
+Para validar los integrantes de un grupo de equipos podemos usar la linea de comandos
+<br>`# kinit admin@DOMAIN01.NET`
+<br>`# ipa hostgroup-show test`
+
 A continuación se presenta 3 servicios críticos de la empresa
 <br> - Sistema de facturación
 <br> - Web institucional
 <br> - Tramite documentario
-Estos 3 servicios estan conformados por los siguientes servidores
+
+Estos 3 servicios están conformados por los siguientes servidores
 <br><strong>Sistema de facturación</strong>
 <br>webfact
 <br>appfact
@@ -135,16 +145,9 @@ Estos 3 servicios estan conformados por los siguientes servidores
 <br>dbstd
 
 Todos los sistemas existen en 3 ambientes
-<br><h4>produccion</h4>
-<br><h4>desarrollo</h4>
-<br><h4>qa</h4>
-
-Para crear un grupo de servidores ingresamos a la sección IDENTIDAD > GRUPOS > EQUIPOS
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm604.png?raw=true"></p>
-
-Para validar los integrantes de un grupo de equipos podemos usar la linea de comandos
-<br>`# kinit admin@DOMAIN01.NET`
-<br>`# ipa hostgroup-show test`
+<br>producción
+<br>desarrollo
+<br>qa
 
 Se requiere una estructura de grupos que divida primero a los servidores por ambiente, luego por sistema para que finalmente el grupo desarrollo administre todos los servidores de desarrollo, de la misma manera qa deberá administrar los servidores de qa y finalmente producción tiene un grupo definido por cada servicio, es decir facturación tiene acceso al grupo de servidores de facturación, web tendrá acceso solo al grupo del web institucional y std a los servidores del sistema de tramite documentarlo.
 
