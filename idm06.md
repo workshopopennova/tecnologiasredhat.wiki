@@ -30,6 +30,21 @@ En ambientes donde varios usuarios usan uno o más sistemas Linux, es necesario 
 
 SUDO permite implementar un control de acceso altamente granulado de que usuarios ejecutan que comandos. Si un usuario normal desea ejecutar un comando de root (o de cualquier otro usuario), sudo verifica en su lista de permisos y si está permitido la ejecución de ese comando para ese usuario, entonces sudo se encarga de ejecutarlo. Es decir, sudo es un programa que basado en una lista de control (/etc/sudoers) permite (o no) la ejecución al usuario que lo invocó sobre un determinado programa propiedad de otro usuario, generalmente del administrador del sistema 'root'.
 
+Para entender el concepto de SUDO con el usuario root creamos un usuario nuevo
+<br>`# `
+<br>`# useradd andy `
+<br>`# passwd andy`
+
+Cambiamos al usuario nuevo y creamos algunos archivos
+<br>`# su - andy`
+<br>`# touch a b`
+
+Ahora intentamos cambiar el usuario de un archivo
+<br>'# chown named a'
+
+Ahora intentamos cambiar el grupo de un archivo
+<br>'# chgrp named b'
+
 
 
 <br>`# dig +short client.opennovalabs.net`
