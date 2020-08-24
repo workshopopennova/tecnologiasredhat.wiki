@@ -72,8 +72,8 @@ Ingresamos los datos del comando chown
 Ingresamos los datos del comando chgrp
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm522.png?raw=true"></p>
 
-De esta manera registramos todos los comandos que el administrador desea delegar, sin embargo multiples roles requieren multiples permisos, por ello estos comandos de archivos los agruparemos en un GRUPO DE COMANDOS SUDO para facilitar su gestión 
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm524.png?raw=true"></p>
+De esta manera registramos todos los comandos que el administrador desea delegar, sin embargo multiples roles requieren multiples permisos, por ello estos comandos de archivos los agruparemos en un GRUPO DE COMANDOS SUDO para facilitar su gestión en la seccion POLITICAS > SUDO > GRUPO
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm523.png?raw=true"></p>
 
 Agregamos el grupo de comandos nuevo
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm524.png?raw=true"></p>
