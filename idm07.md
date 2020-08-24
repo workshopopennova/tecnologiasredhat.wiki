@@ -19,7 +19,7 @@
 <br><strong>- Instalación del cliente Red Hat IDM</strong>
 <br><strong>- Configuración del cliente Red Hat IDM</strong>
 <br><strong>- Validación de la regla SUDO</strong>
-<br><strong>- Instalación de Red Hat IDM avanzada</strong>
+<br><strong>- Gestión de equipos</strong>
 
 </p>
 
@@ -111,6 +111,23 @@ Con la regla terminada podemos ingresar a un terminal y validar el acceso desde 
 <br>`$ sudo chown root file`
 <br>`$ sudo chgrp root file`
 <br>`$ ll file`
+
+<h3><br><strong>## Gestión de equipos</strong></h3>
+
+Considerando que los servicios informáticos están formados por grupos de servidores divididos en ambientes como producción, desarrollo y qa, es necesario gestionar los equipos en grupos para dividirlos por su función o ambiente.
+A continuación se presenta 3 servicios críticos de la empresa
+<br> - Sistema de facturación
+<br> - Web institucional
+<br> - Tramite documentario
+Estos 3 servicios estan conformados por los siguientes servidores
+<br><h3>Sistema de facturación</h3>
+<br><h3>Web institucional</h3>
+<br><h3> - Tramite documentario</h3>
+
+
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm601.png?raw=true"></p>
+
 
 
 
