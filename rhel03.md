@@ -19,9 +19,6 @@
   Después de completar esta sección el estudiante estará preparado para:
 * Manejo de vi,vim,nano para edición de archivos de configuración y conocer atajos para trabajar de forma eficiente.
 
-
-# Utilizando editores de texto y atajos. (Teoría - practica)
-
 ![Vi-Vim](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel004.png)
 
 **El siguiente cuadro referencial indica en resumen la función de cada directorio del sistema de archivos linux**
