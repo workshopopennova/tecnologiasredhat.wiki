@@ -120,8 +120,7 @@ Ahora modificamos QUE puede hacer este grupo
 Seleccionamos el grupo de comandos
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm538.png?raw=true"></p>
 
-
-
+En este punto la regla se encuentra activa, la validación de la regla se realizara cuando tenga un equipo cliente registrado
 
 
 <br>`# `
