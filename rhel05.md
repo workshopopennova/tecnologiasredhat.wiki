@@ -340,7 +340,7 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 2. Ubicar archivos que tengan la palabra networkmanager.conf y que ignoren el case-sensitive.
 3. Ubicar dentro de /dev los dispositivos de tipo bloque.
 4. Ubicar los archivos que le pertenecen al usuario nova.
-5. Ubicar los archivos que tengan la extensión .repo.
+5. Ubicar en /etc los archivos que tengan la extensión .repo.
 
 Solución:
 
@@ -392,11 +392,9 @@ Solución:
 /home/nova/.bash_profile
 /home/nova/.bashrc 
 ```
-5. Ubicar los archivos que tengan la extensión .repo.
+5. Ubicar en /etc los archivos que tengan la extensión .repo.
 ```
-[root@nova ~]# find / -name *.repo
+[root@nova ~]# find /etc -name *.repo
 /etc/yum.repos.d/redhat.repo
 /etc/yum.repos.d/rhel82.repo
-/var/lib/rhsm/repo_server_val/redhat.repo
-/mnt/rhel82/media.repo
 ```
