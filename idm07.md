@@ -120,6 +120,24 @@ Considerando que los servicios informáticos están formados por grupos de servi
 Para crear un grupo de servidores ingresamos a la sección IDENTIDAD > GRUPOS > EQUIPOS
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm604.png?raw=true"></p>
 
+Agregamos un nuevo grupo
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm605.png?raw=true"></p>
+
+Ingresamos los datos del nuevo grupo
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm606.png?raw=true"></p>
+
+Seleccionamos el nuevo grupo
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm607.png?raw=true"></p>
+
+Agregamos un equipo al nuevo grupo
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm608.png?raw=true"></p>
+
+Desplazamos un equipo de la parte izquierda a la derecha
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm609.png?raw=true"></p>
+
+Aceptamos los cambios
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm610.png?raw=true"></p>
+
 Para validar los integrantes de un grupo de equipos podemos usar la linea de comandos
 <br>`# kinit admin@DOMAIN01.NET`
 <br>`# ipa hostgroup-show test`
