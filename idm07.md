@@ -17,7 +17,7 @@
 <p>
 <strong>Laboratorios:</strong>
 <br><strong>- Instalación del cliente Red Hat IDM</strong>
-<br><strong>- Instalación de Red Hat IDM</strong>
+<br><strong>- Configuración del cliente Red Hat IDM</strong>
 <br><strong>- Desinstalación de Red Hat IDM</strong>
 <br><strong>- Instalación de Red Hat IDM avanzada</strong>
 
@@ -72,99 +72,15 @@ Al validar la disponibilidad de los repositorios se podrá activar el módulo de
 
 Finalmente, el proceso de instalación se podrá iniciar con el comando:
 
-`# dnf module install idm:DL1/server`
+`# dnf module install idm:DL1/client`
 
-Considerar que el proceso de instalación puede realizarse con diferentes módulos además del servidor base, también existen otros módulos:
-<br>- server
-<br>- dns
-<br>- adtrust
-<br>- client
-
-Ahora podemos instalar los modulos de dns y el cliente idm
-<br>`# dnf module install idm:DL1/dns`
-<br>`# dnf module install idm:DL1/client`
-
-<strong>## Configuración del servidor Red Hat IDM</strong>
+<strong>## Configuración del cliente Red Hat IDM</strong>
 
 Una vez instalado los paquetes necesarios para el servidor Red Hat IDM procedemos a configurar el servicio, para ello primero debemos validar que el servidor cumpla una resolución de nombres básica con el comando `dig`
 
 `# dig +short idm.domain01.net
 
-En caso de no contar un registro DNS podemos utilizar el registro local en el archivo `/etc/hosts` para cumplir con el proceso de instalación hasta que el administrador de red cree el registro en el DNS corporativo
-
-`# echo "192.168.0.171 idm.domain01.net" >> /etc/hosts`
-
-Validamos el nuevo registro
-
-`# cat /etc/hosts`
-
-Para configurar el sistema usamos el tool `ipa-server-install` el cual realiza las preguntas necesarias para generar la configuracion del sistema
-
-`# ipa-server-install`
-
-En caso el dominio ya exista en la red o internet, el instalador nos mostrara la alerta y no permitirá configurar el sistema, en caso se de el error debemos indicarle al sistema que fuerce la configuración a pesar de existir un dominio similar
-
-`# ipa-server-install  --allow-zone-overlap`
-
-Debemos responder las preguntas de instalar con la siguiente configuración sugerida
-<br>Do you want to configure integrated DNS (BIND)?: <strong>yes</strong>
-<br>Server host name: <strong>idm.domain01.net</strong>
-<br>Please confirm the domain name: <strong>domain01.net</strong>
-<br>Please provide a realm name: <strong>DOMAIN01.NET</strong>
-<br>Directory Manager password: <strong>Passw0rd$</strong>
-<br>Password (confirm): <strong>Passw0rd$</strong>
-<br>IPA admin password: <strong>Passw0rd$</strong>
-<br>Password (confirm): <strong>Passw0rd$</strong>
-<br>Do you want to configure DNS forwarders?: <strong>no</strong>
-<br>Do you want to search for missing reverse zones?: <strong>no</strong>
-<br>Do you want to configure chrony with NTP server or pool address?: <strong>no</strong>
-<br>
-<br>Finalmente se confirman los cambios
-<br>Continue to configure the system with these values?: <strong>yes</strong>
-
-Con la instalación del sistema se debe también aperturar los servicios a través del firewall, para ello configuramos las reglas de firewall de acceso
-
-<br>`# firewall-cmd --permanent --add-service=http`
-<br>`# firewall-cmd --permanent --add-service=https`
-<br>`# firewall-cmd --permanent --add-service=ldap`
-<br>`# firewall-cmd --permanent --add-service=ldaps`
-<br>`# firewall-cmd --permanent --add-service=kerberos`
-<br>`# firewall-cmd --permanent --add-service=dns`
-<br>`# firewall-cmd --permanent --add-service=ntp`
-<br>`# firewall-cmd --reload`
-
-Ahora podemos examinar la plataforma ingresando a la ruta `https://idm.domain01.net`, de ser necesario agregar `192.168.0.171 idm.domain01.net` al archivo hosts de su estación de trabajo.
-
-<strong>## Desinstalación del servidor Red Hat IDM</strong>
-
-El proceso de desinstalación permite recuperar el sistema operativo para su uso en otras aplicaciones, para detener los servicios y desinstalarlos del sistema se debe usar el comando:
-
-`# ipa-server-install --uninstall`
-
-Posterior la desinstalación, se recomienda reiniciar el sistema para depurar cualquier información en memoria del sistema anterior.
-
-`# init 6`
-
-
-<strong>## Instalación del servidor Red Hat IDM avanzada</strong>
-
-Conociendo el proceso de instalación, podemos simplificarlo con parámetros avanzados desde la misma instalación, por ejemplo instalemos el sistema con la siguiente linea de comandos analizando las mejoras propuestas por el instructor
-
-`# ipa-server-install --realm=DOMAIN01.NET --domain=domain01.net --ds-password=Passw0rd$ --admin-password=Passw0rd$ --hostname=idm.domain01.net --ip-address=192.168.0.171 --setup-dns --forwarder 192.168.0.120 --reverse-zone=0.168.192.in-addr.arpa --idstart=60000 --idmax=10000000 --allow-zone-overlap --no-ntp` 
-
-De ser necesario, volver a configurar las reglas de firewall
-<br>`# firewall-cmd --permanent --add-service=http`
-<br>`# firewall-cmd --permanent --add-service=https`
-<br>`# firewall-cmd --permanent --add-service=ldap`
-<br>`# firewall-cmd --permanent --add-service=ldaps`
-<br>`# firewall-cmd --permanent --add-service=kerberos`
-<br>`# firewall-cmd --permanent --add-service=dns`
-<br>`# firewall-cmd --permanent --add-service=ntp`
-<br>`# firewall-cmd --reload`
-
-Una vez instalado el sistema debería realizar respaldos de la infraestructura, podría apoyarse en soluciones de respaldo sobre plataforma de virtualización o en los comandos `ipa-backup` e `ipa-restore`
-
-<p><br><a href="idm">volver</a></p>
-
-
+A diferencia del servidor IDM el cliente debe integrarse por DNS completamente, por eso debemos cambiar la configuración del adaptador de red de la siguiente manera
+`# vi /etc/sysconfig/network-scripts/ifcfg-ens*`
+`DNS1=<IP del IDM Server>`
 
