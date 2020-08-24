@@ -142,6 +142,8 @@ Para validar los integrantes de un grupo de equipos podemos usar la linea de com
 <br>`# kinit admin@DOMAIN01.NET`
 <br>`# ipa hostgroup-show test`
 
+<strong>Ejercicio Propuesto</strong>
+
 A continuación se presenta 3 servicios críticos de la empresa
 <br> - Sistema de facturación
 <br> - Web institucional
