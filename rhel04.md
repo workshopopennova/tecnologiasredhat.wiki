@@ -113,13 +113,12 @@ rhel-7-server-rpms/7Server/x86_64                Red Hat Enterprise Linux 7 Serv
 * Gestionar repositorios locales
 
 # Creando repositorios locales mediante la ISO (Demostrativo)
-<br>**Creación de repositorios locales editando archivos**
-<br>**A continuación se indicaran los pasos necesario para la creación de repositorios locales mediante el uso de la ISO**
-<br>**1. Descargar la iso de la version de sistema operativo a utilizar 
+<br> A continuación se indicaran los pasos necesario para la creación de repositorios locales mediante el uso de la ISO
+**1. Descargar la iso de la version de sistema operativo a utilizar**
 <br> Descargar la iso necesario de la pagina de Red Hat [Descargar ISO](https://access.redhat.com/downloads/)
 <br> Deberán autenticarse utilizando sus credenciales Red Hat.
 
-<br>**1. Crear una carpeta en el sistema y montar la iso 
+**1. Crear una carpeta en el sistema y montar la iso 
 ```
 [root@nova ~]# mkdir /mnt/rhel82 ; mount -o loop /root/rhel82.iso /mnt/rhel82
 ```
