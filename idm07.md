@@ -92,6 +92,9 @@ Ahora ya podemos configurar el cliente IDM
 <br>`Password for admin@DOMAIN01.NET: ********`
 <br>`The ipa-client-install command was successful`
 
+El cliente IDM ya se encuentra instalado y configurado, ahora se podrán realizar las validaciones de las políticas de acceso definidas en el capitulo anterior
+
+
 
 
 
