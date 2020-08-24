@@ -18,7 +18,7 @@
 <strong>Laboratorios:</strong>
 <br><strong>- Instalación del cliente Red Hat IDM</strong>
 <br><strong>- Configuración del cliente Red Hat IDM</strong>
-<br><strong>- Desinstalación de Red Hat IDM</strong>
+<br><strong>- Validación de la regla SUDO</strong>
 <br><strong>- Instalación de Red Hat IDM avanzada</strong>
 
 </p>
