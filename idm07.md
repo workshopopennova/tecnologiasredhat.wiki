@@ -94,6 +94,25 @@ Ahora ya podemos configurar el cliente IDM
 
 El cliente IDM ya se encuentra instalado y configurado, ahora se podrán realizar las validaciones de las políticas de acceso definidas en el capitulo anterior
 
+<h3><br><strong>## Validación de la regla SUDO</strong></h3>
+
+Durante la creación de la regla SUDO respondimos a la sección de QUIEN y QUE pueden ejecutar la política, ahora podemos responder a la pregunta DONDE, para ellos modificamos la regla en la siguiente sección
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm601.png?raw=true"></p>
+
+Buscamos nuestro cliente recién registrado y lo desplazamos de la izquierda a la derecha
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm602.png?raw=true"></p>
+
+Aceptamos los cambios en la regla<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm603.png?raw=true"></p>
+
+Con la regla terminada podemos ingresar a un terminal y validar el acceso desde el servidor `client`
+<br>`# su - andy.reyes`
+<br>`$ cd /tmp`
+<br>`$ touch file`
+<br>`$ sudo chown root file`
+<br>`$ sudo chgrp root file`
+<br>`$ ll file`
+
+
 
 
 
