@@ -92,11 +92,34 @@ Por default los logs de los sistemas RHEL se depuran en la 4ta semana, sin embar
 `# systemctl restart rsyslog`
 
 A pesar que se configura la rotación de logs para la depuratorio, existe la necesidad de mantener persistencia de estos eventos en algún lugar, por eso podemos apoyarnos en el cliente syslog, para redireccionar los logs del sistema al equipo del instructor donde @ para UDP y @@ para TCP
-
-<br>`# /etc/rsyslog.conf`
+<br>`# vi /etc/rsyslog.conf`
 <br>`*.* @@192.168.0.120:514`
+<br>`# systemctl restart rsyslog`
 
 
+<h3><strong>## Configurar syslog como servidor</strong></h3>
+
+Para implementar su propio servidor syslog use el mismo paquete rsyslog y el mismo archivo de configuración en el servidor IDM
+<br>`# vi /etc/rsyslog.conf`
+
+Descomente las linea de UDP
+<br>`module(load="imudp") # needs to be done just once`
+<br>`input(type="imudp" port="514")`
+
+Abra los puertos de firewall
+<br>`# firewall-cmd --permanent --add-por=514/udp`
+<br>`# firewall-cmd --reload`
+
+Reinicie el servicio
+<br>`# systemctl restart rsyslog`
+
+Ahora en el client IDM configure el servicio rsyslog para que apunte a su propio servidor syslog
+<br>`# vi /etc/rsyslog.conf`
+<br>`*.* @192.168.0.1171:514`
+<br>`# systemctl restart rsyslog`
+
+
+<br>`# systemctl restart rsyslog`
 
 
 <p><br><a href="idm">volver</a></p>
