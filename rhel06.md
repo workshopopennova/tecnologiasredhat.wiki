@@ -86,6 +86,10 @@ El **UID 1000+** es el rango disponible para su asignación a **usuarios regular
 ```
 [root@nova ~]# useradd -u 1001 -s /bin/bash operador1001
 ```
+<br>Asignar contraseña al usuario operador1001
+```
+[root@nova ~]# echo "redhat" | passwd --stdin operador1001
+```
 <br>Verificador los datos de uid,gid y grupos primarios y secundarios asociados a la cuenta
 ```
 [root@nova ~]# id operador1001
@@ -114,7 +118,8 @@ Es el que provee el parámetro gid que es el identificador del grupo primario, p
 <br>
 <br>**Grupo secundario o suplementarios**
 <br>
-Son los grupos que sea crean con el propósito de agrupar usuarios que realizan tareas en conjunto con un cierto propósito. Por ejemplo: developers,devops,netadmins,storageadmins, entre otros. Estos deben agregarse al usuario sin modificar su grupo primario.
+Son los grupos que sea crean con el propósito de agrupar usuarios que realizan tareas en conjunto con un cierto propósito. 
+<br>Por ejemplo: developers,devops,netadmins,storageadmins, entre otros. Estos deben agregarse al usuario sin modificar su grupo primario.
 
 **Archivo principal:** \/etc\/group
 <br>**Formato:** group01: x: 10000: user01,user02,user03
@@ -156,35 +161,77 @@ developers:x:2000:
 ```
 [root@nova ~]# groupdel devops
 ```
+<br>Crear el usuario devops01 y agregar los grupos prod, dev y qa como grupos secundarios.
+```
+[root@nova ~]# useradd devops
+[root@nova ~]# groupadd prod
+[root@nova ~]# groupadd dev
+[root@nova ~]# groupadd qa
+[root@nova ~]# usermod -aG prod devops
+[root@nova ~]# usermod -aG dev devops
+[root@nova ~]# usermod -aG qa devops
+[root@nova ~]# id devops
+uid=1002(devops) gid=1002(devops) groups=1002(devops),2001(prod),2002(dev),2003(qa)
 
+```
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
-1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
-2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
-3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
-4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
-5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
+1. Crear el grupo prod con identificador de grupo 2000
+2. Crear el grupo dev con identificador de grupo 3000
+3. Crear el grupo qa con identificador de grupo 4000
+4. Crear los usuarios jonas, martha, claudia los cuales deberán pertenecer al grupo prod como grupo secundario
+5. Crear los usuarios hannah, katharina, charlotte los cuales deberán pertenecer al grupo dev como grupo secundario.
+6. Crear los usuarios noah, helge, peter los cuales deberán pertenecer al grupo qa como grupo secundario.
+Nota: El password para todos los usuarios deberá ser ``redhat`` y deberán conservar su grupo primario.
 
 Solución:
 
-1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
+1. Crear el grupo prod con identificador de grupo 2000
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# groupadd -g 2000 prod
 ```
 
-2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
+2. Crear el grupo dev con identificador de grupo 3000
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# groupadd -g 3000 dev
 ```
-3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
+3. Crear el grupo qa con identificador de grupo 4000
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# groupadd -g 4000 qa
 ```
-4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
+4. Crear los usuarios jonas, martha, claudia los cuales deberán pertenecer al grupo prod como grupo secundario
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# useradd jonas 
+[root@nova ~]# useradd martha
+[root@nova ~]# useradd claudia
+[root@nova ~]# echo "redhat" | passwd --stdin jonas
+[root@nova ~]# echo "redhat" | passwd --stdin martha
+[root@nova ~]# echo "redhat" | passwd --stdin claudia
+[root@nova ~]# usermod -aG prod jonas
+[root@nova ~]# usermod -aG prod martha
+[root@nova ~]# usermod -aG prod claudia
 ```
-5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
+5. Crear los usuarios hannah, katharina, charlotte los cuales deberán pertenecer al grupo dev como grupo secundario.
 ```
-[root@nova ~]# fdisk /dev/nvme0n2 
+[root@nova ~]# useradd hannah 
+[root@nova ~]# useradd katharina
+[root@nova ~]# useradd charlotte
+[root@nova ~]# echo "redhat" | passwd --stdin hannah
+[root@nova ~]# echo "redhat" | passwd --stdin katharina
+[root@nova ~]# echo "redhat" | passwd --stdin charlotte
+[root@nova ~]# usermod -aG dev hannah
+[root@nova ~]# usermod -aG dev katharina
+[root@nova ~]# usermod -aG dev charlotte
+```
+6. Crear los usuarios noah, helge, peter los cuales deberán pertenecer al grupo qa como grupo secundario.
+```
+[root@nova ~]# useradd noah
+[root@nova ~]# useradd helge
+[root@nova ~]# useradd peter
+[root@nova ~]# echo "redhat" | passwd --stdin noah
+[root@nova ~]# echo "redhat" | passwd --stdin helge
+[root@nova ~]# echo "redhat" | passwd --stdin peter
+[root@nova ~]# usermod -aG qa noah
+[root@nova ~]# usermod -aG qa helge
+[root@nova ~]# usermod -aG qa peter 
 ```
