@@ -29,12 +29,20 @@
 <br><strong>- Cliente IDM</strong><br>
 </p>
 
-<h3><strong>## Establecer políticas de contraseñas</strong></h3>
+<h3><strong>## Instalar AIDE</strong></h3>
 
-A fin de asegurar la autenticación de los usuarios, se requieren definir políticas de asignación de contraseñas a la plataforma actualmente implementada, en caso la organización requiera una política diferente al default debe crearse una nueva politica
+AIDE ( Advanced Intrusion Detection Environment ) es una herramienta de detección de intrusos de código abierto, pequeña pero potente, que utiliza reglas predefinidas para verificar la integridad de archivos y directorios en sistemas operativos tipo Unix como Linux
 
-
-`# ipa pwpolicy-show --user=andy.reyes`
+<br>`# dnf -y install aide`
+<br>`# vi /etc/aide.conf`
+<br>`# aide --init`
+<br>`# cp -p /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz`
+<br>`# aide --check`
+<br>`# chmod 777 /root/anaconda-ks.cfg`
+<br>`# aide --check`
+<br>`# aide --update`
+<br>`# vi /etc/cron.d/aide`
+<br>`# 00 01 * * * root /usr/sbin/aide --update | mail -s 'Daily Check by AIDE' root`
 
 
 <p><br><a href="idm">volver</a></p>
