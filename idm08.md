@@ -47,7 +47,7 @@ Si quisiera saber cual es la politica de contraseñas aplicadas a un usuario esp
 En la sección de POLITICAS > Politicas de contraseñas agregamos una nueva politica
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm701.png?raw=true"></p>
 
-Nombramos la politica
+Nombramos la política con una prioridad
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm702.png?raw=true"></p>
 
 Es recomendable definir políticas nuevas aplicadas a grupos de usuarios, usando lo aprendido en clase creamos un grupo operadores e ingresamos al usuario a este grupo.
