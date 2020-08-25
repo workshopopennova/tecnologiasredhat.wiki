@@ -2,7 +2,7 @@
 
 <p>
 <strong>Meta:</strong>
-<br>Entender el proceso de instalación de la solución Red Hat Identity Management así como el diseño básico para una correcta implementación.
+<br>Entender el proceso de instalación de la solución Red Hat Satellite así como el diseño básico para una correcta implementación.
 </p>
 <p>
 <strong>Objetivos:</strong>
@@ -12,7 +12,7 @@
 <p>
 <strong>Secciones:</strong>
 <br>-  .(Teórico - Practico)
-<br>- Particionamient, formateo y montaje persisten de particiones swap.(Teórico - Practico)
+<br>- Particionamiento, formateo y montaje persisten de particiones swap.(Teórico - Practico)
 </p>
 <p>
 <strong>Laboratorios:</strong>
