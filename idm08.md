@@ -88,13 +88,10 @@ Nombramos la HBCA
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
 
 Ingresamos a la HBCA
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/image6/idm707.png?raw=true"></p>
-
-Ingresamos a la HBCA
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/image6/idm707.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
 
 Agregamos en QUIEN el usuario que deseamos que tenga acceso
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/image6/idm708.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
 
 En acceso agregamos el cliente IDM
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
