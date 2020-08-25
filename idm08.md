@@ -99,8 +99,11 @@ Agregamos en QUIEN el usuario que deseamos que tenga acceso
 En acceso agregamos el cliente IDM
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/image6/idm709.png?raw=true"></p>
 
-Validamos la HBCA
+Finalmente agregamos los servicios permitidos, por ahora agreguemos todos los que estén disponibles
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/image6/idm710.png?raw=true"></p>
+
+Ahora intentemos volver a iniciar un terminal al cliente IDM
+
 
 
 
