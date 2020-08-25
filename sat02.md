@@ -72,6 +72,28 @@ Puertos para la comunicación de satélite a Red Hat CDN
 | --- | --- | --- | --- |
 | 443 | TCP |HTTPS|Servicios de administración de suscripción (access.redhat.com) y conexión a Red Hat CDN (cdn.redhat.com).|
 
+Puertos para el acceso de la interfaz de usuario basada en navegador al satélite
+| Puerto | Protocolo | Servicio | Requerido para |
+| --- | --- | --- | --- |
+| 443 | TCP |HTTPS|Acceso a la interfaz de usuario basada en navegador para Satellite.|
+| 80 | TCP |HTTP|Redirección a HTTPS para acceder a la interfaz de usuario web a satélite (opcional).|
+
+Puertos para la comunicación de cliente a satélite
+| Puerto | Protocolo | Servicio | Requerido para |
+| --- | --- | --- | --- |
+| 80 | TCP |HTTP|Anaconda, yum, para obtener certificados, plantillas de Katello y para descargar el firmware de iPXE.|
+| 443 | TCP |HTTPS|
+Servicios de administración de suscripción, yum, servicios de telemetría y para la conexión al agente de Katello.|
+| 5646 | TCP |AMQP|El enrutador de despacho Capsule Qpid al enrutador de despacho Qpid en Satellite.|
+| 5647 | TCP |AMQP|Agente de Katello para comunicarse con el enrutador de despacho Qpid de Satellite.|
+| 8000 | TCP |HTTP|Anaconda para descargar plantillas kickstart a hosts y para descargar firmware iPXE.|
+| 8140 | TCP |HTTPS|Conexiones de Puppet agent a Puppet master.|
+| 9090 | TCP |HTTPS|Envío de informes SCAP a la cápsula integrada, para la imagen de descubrimiento durante el aprovisionamiento para comunicarse con Satellite Server y copiar las claves SSH para la configuración de ejecución remota (Rex)
+.|
+| 8140 | TCP |HTTPS|Conexiones de Puppet agent a Puppet master.|
+| 8140 | TCP |HTTPS|Conexiones de Puppet agent a Puppet master.|
+
+
 
 
 # Instalación de Red Hat Satellite. (Demostración)
