@@ -1,4 +1,4 @@
-# 1. Manejo básico de usuarios y grupos.
+# 6. Manejo básico de usuarios y grupos.
 
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel013.png)
 
@@ -56,21 +56,26 @@ El **UID 201-999** es un rango de **"usuarios del sistema"** que **utilizan** lo
 El **UID 1000+** es el rango disponible para su asignación a **usuarios regulares.**
 <br>
 <br>
-**El siguiente cuadro referencial indica en resumen la función de cada directorio del sistema de archivos linux**
-
-| Directorio | Descripción |
+**Archivo principal:** \/etc\/passwd
+**Formato:**
+<br>
+user01: x :1000:1000:User One:/home/user01:/bin/bash
+<br>
+<br>
+**Las columnas representan la siguiente informacion:**
+| Columna | Descripción |
 | --- | --- |
 | / | Jerarquía Principal, conocida como raíz |
-| /bin | Binarios y/o programas y/o ejecutables de usuarios regulares |
-| /boot | Ejecutables, drivers, archivos de configuración de arranque |
-| /dev | Dispositivos físicos y lógicos |
-| /etc | Archivos de configuración del sistema operativo |
-| /home | Espacio de trabajo de usuarios regulares |
-| /lib | Librerías 32 bits |
-| /lib64 | Librerías 64 bits |
-| /mnt | Directorio sugerido para montar recursos de tipo NAS como cliente |
-| /opt | Directorio sugerido para instalación de software de terceros |
+| / | Jerarquía Principal, conocida como raíz |
+| / | Jerarquía Principal, conocida como raíz |
 
+<br>usuario
+<br>password
+<br>uid
+<br>gid
+<br>gecos o Descripcion
+<br>home directory
+<br>shell
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
