@@ -60,6 +60,33 @@ Es una buena practica actualizar la informacion de forma programada
 <br>`# vi /etc/cron.d/aide`
 <br>`00 00 * * * root /usr/sbin/aide --update`
 
+<h3><strong>## Instalar AIDE</strong></h3>
+
+El servicio de auditoría de linux (audit) permite vigilar el acceso a ciertos ficheros y directorios sobre los que deseamos tener control.
+
+Verificamos las reglas de auditoria activadas
+<br>`# auditctl -l`
+
+Creamos un archivo para nuestra auditoria
+<br>`# touch /root/file01.txt`
+
+Creamos una regla de auditoria para el archivo
+<br>`# auditctl -w /root/file01.txt -p wa -k file01_changes`
+
+Volvemos a validar la lista de reglas
+<br>`# auditctl -l`
+
+Realizamos algunos cambios en el archivo y verificamos la auditoria con:
+<br>`# ausearch -k file01_changes`
+
+Podemos realizar el mismo procedimiento para carpetas
+<br>`# mkdir /folder01`
+<br>`# auditctl -w /folder01 -p wa -k folder01_changes`
+<br>`# touch /folder01/file01`
+<br>`# ausearch -k folder01_changes`
+
+
+
 
 
 
