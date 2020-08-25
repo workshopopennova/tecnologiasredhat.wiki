@@ -7,14 +7,12 @@
 <p>
 <strong>Objetivos:</strong>
 <br>- Crear usuarios
-<br>- Gestionar grupos
-<br>- Definir políticas de usuarios
+<br>- Crear grupos
 
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>-  .(Teórico - Practico)
-<br>- Particionamient, formateo y montaje persisten de particiones swap.(Teórico - Practico)
+<br>- Gestión de usuarios y grupos
 </p>
 <p>
 <strong>Laboratorios:</strong>
