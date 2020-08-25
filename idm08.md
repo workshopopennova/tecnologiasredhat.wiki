@@ -17,7 +17,7 @@
 <p>
 <strong>Laboratorios:</strong>
 <br><strong>- Establecer políticas de contraseñas</strong>
-<br><strong>- Configuración del cliente Red Hat IDM</strong>
+<br><strong>- Establecer HBCA</strong>
 <br><strong>- Validación de la regla SUDO</strong>
 <br><strong>- Gestión de equipos</strong>
 
@@ -67,5 +67,12 @@ Creamos la política y la aplicamos al grupo operadores, luego volvemos a verifi
 
 Ahora creamos otra política asociada a un nuevo grupo, pero con una mejor prioridad, incluimos a ese usuario en el grupo y volvemos a ejecutar el comando
 `# ipa pwpolicy-show --user=andy.reyes`
+
+<h3><strong>## Establecer HBCA</strong></h3>
+
+IDM permite gestionar acceso a servicios dentro de un equipo registrado, sin embargo por default todos los usuarios tienen acceso a todos los hosts, para ello vamos a desactivar el acceso deshabilitando las HBCA default
+
+Ingresamos a la seccion POLITICAS> Reglas HBAC
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm703.png?raw=true"></p>
 
 
