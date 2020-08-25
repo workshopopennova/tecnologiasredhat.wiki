@@ -12,8 +12,7 @@
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>-  .(Teórico - Practico)
-<br>- Particionamient, formateo y montaje persisten de particiones swap.(Teórico - Practico)
+<br>- Gestión de eventos
 </p>
 <p>
 <strong>Laboratorios:</strong>
