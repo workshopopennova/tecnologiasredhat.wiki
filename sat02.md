@@ -61,6 +61,29 @@ subscription-manager repos --enable=rhel-7-server-rpms \
 --enable=rhel-7-server-ansible-2.8-rpms
 ```
 
+Instalando Red Hat Satellite packages
+```
+yum update
+```
+``` 
+yum install satellite
+```
+```
+yum install chrony
+systemctl start chronyd
+systemctl enable chronyd
+yum install sos
+```
+```
+satellite-installer --scenario satellite \
+--foreman-initial-organization "initial_organization_name" \
+--foreman-initial-location "initial_location_name" \
+--foreman-initial-admin-username admin_user_name \
+--foreman-initial-admin-password admin_password
+```
+
+
+
 `# subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms`
 
 `# subscription-manager repos --enable=rhel-8-for-x86_64-appstream-rpms`
