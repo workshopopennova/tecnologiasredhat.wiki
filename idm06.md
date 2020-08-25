@@ -7,12 +7,10 @@
 <p>
 <strong>Objetivos:</strong>
 <br>- Crear reglas de acceso
-<br>- Aplicar reglas de acceso
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>-  .(Teórico - Practico)
-<br>- Particionamient, formateo y montaje persisten de particiones swap.(Teórico - Practico)
+<br>- Gestión de permisos SUDO
 </p>
 <p>
 <strong>Laboratorios:</strong>
