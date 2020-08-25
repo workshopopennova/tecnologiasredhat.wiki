@@ -86,6 +86,16 @@ Podemos realizar el mismo procedimiento para carpetas
 <br>`# touch /folder01/file01`
 <br>`# ausearch -k folder01_changes`
 
+<h3><strong>## Configurar syslog</strong></h3>
+
+Por default los logs de los sistemas RHEL se depuran en la 4ta semana, sin embargo si el administrador desea cambiar esta configuración puede modificar el archivo `/etc/logrotate.conf` y reiniciar el servicio
+`# systemctl restart rsyslog`
+
+A pesar que se configura la rotación de logs para la depuratorio, existe la necesidad de mantener persistencia de estos eventos en algún lugar, por eso podemos apoyarnos en el cliente syslog, para redireccionar los logs del sistema al equipo del instructor donde @ para UDP y @@ para TCP
+
+`# /etc/rsyslog.conf`
+`*.* @@192.168.0.120:514`
+
 
 
 <p><br><a href="idm">volver</a></p>
