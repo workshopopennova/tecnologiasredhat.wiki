@@ -30,7 +30,7 @@
 
 <h3><strong>## Establecer políticas de contraseñas</strong></h3>
 
-A fin de asegurar la autenticacion de los usuarios, se requieren definir politicas de asignacion de contraseñas a la plataforma actualmente implementada, en caso la organizacion requiera un lineamiento al siguiente
+A fin de asegurar la autenticación de los usuarios, se requieren definir políticas de asignación de contraseñas a la plataforma actualmente implementada, en caso la organización requiera una política diferente al default debe crearse una nueva politica
 
 <br>Vida máxima (días): 90
 <br>Vida mínima (horas): 1
@@ -41,5 +41,23 @@ A fin de asegurar la autenticacion de los usuarios, se requieren definir politic
 <br>Falló reajuste de intervalo (seconds): 60
 <br>Duración de bloqueo (seconds): 600
 
-`#`
+Si quisiera saber cual es la politica de contraseñas aplicadas a un usuario especifico, usamos el comando
+`# ipa pwpolicy-show --user=andy.reyes`
+
+Es recomendable definir politicas nuevas aplicadas a grupos de usuarios, usando lo aprendido en clase creamos un grupo operadores e ingresamos al usuario a este grupo.
+
+Luego creamos una política de contraseñas mas exigente
+<br>Vida máxima (días): 45
+<br>Vida mínima (horas): 1
+<br>Tamaño del historial: 6
+<br>Clases de caracteres: 1
+<br>Longitud mínima: 9
+<br>Número máximo de fallas: 3
+<br>Falló reajuste de intervalo: 30
+<br>Duración de bloqueo: 900
+
+Creamos la política y la aplicamos al grupo operadores, luego volvemos a verificar el usuario
+`# ipa pwpolicy-show --user=andy.reyes`
+
+
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm601.png?raw=true"></p>
