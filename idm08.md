@@ -17,9 +17,6 @@
 <strong>Laboratorios:</strong>
 <br><strong>- Establecer políticas de contraseñas</strong>
 <br><strong>- Establecer HBCA</strong>
-<br><strong>- Validación de la regla SUDO</strong>
-<br><strong>- Gestión de equipos</strong>
-
 </p>
 
 <strong>Requisitos:</strong>
