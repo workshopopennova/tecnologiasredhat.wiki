@@ -15,7 +15,7 @@
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Instalación de Red Hat Satellite</strong>
+<br>- Instalación de Red Hat Satellite
 </p>
 
 # Validación de pre-requisitos para la instalación de Red Hat Satellite
