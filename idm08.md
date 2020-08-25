@@ -85,19 +85,19 @@ Antes de agregar cualquier regla, intentemos abrir un nuevo terminal para ingres
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
 
 Nombramos la HBCA
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm706.png?raw=true"></p>
 
 Ingresamos a la HBCA
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm707.png?raw=true"></p>
 
 Agregamos en QUIEN el usuario que deseamos que tenga acceso
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm708.png?raw=true"></p>
 
 En acceso agregamos el cliente IDM
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm709.png?raw=true"></p>
 
 Finalmente agregamos los servicios permitidos, por ahora agreguemos todos los que estén disponibles
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm710.png?raw=true"></p>
 
 Ahora intentemos volver a iniciar un terminal al cliente IDM
 
