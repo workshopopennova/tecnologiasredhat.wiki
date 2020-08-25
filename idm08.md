@@ -59,5 +59,8 @@ Luego creamos una política de contraseñas mas exigente
 Creamos la política y la aplicamos al grupo operadores, luego volvemos a verificar el usuario
 `# ipa pwpolicy-show --user=andy.reyes`
 
+Ahora creamos otra política asociada a un nuevo grupo, pero con una mejor prioridad, incluimos a ese usuario en el grupo y volvemos a ejecutar el comando
+`# ipa pwpolicy-show --user=andy.reyes`
+
 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm601.png?raw=true"></p>
