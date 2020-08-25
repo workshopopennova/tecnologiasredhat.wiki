@@ -117,10 +117,9 @@ Ahora en el client IDM configure el servicio rsyslog para que apunte a su propio
 <br>`# vi /etc/rsyslog.conf`
 <br>`*.* @192.168.0.1171:514`
 <br>`# systemctl restart rsyslog`
+<br>`# logger prueba`
 
-
-<br>`# systemctl restart rsyslog`
-
+Validemos el archivo `/var/log/messages` del servidor IDM y debe incluir también los eventos del cliente IDM
 
 <p><br><a href="idm">volver</a></p>
 
