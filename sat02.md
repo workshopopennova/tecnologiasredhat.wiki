@@ -31,7 +31,7 @@ Los siguientes requisitos se aplican al sistema operativo base:
 * Una máscara de sistema de 0022 (umask 0022)
 * Resolución DNS completa registro A y PTR usando un nombre de dominio completamente calificado
 
-El servidor en el cual se instalara satellite deberá ser dedicado para este servicio.
+NOTA: El servidor en el cual se instalara satellite deberá ser dedicado para este servicio.
 
 **Requerimientos de almacenamiento**
 
@@ -48,7 +48,31 @@ El servidor en el cual se instalara satellite deberá ser dedicado para este ser
 | /opt | 3 GB | Not Applicable |
 | /opt/puppetlabs | 500 MB | Not Applicable |
 
+**Directrices para sistema de archivos**
+* Utilice el sistema de archivos XFS para Red Hat Satellite 6 porque no tiene las limitaciones de inodo que tiene ext4. Debido a que Satellite Server usa muchos enlaces simbólicos, es probable que su sistema se quede sin inodos si usa ext4 con su configuracion por defecto.
+* No use NFS con MongoDB porque MongoDB no usa I/O convencional para acceder a archivos de datos y ocurren problemas de rendimiento cuando tanto los archivos de datos como los archivos de diario están alojados en NFS. Si es necesario para usar NFS, monte el volumen con las siguientes opciones en el archivo /etc/fstab: bg, nolock y noatime.
+* No utilice NFS para el almacenamiento de datos de Pulp. El uso de NFS para Pulp tiene un impacto negativo en el rendimiento de la sincronización de contenido.
+* Do not use the GFS2 file system as the input-output latency is too high.
+
+**Almacenamiento de archivos de log**
+* Los archivos de log son escritos en `/var/log/messages/`, `/var/log/httpd/`, and `/var/lib/foreman-proxy/openscap/content/`
+
+NOTA: La cantidad exacta de almacenamiento que necesita para los mensajes de registro depende de su instalación y configuración
+
+**Navegadores soportados**
+Satellite soporta versiones recientes de: Firefox y Google Chrome.
+
+
 *El tamaño del tiempo de ejecución se midió con los repositorios de Red Hat Enterprise Linux 6, 7 y 8 sincronizados.
+
+**Requerimientos de puertos y firewall**
+
+Puertos para la comunicación de satélite a Red Hat CDN
+| Puerto | Protocolo | Servicio | Requerido para |
+| --- | --- | --- | --- |
+| 443 | TCP |HTTPS|Servicios de administración de suscripción (access.redhat.com) y conexión a Red Hat CDN (cdn.redhat.com).|
+
+
 
 # Instalación de Red Hat Satellite. (Demostración)
 
