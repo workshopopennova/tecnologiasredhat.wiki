@@ -95,12 +95,54 @@ Puertos para la comunicación de cliente a satélite
 | 5000 | TCP|HTTPS| Connection to Katello for the Docker registry (Optional).|
 
 
+Puertos para comunicación satélite a cápsula
+| Puerto | Protocolo | Servicio | Requerido para |
+| --- | --- | --- | --- |
+| 443 | TCP |HTTPS|Conexiones al servidor Pulp en la cápsula.|
+| 9090 | TCP |HTTPS|Conexiones al proxy en la cápsula.|
+| 80| TCP |HTTP|Descarga de un disco de arranque (opcional)
 
-
+Puertos de red opcionales
+| Puerto | Protocolo | Servicio | Requerido para |
+| --- | --- | --- | --- |
+| 22 | TCP |SSH|Comunicaciones basadas en satélite y cápsula, para ejecución remota (Rex) y Ansible.|
+| 443 | TCP |HTTPS|Comunicaciones basadas en satélites, para recursos informáticos de vCenter.|
+| 5000| TCP |HTTP|Comunicaciones por satélite, para recursos informáticos en OpenStack o para ejecutar contenedores.|
+|22,16514| TCP |SSH,SSL/TLS|Comunicaciones por satélite, para recursos informáticos en libvirt.|
+|389,636|TCP|LDAP,LDAPS|Comunicaciones satellite, para LDAP y fuentes de autenticación LDAP seguras.|
+|5900 to 5930|TCP|SSL/TLS|Comunicaciones satellite, para la consola NoVNC en la interfaz de usuario web a los hipervisores.|
 
 # Instalación de Red Hat Satellite. (Demostración)
+Verificando resolución DNS
+```
+ping -c1 localhost
+```
+```
+ping -c1 `hostname -f
+```
+Es buena idea indicar el el archivo /etc/hosts
+***<IP> <FQDN Satellite> <Short name Satellite>***
+```
+192.168.0.140 satellite.opennova.pe satellite
+```
+Habilitación de conexiones de un cliente a un servidor satélite
+```
+firewall-cmd \
+--add-port="80/tcp" --add-port="443/tcp" \
+--add-port="5647/tcp" --add-port="8000/tcp" \
+--add-port="8140/tcp" --add-port="9090/tcp" \
+--add-port="53/udp" --add-port="53/tcp" \
+--add-port="67/udp" --add-port="69/udp" \
+--add-port="5000/tcp"
+```
+```
+firewall-cmd --runtime-to-permanent
+```
+```
+firewall-cmd --list-all
+```
 
-El proceso de instalación inicia con la habilitación de los siguientes repositorios:
+Habilitación de los siguientes repositorios:
 ```
 subscription-manager repos --enable=rhel-7-server-rpms \
 --enable=rhel-7-server-satellite-6.7-rpms \
@@ -108,10 +150,22 @@ subscription-manager repos --enable=rhel-7-server-rpms \
 --enable=rhel-server-rhscl-7-rpms \
 --enable=rhel-7-server-ansible-2.8-rpms
 ```
+Borrar metadata yum
+```
+yum clean all
+```
+Verificar repositorios configurados
+``` 
+yum repolist enabled
+```
 
 Instalando Red Hat Satellite packages
+Antes de instalar se recomienda siempre actualizar el sistema y reiniciar
 ```
 yum update
+```
+```
+reboot
 ```
 ``` 
 yum install satellite
