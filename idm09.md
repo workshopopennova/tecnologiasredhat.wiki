@@ -33,16 +33,32 @@
 
 AIDE ( Advanced Intrusion Detection Environment ) es una herramienta de detección de intrusos de código abierto, pequeña pero potente, que utiliza reglas predefinidas para verificar la integridad de archivos y directorios en sistemas operativos tipo Unix como Linux
 
+Para configurar AIDE instalamos el rpm
 <br>`# dnf -y install aide`
-<br>`# vi /etc/aide.conf`
+
+En caso quisieramosmodificar la configuracion editamos el archivo `/etc/aide.conf`
+
+Para inicializar la base de datos 
 <br>`# aide --init`
 <br>`# cp -p /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz`
+
+Para verificar la auditorio
 <br>`# aide --check`
+
+Intentamos modificar un archivo
 <br>`# chmod 777 /root/anaconda-ks.cfg`
+
+Volvemos a verificar
 <br>`# aide --check`
+
+En caso no veamos cambios, podemos forzar una actualización con
 <br>`# aide --update`
+
+Es una buena practica actualizar la informacion de forma programada
 <br>`# vi /etc/cron.d/aide`
-<br>`# 00 01 * * * root /usr/sbin/aide --update | mail -s 'Daily Check by AIDE' root`
+<br>`# 00 00 * * * root /usr/sbin/aide --update`
+
+
 
 
 <p><br><a href="idm">volver</a></p>
