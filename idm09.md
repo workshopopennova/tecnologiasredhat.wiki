@@ -56,7 +56,7 @@ En caso no veamos cambios, podemos forzar una actualización con
 
 Es una buena practica actualizar la informacion de forma programada
 <br>`# vi /etc/cron.d/aide`
-<br>`# 00 00 * * * root /usr/sbin/aide --update`
+<br>`00 00 * * * root /usr/sbin/aide --update`
 
 
 
