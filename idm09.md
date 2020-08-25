@@ -93,8 +93,9 @@ Por default los logs de los sistemas RHEL se depuran en la 4ta semana, sin embar
 
 A pesar que se configura la rotación de logs para la depuratorio, existe la necesidad de mantener persistencia de estos eventos en algún lugar, por eso podemos apoyarnos en el cliente syslog, para redireccionar los logs del sistema al equipo del instructor donde @ para UDP y @@ para TCP
 
-`# /etc/rsyslog.conf`
-`*.* @@192.168.0.120:514`
+<br>`# /etc/rsyslog.conf`
+<br>`*.* @@192.168.0.120:514`
+
 
 
 
