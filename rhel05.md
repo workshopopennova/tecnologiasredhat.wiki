@@ -341,6 +341,8 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 3. Ubicar dentro de /dev los dispositivos de tipo bloque.
 4. Ubicar los archivos que le pertenecen al usuario nova.
 5. Ubicar en /etc los archivos que tengan la extensión .repo.
+6. Crear un respaldo con tar del directorio /etc el formato de compresión utilizado sera xz. El respaldo deberá ser guardado en /root.
+7. Crear un sosreport para atención del caso de soporte 1000203040. Una vez creado desempaquetar e inspeccionar.
 
 Solución:
 
@@ -397,4 +399,40 @@ Solución:
 [root@nova ~]# find /etc -name *.repo
 /etc/yum.repos.d/redhat.repo
 /etc/yum.repos.d/rhel82.repo
+```
+6. Crear un respaldo con tar del directorio /etc el formato de compresión utilizado sera xz. El respaldo deberá ser guardado en /root.
+```
+[root@nova ~]# tar -Jcvf /root/etc.tar.xz /etc
+```
+7. Crear un sosreport para atención del caso de soporte 1000203040. Una vez creado desempaquetar e inspeccionar.
+```
+[root@nova tmp]# sosreport
+
+sosreport (version 3.8)
+
+This command will collect diagnostic and configuration information from
+this Red Hat Enterprise Linux system and installed applications.
+
+An archive containing the collected information will be generated in
+/var/tmp/sos.hgmmj0x2 and may be provided to a Red Hat support
+representative.
+
+Any information provided to Red Hat will be treated in accordance with
+the published support policies at:
+
+  https://access.redhat.com/support/
+
+The generated archive may contain data considered sensitive and its
+content should be reviewed by the originating organization before being
+passed to any third party.
+
+No changes will be made to system configuration.
+
+Press ENTER to continue, or CTRL-C to quit.
+
+Please enter the case id that you are generating this report for []: 1000203040
+...
+[root@nova tmp]# cd /var/tmp
+[root@nova tmp]# tar -Jxvf sosreport-nova-1000203040-2020-08-25-evmdnig.tar.xz
+[root@nova tmp]# cd sosreport-nova-1000203040-2020-08-25-evmdnig
 ```
