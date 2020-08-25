@@ -17,9 +17,9 @@
 <p>
 <strong>Laboratorios:</strong>
 <br><strong>- Instalar AIDE</strong>
-<br><strong>- Establecer HBCA</strong>
-<br><strong>- Validación de la regla SUDO</strong>
-<br><strong>- Gestión de equipos</strong>
+<br><strong>- Configurar AUDIT</strong>
+<br><strong>- Configurar syslog</strong>
+<br><strong>- Configurar syslog como servidor</strong>
 
 </p>
 
