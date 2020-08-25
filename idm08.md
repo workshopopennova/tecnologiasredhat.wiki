@@ -44,7 +44,13 @@ A fin de asegurar la autenticación de los usuarios, se requieren definir polít
 Si quisiera saber cual es la politica de contraseñas aplicadas a un usuario especifico, usamos el comando
 `# ipa pwpolicy-show --user=andy.reyes`
 
-Es recomendable definir politicas nuevas aplicadas a grupos de usuarios, usando lo aprendido en clase creamos un grupo operadores e ingresamos al usuario a este grupo.
+En la sección de POLITICAS > Politicas de contraseñas agregamos una nueva politica
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm701.png?raw=true"></p>
+
+Nombramos la politica
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm702.png?raw=true"></p>
+
+Es recomendable definir políticas nuevas aplicadas a grupos de usuarios, usando lo aprendido en clase creamos un grupo operadores e ingresamos al usuario a este grupo.
 
 Luego creamos una política de contraseñas mas exigente
 <br>Vida máxima (días): 45
@@ -63,4 +69,3 @@ Ahora creamos otra política asociada a un nuevo grupo, pero con una mejor prior
 `# ipa pwpolicy-show --user=andy.reyes`
 
 
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm601.png?raw=true"></p>
