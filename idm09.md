@@ -60,9 +60,9 @@ Es una buena practica actualizar la informacion de forma programada
 <br>`# vi /etc/cron.d/aide`
 <br>`00 00 * * * root /usr/sbin/aide --update`
 
-<h3><strong>## Instalar AIDE</strong></h3>
+<h3><strong>## Configurar AUDIT</strong></h3>
 
-El servicio de auditoría de linux (audit) permite vigilar el acceso a ciertos ficheros y directorios sobre los que deseamos tener control.
+El servicio de auditoria de linux (audit) permite vigilar el acceso a ciertos ficheros y directorios sobre los que deseamos tener control.
 
 Verificamos las reglas de auditoria activadas
 <br>`# auditctl -l`
@@ -82,11 +82,9 @@ Realizamos algunos cambios en el archivo y verificamos la auditoria con:
 Podemos realizar el mismo procedimiento para carpetas
 <br>`# mkdir /folder01`
 <br>`# auditctl -w /folder01 -p wa -k folder01_changes`
+<br>`# ausearch -k folder01_changes`
 <br>`# touch /folder01/file01`
 <br>`# ausearch -k folder01_changes`
-
-
-
 
 
 
