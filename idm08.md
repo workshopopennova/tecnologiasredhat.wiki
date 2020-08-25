@@ -72,7 +72,37 @@ Ahora creamos otra política asociada a un nuevo grupo, pero con una mejor prior
 
 IDM permite gestionar acceso a servicios dentro de un equipo registrado, sin embargo por default todos los usuarios tienen acceso a todos los hosts, para ello vamos a desactivar el acceso deshabilitando las HBCA default
 
-Ingresamos a la seccion POLITICAS> Reglas HBAC
+Ingresamos a la seccion POLITICAS>HBAC y seleccionamos la primera política
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm703.png?raw=true"></p>
+
+Ejecutamos la acción de DESACTIVAR
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm704.png?raw=true"></p>
+
+Repetimos el proceso hasta tener todas las HBAC desactivadas
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
+
+Antes de agregar cualquier regla, intentemos abrir un nuevo terminal para ingresar al cliente IDM, no deberia tener acceso porque desactivo el acceso default, ahora si intentemos agregar una nueva HBCA
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm705.png?raw=true"></p>
+
+Nombramos la HBCA
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/image6/idm706.png?raw=true"></p>
+
+Ingresamos a la HBCA
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/image6/idm707.png?raw=true"></p>
+
+Ingresamos a la HBCA
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/image6/idm707.png?raw=true"></p>
+
+Agregamos en QUIEN el usuario que deseamos que tenga acceso
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/image6/idm708.png?raw=true"></p>
+
+En acceso agregamos el cliente IDM
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/image6/idm709.png?raw=true"></p>
+
+Validamos la HBCA
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/image6/idm710.png?raw=true"></p>
+
+
+
 
 
