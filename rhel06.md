@@ -9,21 +9,21 @@
   * Entender el procedimiento de creación de usuarios y grupos locales dentro del sistema operativo linux.
 
 **Secciones:**
-  * Creación de usuarios locales. (Teoría - Demostración)
-  * Creación de grupos locales. (Teoría - Demostración)
+  * Administración de usuarios locales. (Teoría - Demostración)
+  * Administración de grupos locales. (Teoría - Demostración)
 
 
 **Laboratorio:**
   * Creación de usuarios y asignación de grupos locales.
 
-# Creación de usuarios locales. (Teoría - Demostración)
+# Administración de usuarios locales. (Teoría - Demostración)
 
 **Objetivos**:
   Después de completar esta sección el estudiante estará preparado para:
 * Crear usuarios locales y entender los archivos de configuración implicados.
 
 # Usuarios Locales Linux (Teoría - Demostración)
-Hay tres tipos principales de cuentas de usuario: **superusuario, usuarios del sistema y usuarios habituales.**
+Hay tres tipos principales de cuentas de usuario: **superusuario, usuarios del sistema y usuarios regulares.**
 
 **Superusuario**
 <br>
@@ -57,25 +57,105 @@ El **UID 1000+** es el rango disponible para su asignación a **usuarios regular
 <br>
 <br>
 **Archivo principal:** \/etc\/passwd
-**Formato:**
-<br>
-user01: x :1000:1000:User One:/home/user01:/bin/bash
+<br>**Formato:** user01: x :1000:1000:User One:\/home\/user01:\/bin\/bash
 <br>
 <br>
 **Las columnas representan la siguiente informacion:**
 | Columna | Descripción |
 | --- | --- |
-| / | Jerarquía Principal, conocida como raíz |
-| / | Jerarquía Principal, conocida como raíz |
-| / | Jerarquía Principal, conocida como raíz |
+| 1 | Nombre del usuario.|
+| 2 | Password encryptado en /etc/shadow.|
+| 3 | Identificador de usuario uid. |
+| 4 | Identificador de grupo guid.|
+| 5 | Descripción o Gecos.|
+| 5 | Directorio de trabajo.|
+| 6 | Shell.|
 
-<br>usuario
-<br>password
-<br>uid
-<br>gid
-<br>gecos o Descripcion
-<br>home directory
-<br>shell
+# Creación de usuarios locales. (Teoría - Demostración)
+**Comando para crear usuario**
+<br>``useradd <opciones> <username>``
+<br>**Comando para modificar usuario**
+<br>``usermod <opciones> <username>``
+<br>**Comando para borrar usuario**
+<br>``userdel <opciones> <username>``
+<br>**Comando para listar opciones**
+<br>``useradd --help o usermod --help o userdel --help``
+<br>
+<br>**Ejemplos**
+<br>Crear usuario con uid 1001 y shell /bin/bash
+```
+[root@nova ~]# useradd -u 1001 -s /bin/bash operador1001
+```
+<br>Verificador los datos de uid,gid y grupos primarios y secundarios asociados a la cuenta
+```
+[root@nova ~]# id operador1001
+uid=1001(operador1001) gid=1001(operador1001) groups=1001(operador1001)
+```
+<br>Modificar el nombre del usuario operador1001 por operador100
+```
+[root@nova ~]# usermod -l operador100 operador1001
+```
+<br>Eliminar la cuenta operador100
+```
+[root@nova ~]# userdel -r operador100
+```
+# Administración de grupos locales. (Teoría - Demostración)
+
+**Objetivos**:
+  Después de completar esta sección el estudiante estará preparado para:
+* Crear grupos locales y entender los archivos de configuración implicados.
+
+# Grupos Locales Linux (Teoría - Demostración)
+Hay dos tipos de grupos: **grupos primarios, grupos secundarios o suplementarios.**
+<br>
+<br>**Grupos primarios**
+<br>
+Es el que provee el parámetro gid que es el identificador del grupo primario, por lo general cuando se crea un usuario este grupo se crea con el mismo nombre del usuario y sirve para asignar los permisos para ese usuario a los recursos del sistema.
+<br>
+<br>**Grupo secundario o suplementarios**
+<br>
+Son los grupos que sea crean con el propósito de agrupar usuarios que realizan tareas en conjunto con un cierto propósito. Por ejemplo: developers,devops,netadmins,storageadmins, entre otros. Estos deben agregarse al usuario sin modificar su grupo primario.
+
+**Archivo principal:** \/etc\/group
+<br>**Formato:** group01: x: 10000: user01,user02,user03
+<br>
+<br>
+**Las columnas representan la siguiente informacion:**
+| Columna | Descripción |
+| --- | --- |
+| 1 | Nombre del grupo.|
+| 2 | Password de grupo, valor teórico.|
+| 3 | Identificador de grupo gid. |
+| 4 | Lista de usuarios.|
+
+# Creación de grupos locales. (Teoría - Demostración)
+**Comando para crear grupo**
+<br>``groupadd <opciones> <groupname>``
+<br>**Comando para modificar grupo**
+<br>``groupmod <opciones> <groupname>``
+<br>**Comando para borrar grupo**
+<br>``groupdel <opciones> <groupname>``
+<br>**Comando para listar opciones**
+<br>``groupadd --help o groupmod --help o groupdel --help``
+<br>
+<br>**Ejemplos**
+<br>Crear grupo con gid 2000 y de nombre developers
+```
+[root@nova ~]# groupadd -g 2000 developers
+```
+<br>Verificador los datos del grupo
+```
+[root@nova ~]# grep developers /etc/group
+developers:x:2000:
+```
+<br>Modificar el nombre del grupo developers por devops
+```
+[root@nova ~]# groupmod -n devops developers
+```
+<br>Eliminar el grupo devops
+```
+[root@nova ~]# groupdel devops
+```
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
