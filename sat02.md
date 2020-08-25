@@ -33,11 +33,33 @@ Los siguientes requisitos se aplican al sistema operativo base:
 
 El servidor en el cual se instalara satellite deberá ser dedicado para este servicio.
 
-Requerimientos de almacenamiento
+**Requerimientos de almacenamiento**
 
+| Directorio | Tamaño en instalacion | Tamaño en ejecucion|
+| --- | --- | --- |
+| /var/cache/pulp/ | 1 MB | 20 GB |
+| /var/lib/pulp/ | 1 MB | 300 GB |
+|/var/lib/mongodb/ | 3.5 GB | 50 GB|
+|/var/lib/qpidd/ | 25 MB | Not Applicable|
+|/var/log/ |10 MB | 10 GB |
+|/var/lib/pgsql/ | 100 MB | 10 GB |
+|/var/spool/squid/ | 0 MB | 10 GB |
+| /usr | 3 GB | Not Applicable |
+| /opt | 3 GB | Not Applicable |
+| /opt/puppetlabs | 500 MB | Not Applicable |
 
+*El tamaño del tiempo de ejecución se midió con los repositorios de Red Hat Enterprise Linux 6, 7 y 8 sincronizados.
 
-El proceso de instalación inicia con la habilitación de los repositorios de sistema operativo `rhel-8-for-x86_64-baseos-rpms` y `rhel-8-for-x86_64-appstream-rpms` con los comandos:
+# Instalación de Red Hat Satellite. (Demostración)
+
+El proceso de instalación inicia con la habilitación de los siguientes repositorios:
+```
+subscription-manager repos --enable=rhel-7-server-rpms \
+--enable=rhel-7-server-satellite-6.7-rpms \
+--enable=rhel-7-server-satellite-maintenance-6-rpms \
+--enable=rhel-server-rhscl-7-rpms \
+--enable=rhel-7-server-ansible-2.8-rpms
+```
 
 `# subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms`
 
