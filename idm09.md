@@ -45,8 +45,10 @@ Para inicializar la base de datos
 Para verificar la auditorio
 <br>`# aide --check`
 
-Intentamos modificar un archivo
-<br>`# chmod 777 /root/anaconda-ks.cfg`
+Intentamos generar cambios en el sistema
+<br>`# touch /etc/file01`
+<br>`# touch /etc/file02`
+<br>`# touch /etc/file03`
 
 Volvemos a verificar
 <br>`# aide --check`
