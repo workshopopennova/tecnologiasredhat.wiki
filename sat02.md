@@ -143,7 +143,7 @@ Es buena idea indicar el el archivo /etc/hosts
 ```
 **Habilitación de conexiones de un cliente a un servidor satélite**
 ```
-firewall-cmd \
+[root@satellite ~]# firewall-cmd \
 --add-port="80/tcp" --add-port="443/tcp" \
 --add-port="5647/tcp" --add-port="8000/tcp" \
 --add-port="8140/tcp" --add-port="9090/tcp" \
@@ -152,15 +152,15 @@ firewall-cmd \
 --add-port="5000/tcp"
 ```
 ```
-firewall-cmd --runtime-to-permanent
+[root@satellite ~]# firewall-cmd --runtime-to-permanent
 ```
 ```
-firewall-cmd --list-all
+[root@satellite ~]# firewall-cmd --list-all
 ```
 <br>**Instalacion Online**
 **Habilitación de los siguientes repositorios:**
 ```
-subscription-manager repos --enable=rhel-7-server-rpms \
+[root@satellite ~]# subscription-manager repos --enable=rhel-7-server-rpms \
 --enable=rhel-7-server-satellite-6.7-rpms \
 --enable=rhel-7-server-satellite-maintenance-6-rpms \
 --enable=rhel-server-rhscl-7-rpms \
@@ -168,36 +168,36 @@ subscription-manager repos --enable=rhel-7-server-rpms \
 ```
 **Borrar metadata yum**
 ```
-yum clean all
+[root@satellite ~]# yum clean all
 ```
 **Verificar repositorios configurados**
 ``` 
-yum repolist enabled
+[root@satellite ~]# yum repolist enabled
 ```
 
 **Realizar una lista de paquetes necesarios para la administración de la maquina virtual.**
 ```
-yum install chrony
-systemctl start chronyd
-systemctl enable chronyd
-yum install sos git net-tools bind-utils vim mlocate
+[root@satellite ~]# yum install chrony
+[root@satellite ~]# systemctl start chronyd
+[root@satellite ~]# systemctl enable chronyd
+[root@satellite ~]# yum install sos git net-tools bind-utils vim mlocate
 ```
 **NOTA: Si necesita instalar algún paquete adicional como bash-completion, dig, net-tools, git, vim, entre otros necesarios para su administración realizarlo antes de la instalación y configuración del producto**
 
 **Actualizar el sistema en conjunto y reiniciar**
 ```
-yum update
+[root@satellite ~]# yum update
 ```
 ```
-reboot
+[root@satellite ~]# reboot
 ```
 **Instalar paquetes de instalación para Red Hat Satellite**
 ``` 
-yum install satellite
+[root@satellite ~]# yum install satellite
 ```
 **Instalar Red Hat Satellite**
 ```
-satellite-installer --scenario satellite \
+[root@satellite ~]# satellite-installer --scenario satellite \
 --foreman-initial-organization "initial_organization_name" \
 --foreman-initial-location "initial_location_name" \
 --foreman-initial-admin-username admin_user_name \
@@ -211,12 +211,12 @@ satellite-installer --scenario satellite \
 
 **Instalacion offline**
 ```
-rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-mkdir /media/iso
-mount -o loop /tmp/satellite-6.7.2-rhel-7-x86_64-dvd /media/iso
-cd /media/iso; ./install_packages
-satellite-installer --help
-satellite-installer --scenario satellite \
+[root@satellite ~]# rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+[root@satellite ~]# mkdir /media/iso
+[root@satellite ~]# mount -o loop /tmp/satellite-6.7.2-rhel-7-x86_64-dvd /media/iso
+[root@satellite ~]# cd /media/iso; ./install_packages
+[root@satellite ~]# satellite-installer --help
+[root@satellite ~]# satellite-installer --scenario satellite \
 --foreman-initial-admin-username admin\
 --foreman-initial-admin-password redhat
 ```
