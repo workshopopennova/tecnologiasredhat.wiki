@@ -113,19 +113,29 @@ Puertos de red opcionales
 |5900 to 5930|TCP|SSL/TLS|Comunicaciones satellite, para la consola NoVNC en la interfaz de usuario web a los hipervisores.|
 
 # Instalación de Red Hat Satellite. (Demostración)
-Verificando resolución DNS
+**Verificando conectividad y resolución DNS**
 ```
 ping -c1 localhost
 ```
 ```
-ping -c1 `hostname -f
+ping -c1 $(hostname -f)
 ```
+```
+ping -c1 $(hostname -s)
+```
+```
+nslookup 192.168.0.140
+```
+```
+nslookup satellite.opennova.pe
+```
+
 Es buena idea indicar el el archivo /etc/hosts
-***<IP> <FQDN Satellite> <Short name Satellite>***
+<br>**\<IP\> \<FQDN Satellite\> \<Short name Satellite\>**
 ```
 192.168.0.140 satellite.opennova.pe satellite
 ```
-Habilitación de conexiones de un cliente a un servidor satélite
+**Habilitación de conexiones de un cliente a un servidor satélite**
 ```
 firewall-cmd \
 --add-port="80/tcp" --add-port="443/tcp" \
@@ -142,7 +152,7 @@ firewall-cmd --runtime-to-permanent
 firewall-cmd --list-all
 ```
 
-Habilitación de los siguientes repositorios:
+**Habilitación de los siguientes repositorios:**
 ```
 subscription-manager repos --enable=rhel-7-server-rpms \
 --enable=rhel-7-server-satellite-6.7-rpms \
@@ -150,32 +160,36 @@ subscription-manager repos --enable=rhel-7-server-rpms \
 --enable=rhel-server-rhscl-7-rpms \
 --enable=rhel-7-server-ansible-2.8-rpms
 ```
-Borrar metadata yum
+**Borrar metadata yum**
 ```
 yum clean all
 ```
-Verificar repositorios configurados
+**Verificar repositorios configurados**
 ``` 
 yum repolist enabled
 ```
 
-Instalando Red Hat Satellite packages
-Antes de instalar se recomienda siempre actualizar el sistema y reiniciar
-```
-yum update
-```
-```
-reboot
-```
-``` 
-yum install satellite
-```
+**Realizar una lista de paquetes necesarios para la administración de la maquina virtual.**
 ```
 yum install chrony
 systemctl start chronyd
 systemctl enable chronyd
 yum install sos
 ```
+**NOTA: Si necesita instalar algún paquete adicional como bash-completion, dig, net-tools, git, vim, entre otros necesarios para su administración realizarlo antes de la instalación y configuración del producto**
+
+**Actualizar el sistema en conjunto y reiniciar**
+```
+yum update
+```
+```
+reboot
+```
+**Instalar paquetes de instalación para Red Hat Satellite**
+``` 
+yum install satellite
+```
+**Instalar Red Hat Satellite**
 ```
 satellite-installer --scenario satellite \
 --foreman-initial-organization "initial_organization_name" \
@@ -183,6 +197,18 @@ satellite-installer --scenario satellite \
 --foreman-initial-admin-username admin_user_name \
 --foreman-initial-admin-password admin_password
 ```
+```
+satellite-installer --scenario satellite \
+--foreman-initial-admin-username admin\
+--foreman-initial-admin-password redhat
+```
+
+Ingresar a la url `https://satellite.opennova.pe`
+<br>usuario: **admin**
+<br>password: **redhat**
+
+
+
 
 
 
