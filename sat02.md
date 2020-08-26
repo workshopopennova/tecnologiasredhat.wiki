@@ -222,8 +222,79 @@ Una vez indicada las credenciales podremos logearnos y accesar al dashboard de s
 ```
 [root@satellite ~]# foreman-maintain packages install bind-utils
 ```
-NOTA: Foreman bloquea la instalación post-instalación para evitar que se instalen paquetes que hagan conflicto con satellite, pero si se necesita instalar alguna herramienta para la administración y/o resolución de problemas este lo hará con el comando indicado. Tomar en cuenta que cada instalación hará que satellite valide su integridad por lo que posterior a la instalación el reiniciara los servicios y verificara sus componentes. 
+NOTA: Foreman bloquea la instalación post-instalación para evitar que se instalen paquetes que hagan conflicto con satellite, pero si se necesita instalar alguna herramienta para la administración y/o resolución de problemas este lo hará con el comando indicado. Tomar en cuenta que cada instalación hará que satellite valide su integridad por lo que posterior a la instalación el reiniciara los servicios y verificara sus componentes.
 
+<br>**Extras**
+<br>**Hammer Authentication Session**
+```
+[root@satellite ~]# vim /root/.hammer/cli.modules.d/foreman.yml
+```
+```
+[root@satellite ~]# cat /root/.hammer/cli.modules.d/foreman.yml
+:foreman:
+  :use_sessions: true
+  # Credentials. You'll be asked for the interactively if you leave them blank here
+  :username: 'admin'
+  :password: 'redhat'
 
+  # Check API documentation cache status on each request
+  :refresh_cache: false
 
+  # API request timeout in seconds, set -1 for infinity
+  :request_timeout: 120
+```
+```
+[root@satellite ~]# hammer auth login basic
+[Foreman] Username: admin
+[Foreman] Password for admin:
+Successfully logged in as 'admin'.
+```
+```
+[root@satellite ~]# hammer auth status
+Session exists, currently logged in as 'admin'.
+```
+```
+[root@satellite ~]# hammer organization list
+---|----------------------|----------------------|-------------|---------------------
+ID | TITLE                | NAME                 | DESCRIPTION | LABEL
+---|----------------------|----------------------|-------------|---------------------
+1  | Default Organization | Default Organization |             | Default_Organization
+3  | Opennova             | Opennova             |             | ON
+---|----------------------|----------------------|-------------|---------------------
+```
+```
+[root@satellite ~]# hammer settings list | grep ^idle_timeout
+idle_timeout                                           | Idle timeout                                                | 60                                                                               | Log out idle users after a certain number of minutes
+```
+**Cambiar el tiempo de sesión de 60 minutos a 30 minutos**
+```
+[root@satellite ~]# hammer settings set --name idle_timeout --value 30
+Setting [idle_timeout] updated to [30].
+```
+```
+[root@satellite ~]# hammer settings list | grep ^idle_timeout
+idle_timeout                                           | Idle timeout                                                | 30                                                                               | Log out idle users after a certain number of minutes
+```
+**Revisar el estado de los servicios principales o core de Satellite**
+```
+[root@satellite ~]# hammer ping
+database:
+    Status:          ok
+    Server Response: Duration: 0ms
+candlepin:
+    Status:          ok
+    Server Response: Duration: 16ms
+candlepin_auth:
+    Status:          ok
+    Server Response: Duration: 14ms
+pulp:
+    Status:          ok
+    Server Response: Duration: 51ms
+pulp_auth:
+    Status:          ok
+    Server Response: Duration: 19ms
+foreman_tasks:
+    Status:          ok
+    Server Response: Duration: 4ms
+```
 # Laboratorio: Instalando Red Hat Satellite
