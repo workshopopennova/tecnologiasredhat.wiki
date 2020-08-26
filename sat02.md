@@ -207,66 +207,9 @@ Ingresar a la url `https://satellite.opennova.pe`
 <br>usuario: **admin**
 <br>password: **redhat**
 
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat200.png?raw=true" width="800" height="400"></p>
 
+Una vez indicada las credenciales podremos logearnos y accesar al dashboard de satellite
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat201.png?raw=true" width="800" height="400"></p>
 
-
-
-
-`# subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms`
-
-`# subscription-manager repos --enable=rhel-8-for-x86_64-appstream-rpms`
-
-
-En caso de no contar con una suscripción activa, se puede utilizar un repositorio creado a partir del ISO de RHEL 8.2 editando el archivo de configuración de repositorio en la ruta `/etc/yum.repos.d/rhel.repo` con el siguiente contenido:
-```text
-[BaseOS]
-name=BaseOS
-enabled=1
-baseurl=<ruta de la ISO montada>/BaseOS
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-###
-[AppStream]
-name=AppStream
-enabled=1
-baseurl=<ruta de la ISO montada>/AppStream
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-###
-```
-
-
-El comando `dnf repolist` nos permitirá validar la disponibilidad de los repositorios ya sean por suscripción o por ISO
-
-`# dnf repolist`
-
-Al validar la disponibilidad de los repositorios se podrá activar el módulo de IDM con:
-
-`# dnf module enable idm:DL1`
-
-`# dnf distro-sync`
-
-Finalmente, el proceso de instalación se podrá iniciar con el comando:
-
-`# dnf module install idm:DL1/server`
-
-Considerar que el proceso de instalación puede realizarse con diferentes módulos además del servidor base, también existen otros módulos:
-<br>- server
-<br>- dns
-<br>- adtrust
-<br>- client
-
-Ahora podemos instalar los modulos de dns y el cliente idm
-<br>`# dnf module install idm:DL1/dns`
-<br>`# dnf module install idm:DL1/client`
-
-## Configuración del servidor Red Hat IDM
-
-Una vez instalado los paquetes necesarios para el servidor Red Hat IDM procedemos a configurar el servicio, para ello primero debemos validar que el servidor cumpla una resolución de nombres básica con el comando `dig`
-
-`# dig +short server.example.com`
-
-En caso de no contar un registro DNS podemos utilizar el registro local en el archivo `/etc/hosts` para cumplir con el proceso de instalación hasta que el administrador de red cree el registro en el DNS corporativo
-
-`# echo "<IP_LOCAL> idm.opennova.pe" >> /etc/hosts`
-
+# Laboratorio: Instalando Red Hat Satellite
