@@ -157,7 +157,7 @@ firewall-cmd --runtime-to-permanent
 ```
 firewall-cmd --list-all
 ```
-
+<br>**Instalacion Online**
 **Habilitación de los siguientes repositorios:**
 ```
 subscription-manager repos --enable=rhel-7-server-rpms \
@@ -180,7 +180,7 @@ yum repolist enabled
 yum install chrony
 systemctl start chronyd
 systemctl enable chronyd
-yum install sos
+yum install sos git net-tools bind-utils vim mlocate
 ```
 **NOTA: Si necesita instalar algún paquete adicional como bash-completion, dig, net-tools, git, vim, entre otros necesarios para su administración realizarlo antes de la instalación y configuración del producto**
 
