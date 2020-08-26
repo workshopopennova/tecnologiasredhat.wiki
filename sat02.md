@@ -115,19 +115,25 @@ Puertos de red opcionales
 # Instalación de Red Hat Satellite. (Demostración)
 **Verificando conectividad y resolución DNS**
 ```
-ping -c1 localhost
+[root@satellite ~]# ping -c1 localhost
 ```
 ```
-ping -c1 $(hostname -f)
+[root@satellite ~]# ping -c1 $(hostname -f)
 ```
 ```
-ping -c1 $(hostname -s)
+[root@satellite ~]# ping -c1 $(hostname -s)
 ```
 ```
-nslookup 192.168.0.140
+[root@satellite ~]# nslookup satellite.opennova.pe
+Server:         192.168.0.120
+Address:        192.168.0.120#53
+
+Name:   satellite.opennova.pe
+Address: 192.168.0.140
 ```
 ```
-nslookup satellite.opennova.pe
+[root@satellite ~]# nslookup 192.168.0.140
+140.0.168.192.in-addr.arpa      name = satellite.opennova.pe
 ```
 
 Es buena idea indicar el el archivo /etc/hosts
@@ -211,5 +217,13 @@ Ingresar a la url `https://satellite.opennova.pe`
 
 Una vez indicada las credenciales podremos logearnos y accesar al dashboard de satellite
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat201.png?raw=true" width="800" height="400"></p>
+
+**Instalar software adicional posterior a la instalacion**
+```
+[root@satellite ~]# foreman-maintain packages install bind-utils
+```
+NOTA: Foreman bloquea la instalación post-instalación para evitar que se instalen paquetes que hagan conflicto con satellite, pero si se necesita instalar alguna herramienta para la administración y/o resolución de problemas este lo hará con el comando indicado. Tomar en cuenta que cada instalación hará que satellite valide su integridad por lo que posterior a la instalación el reiniciara los servicios y verificara sus componentes. 
+
+
 
 # Laboratorio: Instalando Red Hat Satellite
