@@ -209,6 +209,18 @@ satellite-installer --scenario satellite \
 --foreman-initial-admin-password redhat
 ```
 
+**Instalacion offline**
+```
+rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+mkdir /media/iso
+mount -o loop /tmp/satellite-6.7.2-rhel-7-x86_64-dvd /media/iso
+cd /media/iso; ./install_packages
+satellite-installer --help
+satellite-installer --scenario satellite \
+--foreman-initial-admin-username admin\
+--foreman-initial-admin-password redhat
+```
+
 Ingresar a la url `https://satellite.opennova.pe`
 <br>usuario: **admin**
 <br>password: **redhat**
