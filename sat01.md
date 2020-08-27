@@ -115,7 +115,32 @@ Red Hat Satellite 6 incluye paquetes Puppet compatibles. El programa de instalac
 
 **Arquitecturas de cliente compatibles**
 
+Soporte de gestión de contenido
 
+|Plataforma | Arquitecturas |
+| --- | --- |
+|Red Hat Enterprise Linux 8| x86_64, ppc_64, s390x |
+|Red Hat Enterprise Linux 7| x86_64, ppc64 (BE), ppc64le, aarch64, s390x|
+|Red Hat Enterprise Linux 6|x86_64, i386, s390x, ppc64 (BE)|
+|Red Hat Enterprise Linux 5|x86_64, i386, s390x|
+
+Soporte de aprovisionamiento de host
+
+|Plataforma | Arquitecturas |
+| --- | --- |
+|Red Hat Enterprise Linux 8 | x86_64 |
+|Red Hat Enterprise Linux 7 | x86_64 |
+|Red Hat Enterprise Linux 6 | x86_64, i386 |
+|Red Hat Enterprise Linux 5 | x86_64, i386 |
+
+Gestión de la configuración - Soporte Puppet 5
+
+|Plataforma | Arquitecturas |
+| --- | --- |
+|Red Hat Enterprise Linux 8 | x86_64, ppc_64, s390x|
+|Red Hat Enterprise Linux 7 | x86_64, aarch64, ppc64le|
+|Red Hat Enterprise Linux 6 | x86_64, i386|
+|Red Hat Enterprise Linux 5 | x86_64, i386|
 
 # Planificar escenarios de despliegue. (Teórico)
 
