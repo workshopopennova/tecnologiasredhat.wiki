@@ -24,6 +24,7 @@ Red Hat Satellite es una solución de administración de sistemas que hace que l
 
 **Características y beneficios de Red Hat Satellite**
 
+Red Hat Satellite automatiza muchas tareas relacionadas con la administración del sistema y se integra fácilmente en los marcos de flujo de trabajo existentes. La consola centralizada ofrece a los administradores una ubicación única para acceder a los informes y para aprovisionar, configurar y actualizar sistemas
 
 
 Puertos para comunicación satélite a cápsula
