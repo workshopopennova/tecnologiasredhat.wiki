@@ -19,7 +19,7 @@ Manual de procedimientos del workshop de la solución Red Hat Satellite versión
 <br><a href="sat03">- Navegación por la UI de Red Hat Satellite y conocimiento de sus componentes</a>
 <br><a href="sat04">- Navegacion por la UI de accees.redhat.com y su integración con RH Satellite</a>
 <br><a href="sat05">- Entendimiento y Gestión de organizaciones</a>
-<br>- Entendimiento y Gestione de usuarios
+<br><a href="sat06">- Entendimiento y Gestione de usuarios
 <br>- Registro de por lo menos 1 maquina a Red Hat Satellite de forma manual o a través de Activation Key
 <br>- Entendimiento y Gestion de paquetes de software
 <br>- Validación de los reportes sacados por RH Satellite
