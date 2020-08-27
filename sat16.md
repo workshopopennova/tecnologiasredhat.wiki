@@ -63,11 +63,13 @@ Este mismo procedimiento puede ser realizado con la interface gráfica, logueese
 En el TAB de Errata busque una actualización que considere critica para el sistema, tome nota del codigo
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1602.png?raw=true"></p>
 
-
 Seleccione la actualización y aplíquela
-1603
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1603.png?raw=true"></p>
 
 Espere que que termine de actualizarse, vuelva a examinar el servidor y busque si la actualizacion aun esta por aplicar
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1604.png?raw=true"></p>
+
+
 
 Ejercicio propuesto 01:
 Haga un analisis del kernel instalado  y proponga una actualizacion con sustento para luego ejecutarla
