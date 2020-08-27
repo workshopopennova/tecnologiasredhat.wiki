@@ -9,15 +9,22 @@
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>- Introducción a Red Hat Satellite.(Teórico)
-<br>- Identificar componentes de Red Hat Satellite.(Teórico)
-<br>- Planificar escenarios de despliegue.(Teórico)
+<br>- Introducción a Red Hat Satellite. (Teórico)
+<br>- Identificar componentes de Red Hat Satellite. (Teórico)
+<br>- Planificar escenarios de despliegue. (Teórico)
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br>- Instalación de Red Hat Satellite
 </p>
-# Introducción a Red Hat Satellite.(Teórico)
+
+# Introducción a Red Hat Satellite. (Teórico)
+**¿Que es Red Hat Satellite?**
+
+Red Hat Satellite es una solución de administración de sistemas que hace que la infraestructura de Red Hat sea más fácil de implementar, escalar, administrar y mantener en entornos físicos, virtuales y en la nube. Esta herramienta de administración ayuda a los usuarios a aprovisionar, configurar y actualizar sistemas para que sigan funcionando de manera eficiente, con seguridad y en cumplimiento con varios estándares. Al automatizar la mayoría de las tareas de mantenimiento del sistema, Red Hat Satellite ayuda a las organizaciones a aumentar la eficiencia, reducir los costos operativos y permitir que TI responda mejor a las necesidades comerciales estratégicas.
+
+**Características y beneficios de Red Hat Satellite**
+
+
 
 Puertos para comunicación satélite a cápsula
 | Puerto | Protocolo | Servicio | Requerido para |
@@ -26,6 +33,6 @@ Puertos para comunicación satélite a cápsula
 | 9090 | TCP |HTTPS|Conexiones al proxy en la cápsula.|
 | 80| TCP |HTTP|Descarga de un disco de arranque (opcional)
 
-# Instalación de Red Hat Satellite. (Demostración)
-
+# Identificar componentes de Red Hat Satellite. (Teórico)
+# Planificar escenarios de despliegue. (Teórico)
 # Laboratorio: Instalando Red Hat Satellite
