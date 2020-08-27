@@ -1,144 +1,160 @@
-<h1>Entendimiento y Gestión de organizaciones</h1>
+<h1>Introducción a Red Hat Satellite</h1>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat100.png?raw=true"></p>
 <p>
 <strong>Meta:</strong>
-<br>- Entender el proceso de instalación de la solución Red Hat Satellite así como el diseño sugerido para una correcta implementación.
+<br>- Entendimiento de Red Hat Satellite como solución de administración, monitoreo y despliegue de Red Hat Enteprise Linux.
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Instalación de Red Hat Satellite (Demostración)
+<br>- Identificación y planificación de componentes de Red Hat Satellite (Demostración)
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>-  .(Teórico - Practico)
-<br>- Validación de pre-requisitos para la instalación de Red Hat Satellite.(Teórico)
-<br>- Instalación de Red Hat Satellite. (Demostración)
+<br>- Introducción a Red Hat Satellite. (Teórico)
+<br>- Identificar componentes de Red Hat Satellite. (Teórico)
+<br>- Planificar escenarios de despliegue. (Teórico)
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br>- Instalación de Red Hat Satellite
 </p>
 
-# Validación de pre-requisitos para la instalación de Red Hat Satellite
+# Introducción a Red Hat Satellite. (Teórico)
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat106.png?raw=true"></p>
 
-Los siguientes requisitos se aplican al sistema operativo base:
-* arquitectura x86_64
-* La última versión de Red Hat Enterprise Linux 7 Server
-* CPU de 4 núcleos a 2,0 GHz como mínimo
-* Se requiere un mínimo de 20 GB de RAM para que el servidor satélite funcione. Además, también se recomienda un mínimo de 4 GB de RAM para SWAP. Es posible que el satélite que se ejecuta con menos RAM que el valor mínimo no funcione correctamente
-* Un nombre de host único, que puede contener letras minúsculas, números, puntos (.) Y guiones (-)
-* Una suscripción actual a Red Hat Satellite
-* Acceso de usuario administrativo (root)
-* Una máscara de sistema de 0022 (umask 0022)
-* Resolución DNS completa registro A y PTR usando un nombre de dominio completamente calificado
+**¿Que es Red Hat Satellite?**
+<br>
+<br>Red Hat Satellite es una solución de administración de sistemas que hace que la infraestructura de Red Hat sea más fácil de implementar, escalar, administrar y mantener en entornos físicos, virtuales y en la nube. Esta herramienta de administración ayuda a los usuarios a aprovisionar, configurar y actualizar sistemas para que sigan funcionando de manera eficiente, con seguridad y en cumplimiento con varios estándares. Al automatizar la mayoría de las tareas de mantenimiento del sistema, Red Hat Satellite ayuda a las organizaciones a aumentar la eficiencia, reducir los costos operativos y permitir que TI responda mejor a las necesidades comerciales estratégicas.
 
-El servidor en el cual se instalara satellite deberá ser dedicado para este servicio.
+**¿Que es Red Hat Satellite Capsule Server?**
+<br>
+<br>Red Hat Satellite Capsule Server refleja el contenido de Red Hat Satellite Server para facilitar la federación de contenido en varias ubicaciones geográficas. Los sistemas host pueden extraer contenido del Capsule Server y no del Satellite Server central. Capsule Server también proporciona servicios localizados como Puppet Master, DHCP, DNS o TFTP. Los servidores cápsula lo ayudan a escalar su entorno de satélite a medida que aumenta el número de sus sistemas administrados
 
-**Requerimientos de almacenamiento**
+Los servidores cápsula reducen la carga en el servidor central, aumentan la redundancia y reducen el uso de ancho de banda
 
-| Directorio | Tamaño en instalacion | Tamaño en ejecucion|
-| --- | --- | --- |
-| /var/cache/pulp/ | 1 MB | 20 GB |
-| /var/lib/pulp/ | 1 MB | 300 GB |
-|/var/lib/mongodb/ | 3.5 GB | 50 GB|
-|/var/lib/qpidd/ | 25 MB | Not Applicable|
-|/var/log/ |10 MB | 10 GB |
-|/var/lib/pgsql/ | 100 MB | 10 GB |
-|/var/spool/squid/ | 0 MB | 10 GB |
-| /usr | 3 GB | Not Applicable |
-| /opt | 3 GB | Not Applicable |
-| /opt/puppetlabs | 500 MB | Not Applicable |
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat105.png?raw=true" width="400" height="400"></p>
 
-*El tamaño del tiempo de ejecución se midió con los repositorios de Red Hat Enterprise Linux 6, 7 y 8 sincronizados.
+### **Características y beneficios de Red Hat Satellite**
+<br>Red Hat Satellite automatiza muchas tareas relacionadas con la administración del sistema y se integra fácilmente en los marcos de flujo de trabajo existentes. La consola centralizada ofrece a los administradores una ubicación única para acceder a los informes y para aprovisionar, configurar y actualizar sistemas.
 
-# Instalación de Red Hat Satellite. (Demostración)
+**Gestión de contenido**
+<br>
+<br>Red Hat Satellite ayuda a garantizar la aplicación sistemática de contenido, incluidos los parches, en los sistemas implementados, en infraestructuras físicas, virtuales o en la nube, en todas las etapas. Este enfoque promueve una mayor consistencia y disponibilidad del sistema y libera a TI para responder más rápidamente a las necesidades y vulnerabilidades del negocio.
 
-El proceso de instalación inicia con la habilitación de los siguientes repositorios:
-```
-subscription-manager repos --enable=rhel-7-server-rpms \
---enable=rhel-7-server-satellite-6.7-rpms \
---enable=rhel-7-server-satellite-maintenance-6-rpms \
---enable=rhel-server-rhscl-7-rpms \
---enable=rhel-7-server-ansible-2.8-rpms
-```
+| Característica | Beneficio |
+| --- | --- |
+| Vistas de contenido | Las vistas de contenido son colecciones de RPM, módulos Puppet, contenido de contenedor o contenido de OSTree refinado con filtros y reglas. Se publican y promueven a lo largo de los entornos de ciclo de vida, lo que permite la gestión del sistema de un extremo a otro.|
+| Integración de Red Hat Content Delivery Network (CDN) |Permite a los usuarios controlar la sincronización del contenido de Red Hat directamente desde la interfaz de usuario.|
+|Gestión del ciclo de vida| Permite la distribución, aprovisionamiento, configuración y entrega de contenido a través de Red Hat Satellite Capsule Server.|
+|Sincronización de contenido optimizada|Permite a los usuarios crear sistemas casi inmediatamente después de la instalación mientras el contenido se descarga en segundo plano.|
 
-Instalando Red Hat Satellite packages
-```
-yum update
-```
-``` 
-yum install satellite
-```
-```
-yum install chrony
-systemctl start chronyd
-systemctl enable chronyd
-yum install sos
-```
-```
-satellite-installer --scenario satellite \
---foreman-initial-organization "initial_organization_name" \
---foreman-initial-location "initial_location_name" \
---foreman-initial-admin-username admin_user_name \
---foreman-initial-admin-password admin_password
-```
+**Gestión de actualizaciones**
+<br>
+<br>Garantice un entorno operativo estándar (SOE) obteniendo actualizaciones sobre parches de seguridad, actualizaciones y mejoras. Además, mejore rápidamente la seguridad del sistema al parchear varios sistemas a la vez.
 
+| Característica | Beneficio |
+| --- | --- |
+| Capacidad para definir y gestionar SOE | Garantice SOE obteniendo actualizaciones sobre parches de seguridad, actualizaciones y mejoras.|
+| Parche automatizado |Mejore rápidamente la seguridad del sistema parcheando cientos o miles de sistemas a la vez.|
+|Gestión del ciclo de vida| Permite la distribución, aprovisionamiento, configuración y entrega de contenido a través de Red Hat Satellite Capsule Server.|
+|Implementación y seguimiento de software de Red Hat y software de terceros |Implemente toda la infraestructura de Red Hat, así como el software de terceros, extrayendo todos esos bits de software en Satellite. Una vez que Satellite tiene ese contenido, también realiza un seguimiento de él, lo que mejora la seguridad y garantiza un mejor seguimiento de lo que se implementa en cada sistema.|
 
+**Gestión de Aprovisionamiento**
+<br>
+<br>Los administradores pueden aprovisionar en infraestructura virtualizada, bare metal y en entornos de nube pública o privada, todo desde una consola centralizada mediante un proceso simple
 
-`# subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms`
+| Característica | Beneficio |
+| --- | --- |
+| Aprovisionamiento en bare metal | Aprovisione y actualice rápidamente toda su infraestructura básica.|
+|Aprovisionamiento en Red Hat Virtualization, Red Hat OpenStack® Platform, VMware o varios proveedores de nube| Cree y administre fácilmente instancias en infraestructura virtualizada o en entornos de nube pública y privada.|
+|Aprovisionamiento mediante plantillas| Cree escenarios complejos de Kickstart y Preboot Execution Environment (PXE) con poderosas variables y fragmentos.|
+|System discovery|Descubra y busque en hosts no aprovisionados para una implementación rápida, incluso en entornos donde el Protocolo de configuración dinámica de host (DHCP) y PXE no están disponibles.|
 
-`# subscription-manager repos --enable=rhel-8-for-x86_64-appstream-rpms`
+**Gestión de Configuración**
+<br>
+<br>Analice y corrija automáticamente la desviación y el control de la configuración, y aplique el estado final del host deseado, todo desde la interfaz de usuario de Red Hat Satellite. Esta interfaz le permite configurar de manera eficiente los sistemas Red Hat Enterprise Linux® para una mayor agilidad.
 
+| Característica | Beneficio |
+| --- | --- |
+| Ejecución remota | Automatiza los flujos de trabajo y permite a los usuarios realizar múltiples acciones contra grupos de sistemas, incluido el reinicio de un sistema después de la instalación de un parche y la realización de actualizaciones continuas en cientos de sistemas.|
+|Integración de Red Hat Insights| Utiliza análisis avanzados para ayudar a detectar riesgos, permite la creación de un plan Insights para remediar los riesgos y ayuda a ejecutar los Playbooks de Ansible® a través de la misma interfaz de satélite.|
+|Integración de Red Hat Ansible Automation Platform|Permite la ejecución remota, la gestión del estado deseado y la automatización de la gestión de la configuración.|
 
-En caso de no contar con una suscripción activa, se puede utilizar un repositorio creado a partir del ISO de RHEL 8.2 editando el archivo de configuración de repositorio en la ruta `/etc/yum.repos.d/rhel.repo` con el siguiente contenido:
-```text
-[BaseOS]
-name=BaseOS
-enabled=1
-baseurl=<ruta de la ISO montada>/BaseOS
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-###
-[AppStream]
-name=AppStream
-enabled=1
-baseurl=<ruta de la ISO montada>/AppStream
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-###
-```
+**Gestión de suscripciones**
+<br>
+<br>Genere informes y mapee fácilmente sus productos Red Hat a sistemas registrados para una visibilidad de consumo de suscripción de un extremo a otro.
+
+| Característica | Beneficio |
+| --- | --- |
+| Gestión de suscripciones | Importe y administre fácilmente la distribución de suscripciones de software de Red Hat.|
+|Motor de informes integrado| Informe y mapee los productos comprados a los sistemas registrados dentro de Red Hat Satellite para una visibilidad de uso de suscripción de un extremo a otro.|
 
 
-El comando `dnf repolist` nos permitirá validar la disponibilidad de los repositorios ya sean por suscripción o por ISO
 
-`# dnf repolist`
+# Identificar componentes de Red Hat Satellite. (Teórico)
 
-Al validar la disponibilidad de los repositorios se podrá activar el módulo de IDM con:
 
-`# dnf module enable idm:DL1`
+Red Hat Satellite 6 consta de varios proyectos de código abierto que están integrados, verificados, entregados y respaldados como Satellite 6. 
+<br>Consta de los siguientes proyectos de código abierto:
 
-`# dnf distro-sync`
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat108.png?raw=true"width="700" height="280"></p>
 
-Finalmente, el proceso de instalación se podrá iniciar con el comando:
+### **Foreman**
+Foreman es una aplicación de código abierto que se utiliza para el aprovisionamiento y la gestión del ciclo de vida de sistemas físicos y virtuales. Foreman configura automáticamente estos sistemas utilizando varios métodos, incluidos los módulos kickstart y Puppet. Foreman también proporciona datos históricos para informes, auditorías y resolución de problemas.
 
-`# dnf module install idm:DL1/server`
+### **Katello**
+Katello es un complemento de Foreman para la gestión de suscripciones y repositorios. Proporciona un medio para suscribirse a los repositorios de Red Hat y descargar contenido. Puede crear y administrar diferentes versiones de este contenido y aplicarlas a sistemas específicos dentro de las etapas definidas por el usuario del ciclo de vida de la aplicación.
 
-Considerar que el proceso de instalación puede realizarse con diferentes módulos además del servidor base, también existen otros módulos:
-<br>- server
-<br>- dns
-<br>- adtrust
-<br>- client
+### **Candlepin**
+Candlepin es un servicio dentro de Katello que se encarga de la gestión de suscripciones.
 
-Ahora podemos instalar los modulos de dns y el cliente idm
-<br>`# dnf module install idm:DL1/dns`
-<br>`# dnf module install idm:DL1/client`
+### **Pulp**
+Pulp es un servicio dentro de Katello que se encarga de la gestión de contenido y repositorios. Pulp asegura un espacio de almacenamiento eficiente al no duplicar los paquetes RPM incluso cuando lo solicitan Content Views en diferentes organizaciones.
 
-## Configuración del servidor Red Hat IDM
+### **Hammer**
+Hammer es una herramienta CLI que proporciona equivalentes de línea de comandos y shell de la mayoría de las funciones de la interfaz de usuario web.
 
-Una vez instalado los paquetes necesarios para el servidor Red Hat IDM procedemos a configurar el servicio, para ello primero debemos validar que el servidor cumpla una resolución de nombres básica con el comando `dig`
+**REST API**
+Red Hat Satellite 6 incluye un servicio de API RESTful que permite a los administradores y desarrolladores del sistema escribir scripts personalizados y aplicaciones de terceros que interactúan con Red Hat Satellite.
 
-`# dig +short server.example.com`
+### **Puppet**
+Red Hat Satellite 6 incluye paquetes Puppet compatibles. El programa de instalación permite a los usuarios instalar y configurar Puppet Masters como parte de Red Hat Satellite Capsule Servers. Un módulo Puppet, que se ejecuta en un Puppet Master en Red Hat Satellite Server o Satellite Capsule Server, también es compatible con Red Hat.
 
-En caso de no contar un registro DNS podemos utilizar el registro local en el archivo `/etc/hosts` para cumplir con el proceso de instalación hasta que el administrador de red cree el registro en el DNS corporativo
+## Arquitecturas de cliente compatibles
 
-`# echo "<IP_LOCAL> idm.opennova.pe" >> /etc/hosts`
+**Soporte de gestión de contenido**
 
+|Plataforma | Arquitecturas |
+| --- | --- |
+|Red Hat Enterprise Linux 8| x86_64, ppc_64, s390x |
+|Red Hat Enterprise Linux 7| x86_64, ppc64 (BE), ppc64le, aarch64, s390x|
+|Red Hat Enterprise Linux 6|x86_64, i386, s390x, ppc64 (BE)|
+|Red Hat Enterprise Linux 5|x86_64, i386, s390x|
+
+**Soporte de aprovisionamiento de host**
+
+|Plataforma | Arquitecturas |
+| --- | --- |
+|Red Hat Enterprise Linux 8 | x86_64 |
+|Red Hat Enterprise Linux 7 | x86_64 |
+|Red Hat Enterprise Linux 6 | x86_64, i386 |
+|Red Hat Enterprise Linux 5 | x86_64, i386 |
+
+**Gestión de la configuración - Soporte Puppet 5**
+
+|Plataforma | Arquitecturas |
+| --- | --- |
+|Red Hat Enterprise Linux 8 | x86_64, ppc_64, s390x|
+|Red Hat Enterprise Linux 7 | x86_64, aarch64, ppc64le|
+|Red Hat Enterprise Linux 6 | x86_64, i386|
+|Red Hat Enterprise Linux 5 | x86_64, i386|
+
+# Planificar escenarios de despliegue. (Teórico)
+### **Arquitectura del sistema Red Hat Satellite 6**
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat101.png?raw=true" width="850" height="600"></p>
+
+
+### **Topología de satélite con cápsula interna**
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat103.png?raw=true" width="850" height="600"></p>
+
+### **Topología de satélite con cápsula aislada**
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat102.png?raw=true" width="850" height="600"></p>
