@@ -1,133 +1,94 @@
-<h1>Creación de registros en el DNS de IDM</h1>
+<h1>Actualización de un sistema cliente</h1>
 
 <p>
 <strong>Meta:</strong>
-<br>Administrar el servicio DNS en el IDM.
+<br>Conocer el flujo de actualización de un sistema cliente
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Crear registros DNS
-<br>- Integrar la plataforma a un DNS externo
+<br>- Registar un sistema RHEL cliente
+<br>- Aplicar actualizaciones del sistema RHEL cliente
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>- Configurar registros DNS
-<br>- Configurar zonas DNS
+<br>- Gestión de clientes de satellite
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Configurar forwarders</strong>
+<br><strong>- Registrar un sistema RHEL a la plataforma Satellite</strong>
 <br><strong>- Creación de registros DNS</strong>
 <br><strong>- Configurar registros especiales</strong>
 <br><strong>- Configurar zonas DNS</strong>
 </p>
 
 <strong>Requisitos:</strong>
-<br><strong>- Sistema IDM instalado</strong>
+<br><strong>- Satellite</strong>
+<br><strong>- RHEL client</strong>
 
-<h3><br><strong>## Configurar forwarders</strong></h3>
+<h3><br><strong>## Registrar un sistema RHEL a la plataforma Satellite</strong></h3>
 
-La resolución de DNS se realiza a través del servidor IDM pero solo dentro de nuestro dominio registrado, existen registros DNS de acceso externo publico que deben ser resueltos, en este caso se requiere enviar estas peticiones a un servidor externo, aquí es importante la configuración de forwarders, para iniciar este procedimiento nos logueamos en la plataforma
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm501.png?raw=true"></p>
+Desde la linea de comandos descargamos los requisitos para registrar el sistema cliente
+<br>`# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm`
+<br>`# yum localinstall katello-ca-consumer-latest.noarch.rpm`
 
-Ingresamos a la sección de Servicios de Red y la configuración DNS
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm502.png?raw=true"></p>
+Registramos el sistema usando el Activation Key
+<br>`# subscription-manager register --org="Default_Organization" --activationkey="rhel8"`
+<br>`#yum repolist`
 
-Seleccionamos el único servidor DNS configurado
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm503.png?raw=true"></p>
+En caso de no tener los repositorios activados, hacerlo manualemnte con`
+<br>`# subscription-manager repos --enable=rhel-8-for-x86_64-appstream-rpms`
+<br>`# subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms`
+<br>`# subscription-manager repos --enable=satellite-tools-6.7-for-rhel-8-x86_64-rpms`
 
-Con el botón AGREGAR, ingresamos un nuevo registro de forwarder para la resolución de registros externos a nuestro dominio
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm504.png?raw=true"></p>
+Instalamos los agentes de katello
+<br>`# yum -y install katello-host-tools`
+<br>`# yum -y install katello-host-tools-tracer`
+<br>`# yum -y install katello-agent`
 
-Finalizamos la configuración con el botón GUARDAR
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm505.png?raw=true"></p>
+Validamos la cantidad de erratas descubiertas en el servidor, tome nota de estos datos
+<br>`# yum list-security`
 
-<h3><br><strong>## Creación de registros DNS</strong></h3>
-Para crear registros nuevos en la zona DNS que se implemento durante el proceso de instalación ingresamos a la sección de Servicios de Red y Zonas DNS
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm506.png?raw=true"></p>
+Si queremos validar el detalle de esas actualizaciones usamos
+<br>`# yum list-security info`
 
-Seleccionamos la zona DNS creada en el proceso de instalación
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm507.png?raw=true"></p>
+Seleccionamos una actualizacion del tipo bugfix para corregirlas
+<br>`# yum update --advisory=RHBA-2020:3009`
 
-Le damos click al botón AGREGAR
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm508.png?raw=true"></p>
+Vuelva a validar la cantidad de erratas descubiertas en el servidor y compare con el dato anterior
+<br>`# yum list-security`
 
-Ingresamos los datos del nuevo registro, es importante seleccionar el check de registro inverso para que se cree el registro de IP a Nombre adicional al de Nombre a IP
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm509.png?raw=true"></p>
+Este mismo procedimiento puede ser realizado con la interface grafica, logueese en la plataforma y en Hosts de contenido busque su sistema cliente
+1601
 
-Para validar la resolución del registro DNS ingresamos al servidor con el DNS server configurado, primero nos aseguramos que el archivo de configuración `/etc/sysconfig/network-scripts/ifcfg-ens***` tenga el DNS con nuestro servidor. Luego usamos el comando DIG o NSLOOKUP para validar la resolución
-<br>`# dig +short satellite.domain01.net`
-<br>`# nslookup satellite.domain01.net`
+En el TAB de Errata busque una actualizacion que considere critica para el sistema, tome nota del codigo
+1602
 
-Este procedimiento puede realizarse tambien con la linea de comandos:
-<br>`# kinit admin@DOMAIN01.NET`
-<br>`# ipa dnsrecord-add domain01.net client --a-rec 192.168.0.181`
-<br>`# ipa dnsrecord-add 0.168.192.in-addr.arpa. 181 --ptr-rec client.domain01.net.`
-<br>`# dig +short client.domain01.net`
-<br>`# nslookup client.domain01.net`
+Seleccione la actualizacion y apliquela
+1603
 
-<strong>Con lo aprendido cree un registro DNS `mail` que redireccione a la IP `192.168.0.120`</strong>
+Espere que que termine de actualizarse, vuelva a examinar el servidor y busque si la actualizacion aun esta por aplicar
 
-<h3><br><strong>## Configurar registros especiales</strong></h3>
+Ejercicio propuesto 01:
+Haga un analisis del kernel instalado  y proponga una actualizacion con sustento para luego ejecutarla
 
-Algunos registros DNS son de tipo especial, estos permiten publicar servicios especificos, en el siguiente ejemplo crearemos un registro de dominio de correo que redireccione los correos a un servidor SMTP
+Ejercicio propuesto Nr02:
+El desarrollador de la pagina web requiere gestionar el contenido del portal, por ello le pide instalar el siguiente RPM desde el servidor FTP del salon, instalelo con el comando
+yum install ftp://192.168.0.120/rhel8/AppStream/Packages/git-2.18.2-1.el8_1.x86_64.rpm
 
-Le damos click al botón AGREGAR
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm508.png?raw=true"></p>
+Por linea de comandos intente hacer un analisis y proponga la actualizacion de ser necesario
 
-Ingresamos los datos del registro MX
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm510.png?raw=true"></p>
+Ejercicio prpuesto Nr03:
+El mismo desarrallador ahora requiere contar con librerias del navegador firefox, por ello le pide instalar el paquete desde el recurso FTPP con el comando 
+yum install ftp://192.168.0.120/rhel8/AppStream/Packages/firefox-68.6.0-1.el8_1.x86_64.rpm
 
-Para validar la resolución del registro de correo usamos
-<br>`# nslookup`
-<br>`# > set q=mx`
-<br>`# > domain01.net`
+Por interface grafica intente hacer un analisis y proponga la actualizacion de ser necesario
 
-También podemos usar
-<br>`# dig domain01.net MX`
 
-En un segundo terminal ejecutamos
+La re
 
-`# tail -f /var/log/maillog`
 
-Para validar la integración del servicio con un correo externo, ejecutamos
 
-<br>`# dnf install -y postfix mailx`
-<br>`# systemctl restart postfix`
-<br>`# useradd andy`
-<br>`# mail andy`
-<br>`Subject: cp01`
-<br>`cp01`
-<br>`.`
-<br>`EOT`
-<br>
-<br>`# mail andy@domain01.net`
-<br>`Subject: cp02`
-<br>`cp02`
-<br>`.`
-<br>`EOT`
+``
 
-Verificamos el comportamiento del servicio de correo en el log
-
-<h3><br><strong>## Configurar zonas DNS</strong></h3>
-
-El mismo servidor IDM puede configurar diferentes dominios, estos dominios se dividen en zonas y se recomienda ademas de crear la zona de resolución directa también la inversa, para ellos ingresamos a la sección de Servicios de Red y Zonas DNS
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm511.png?raw=true"></p>
-
-Agregamos una zona nueva
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm512.png?raw=true"></p>
-
-Registramos la zona directa nueva
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm513.png?raw=true"></p>
-
-Agregamos una zona nueva
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm514.png?raw=true"></p>
-
-Registramos la zona inversa nueva
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm515.png?raw=true"></p>
-
-Ingresamos a la zona nueva
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm516.png?raw=true"></p>
-
-Agregamos un nuevo registro DNS
+VAgregamos un nuevo registro DNS
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm517.png?raw=true"></p>
