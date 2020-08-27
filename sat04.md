@@ -1,4 +1,4 @@
-<h1>Entendimiento y visualización del proceso de instalación</h1>
+<h1>Navegacion por la UI de accees.redhat.com y su integración con RH Satellite</h1>
 <p>
 <strong>Meta:</strong>
 <br>- Entender el proceso de instalación de la solución Red Hat Satellite así como el diseño sugerido para una correcta implementación.
