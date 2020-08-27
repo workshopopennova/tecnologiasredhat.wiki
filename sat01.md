@@ -1,5 +1,5 @@
 <h1>Introducción a Red Hat Satellite</h1>
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat200.png?raw=true" width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat100.png?raw=true"></p>
 <p>
 <strong>Meta:</strong>
 <br>- Entendimiento de Red Hat Satellite como solución de administración, monitoreo y despliegue de Red Hat Enteprise Linux.
@@ -144,6 +144,13 @@ Red Hat Satellite 6 incluye paquetes Puppet compatibles. El programa de instalac
 |Red Hat Enterprise Linux 5 | x86_64, i386|
 
 # Planificar escenarios de despliegue. (Teórico)
+### **Arquitectura del sistema Red Hat Satellite 6**
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat101.png?raw=true" width="900" height="600"></p>
 
 
+### **Topología de satélite con cápsula interna**
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat103.png?raw=true" width="900" height="600"></p>
+
+### **Topología de satélite con cápsula aislada**
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat102.png?raw=true" width="900" height="600"></p>
 # Laboratorio: Instalando Red Hat Satellite
