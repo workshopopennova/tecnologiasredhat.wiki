@@ -1,4 +1,4 @@
-<h1>Actualización de un sistema cliente</h1>
+<h1>Realizar por lo menos una tarea automatizada con puppet y/o ansible</h1>
 
 <p>
 <strong>Meta:</strong>
