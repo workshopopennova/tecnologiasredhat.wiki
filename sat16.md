@@ -16,9 +16,9 @@
 <p>
 <strong>Laboratorios:</strong>
 <br><strong>- Registrar un sistema RHEL a la plataforma Satellite</strong>
-<br><strong>- Creación de registros DNS</strong>
-<br><strong>- Configurar registros especiales</strong>
-<br><strong>- Configurar zonas DNS</strong>
+<br><strong>- Ejercicio propuesto 01</strong>
+<br><strong>- Ejercicio propuesto 02</strong>
+<br><strong>- Ejercicio propuesto 03</strong>
 </p>
 
 <strong>Requisitos:</strong>
@@ -31,7 +31,7 @@ Desde la linea de comandos descargamos los requisitos para registrar el sistema 
 <br>`# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm`
 <br>`# yum localinstall katello-ca-consumer-latest.noarch.rpm`
 
-Registramos el sistema usando el Activation Key
+Registramos el sistema usando el Activation Key `rhel8` que ya fue creador por el administrador
 <br>`# subscription-manager register --org="Default_Organization" --activationkey="rhel8"`
 <br>`# yum repolist`
 
