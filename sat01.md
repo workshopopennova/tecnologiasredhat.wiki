@@ -1,17 +1,17 @@
 <h1>Introducción a Red Hat Satellite</h1>
 <p>
 <strong>Meta:</strong>
-<br>- Entender el proceso de instalación de la solución Red Hat Satellite así como el diseño sugerido para una correcta implementación.
+<br>- Entendimiento de Red Hat Satellite como solución de administración, monitoreo y despliegue de Red Hat Enteprise Linux.
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Instalación de Red Hat Satellite (Demostración)
+<br>- Identificación, planificación de componentes de Red Hat Satellite (Demostración)
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>-  .(Teórico - Practico)
-<br>- Validación de pre-requisitos para la instalación de Red Hat Satellite.(Teórico)
-<br>- Instalación de Red Hat Satellite. (Demostración)
+<br>- Introducción a Red Hat Satellite.(Teórico)
+<br>- Identificar componentes de Red Hat Satellite.(Teórico)
+<br>- Planificar escenarios de despliegue.(Teórico)
 </p>
 <p>
 <strong>Laboratorios:</strong>
