@@ -1,12 +1,12 @@
-<h1>Introducción a Red Hat Satellite</h1>
+<h1>Entendimiento y gestión de organizaciones</h1>
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat100.png?raw=true"></p>
 <p>
 <strong>Meta:</strong>
-<br>- Entendimiento de Red Hat Satellite como solución de administración, monitoreo y despliegue de Red Hat Enteprise Linux.
+<br>- Entendimiento de la gestión de organizaciones y ubicaciones en Red Hat Satellite como solución de administración, monitoreo y despliegue de Red Hat Enteprise Linux.
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Identificación y planificación de componentes de Red Hat Satellite (Demostración)
+<br>- Identificación y planificación de Organizaciones y Ubicaciones en Red Hat Satellite (Demostración)
 </p>
 <p>
 <strong>Secciones:</strong>
