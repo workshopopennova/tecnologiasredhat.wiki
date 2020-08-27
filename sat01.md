@@ -1,4 +1,5 @@
 <h1>Introducción a Red Hat Satellite</h1>
+
 <p>
 <strong>Meta:</strong>
 <br>- Entendimiento de Red Hat Satellite como solución de administración, monitoreo y despliegue de Red Hat Enteprise Linux.
@@ -113,9 +114,9 @@ Red Hat Satellite 6 incluye un servicio de API RESTful que permite a los adminis
 **Puppet**
 Red Hat Satellite 6 incluye paquetes Puppet compatibles. El programa de instalación permite a los usuarios instalar y configurar Puppet Masters como parte de Red Hat Satellite Capsule Servers. Un módulo Puppet, que se ejecuta en un Puppet Master en Red Hat Satellite Server o Satellite Capsule Server, también es compatible con Red Hat.
 
-**Arquitecturas de cliente compatibles**
+## Arquitecturas de cliente compatibles
 
-Soporte de gestión de contenido
+**Soporte de gestión de contenido**
 
 |Plataforma | Arquitecturas |
 | --- | --- |
@@ -124,7 +125,7 @@ Soporte de gestión de contenido
 |Red Hat Enterprise Linux 6|x86_64, i386, s390x, ppc64 (BE)|
 |Red Hat Enterprise Linux 5|x86_64, i386, s390x|
 
-Soporte de aprovisionamiento de host
+**Soporte de aprovisionamiento de host**
 
 |Plataforma | Arquitecturas |
 | --- | --- |
@@ -133,7 +134,7 @@ Soporte de aprovisionamiento de host
 |Red Hat Enterprise Linux 6 | x86_64, i386 |
 |Red Hat Enterprise Linux 5 | x86_64, i386 |
 
-Gestión de la configuración - Soporte Puppet 5
+**Gestión de la configuración - Soporte Puppet 5**
 
 |Plataforma | Arquitecturas |
 | --- | --- |
