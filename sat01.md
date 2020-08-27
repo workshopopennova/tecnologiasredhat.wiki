@@ -5,7 +5,7 @@
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Identificación, planificación de componentes de Red Hat Satellite (Demostración)
+<br>- Identificación y planificación de componentes de Red Hat Satellite (Demostración)
 </p>
 <p>
 <strong>Secciones:</strong>
