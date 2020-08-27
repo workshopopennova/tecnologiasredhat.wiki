@@ -70,28 +70,16 @@ Espere que que termine de actualizarse, vuelva a examinar el servidor y busque s
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1604.png?raw=true"></p>
 
 
+<strong>Ejercicio propuesto 01:</strong>
+Haga un análisis del kernel instalado  y proponga una actualización con sustento para luego ejecutarla
 
-Ejercicio propuesto 01:
-Haga un analisis del kernel instalado  y proponga una actualizacion con sustento para luego ejecutarla
+<strong>Ejercicio propuesto Nr02:</strong>
+El desarrollador de la pagina web requiere gestionar el contenido del portal, por ello le pide instalar el siguiente RPM desde el servidor FTP del salón, instalelo con el comando `yum install ftp://192.168.0.120/rhel8/AppStream/Packages/git-2.18.2-1.el8_1.x86_64.rpm`
 
-Ejercicio propuesto Nr02:
-El desarrollador de la pagina web requiere gestionar el contenido del portal, por ello le pide instalar el siguiente RPM desde el servidor FTP del salon, instalelo con el comando
-yum install ftp://192.168.0.120/rhel8/AppStream/Packages/git-2.18.2-1.el8_1.x86_64.rpm
+Por linea de comandos intente hacer un análisis y proponga la actualización de ser necesario
 
-Por linea de comandos intente hacer un analisis y proponga la actualizacion de ser necesario
+<strong>Ejercicio prepuesto Nr03:</strong>
+El mismo desarrallador ahora requiere contar con librerías del navegador firefox, por ello le pide instalar el paquete desde el recurso FTPP con el comando `yum install ftp://192.168.0.120/rhel8/AppStream/Packages/firefox-68.6.0-1.el8_1.x86_64.rpm`
 
-Ejercicio prpuesto Nr03:
-El mismo desarrallador ahora requiere contar con librerias del navegador firefox, por ello le pide instalar el paquete desde el recurso FTPP con el comando 
-yum install ftp://192.168.0.120/rhel8/AppStream/Packages/firefox-68.6.0-1.el8_1.x86_64.rpm
+Por interface gráfica intente hacer un análisis y proponga la actualización de ser necesario
 
-Por interface grafica intente hacer un analisis y proponga la actualizacion de ser necesario
-
-
-La re
-
-
-
-``
-
-VAgregamos un nuevo registro DNS
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm517.png?raw=true"></p>
