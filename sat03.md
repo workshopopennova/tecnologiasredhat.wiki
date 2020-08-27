@@ -1,4 +1,4 @@
-<h1>Entendimiento y visualización del proceso de instalación</h1>
+<h1>Navegación por la UI de Red Hat Satellite y conocimiento de sus componentes</h1>
 <p>
 <strong>Meta:</strong>
 <br>- Entender el proceso de instalación de la solución Red Hat Satellite así como el diseño sugerido para una correcta implementación.
