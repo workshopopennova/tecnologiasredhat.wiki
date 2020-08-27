@@ -33,8 +33,7 @@ Los servidores cápsula reducen la carga en el servidor central, aumentan la red
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat105.png?raw=true" width="400" height="400"></p>
 
-**Características y beneficios de Red Hat Satellite**
-<br>
+### **Características y beneficios de Red Hat Satellite**
 <br>Red Hat Satellite automatiza muchas tareas relacionadas con la administración del sistema y se integra fácilmente en los marcos de flujo de trabajo existentes. La consola centralizada ofrece a los administradores una ubicación única para acceder a los informes y para aprovisionar, configurar y actualizar sistemas.
 
 **Gestión de contenido**
