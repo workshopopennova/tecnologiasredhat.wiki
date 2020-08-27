@@ -1,5 +1,5 @@
 <h1>Introducción a Red Hat Satellite</h1>
-
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat200.png?raw=true" width="800" height="400"></p>
 <p>
 <strong>Meta:</strong>
 <br>- Entendimiento de Red Hat Satellite como solución de administración, monitoreo y despliegue de Red Hat Enteprise Linux.
