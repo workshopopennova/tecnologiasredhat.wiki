@@ -33,7 +33,7 @@ Desde la linea de comandos descargamos los requisitos para registrar el sistema 
 
 Registramos el sistema usando el Activation Key
 <br>`# subscription-manager register --org="Default_Organization" --activationkey="rhel8"`
-<br>`#yum repolist`
+<br>`# yum repolist`
 
 En caso de no tener los repositorios activados, hacerlo manualemnte con`
 <br>`# subscription-manager repos --enable=rhel-8-for-x86_64-appstream-rpms`
@@ -57,13 +57,14 @@ Seleccionamos una actualizacion del tipo bugfix para corregirlas
 Vuelva a validar la cantidad de erratas descubiertas en el servidor y compare con el dato anterior
 <br>`# yum list-security`
 
-Este mismo procedimiento puede ser realizado con la interface grafica, logueese en la plataforma y en Hosts de contenido busque su sistema cliente
-1601
+Este mismo procedimiento puede ser realizado con la interface gráfica, logueese en la plataforma y en Hosts de contenido busque su sistema cliente
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1601.png?raw=true"></p>
 
-En el TAB de Errata busque una actualizacion que considere critica para el sistema, tome nota del codigo
-1602
+En el TAB de Errata busque una actualización que considere critica para el sistema, tome nota del codigo
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1602.png?raw=true"></p>
 
-Seleccione la actualizacion y apliquela
+
+Seleccione la actualización y aplíquela
 1603
 
 Espere que que termine de actualizarse, vuelva a examinar el servidor y busque si la actualizacion aun esta por aplicar
