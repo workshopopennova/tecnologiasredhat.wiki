@@ -39,6 +39,8 @@ Una vez identificado el modulo lo instalamos con
 Se importa las clases del modulo en el ambiente producción
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1501.png?raw=true"></p>
 
+Se habilita la customización de parámetros de la clase chrony y la infraestructura que lista para que pueda enviar la configuración en el siguiente laboratorio
+
 
 
 
