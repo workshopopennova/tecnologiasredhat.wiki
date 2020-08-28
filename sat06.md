@@ -10,11 +10,13 @@
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>- Crear Organizaciones en Satellite por GUI. (Demostrativo)
-<br>- Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
-<br>- Crear Ubicaciones en Satellite por GUI. (Demostrativo)
-<br>- Crear Ubicaciones en Satellite por CLI hammer. (Demostrativo)
-<br>- Laboratorio: Creando Organizaciones y Ubicaciones en Red Hat Satellite por GUI y Hammer
+<br>- Crear Usuarios en Satellite por GUI. (Demostrativo)
+<br>- Crear Usuarios en Satellite por CLI hammer. (Demostrativo)
+<br>- Crear Grupos en Satellite por GUI. (Demostrativo)
+<br>- Crear Grupos en Satellite por CLI hammer. (Demostrativo)
+<br>- Crear Roles en Satellite por GUI. (Demostrativo)
+<br>- Crear Roles en Satellite por CLI hammer. (Demostrativo)
+<br>- Laboratorio: Creando usuarios, grupos y roles en Red Hat Satellite por GUI y CLI
 </p>
 <p>
 <strong>Laboratorios:</strong>
