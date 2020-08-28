@@ -165,8 +165,8 @@ El auditor de la empresa considera que el login via SSH con el usuario ROOT es i
 
 <br>- Cree un usuario personal en su sistema cliente
 <br>- Cree un nuevo grupo de configuración llamado <strong>Nro de Alumno</strong>-Seguridad
-<br>- Habilite la politica de seguridad que bloquea el acceso ssh para el usuario root, validelo con un intento de conexion con root
+<br>- Habilite la política de seguridad que bloquea el acceso ssh para el usuario root, validelo con un intento de conexión con root
 <br>- Loguese con su usuario personal y realice el cambio a root con el comando <strong>su - root</strong>
-<br>- Retire la política de bloqueo y certifique la configuración para enviarla en un informe al auditor
+<br>- Modifique la política para que vuelva a permitir el acceso remoto ssh para root y certifique la politica para responder al informe de auditoria
 
 <p><br><a href="sat">volver</a></p>
