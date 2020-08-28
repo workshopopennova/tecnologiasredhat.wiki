@@ -72,11 +72,13 @@ Esperamos que la tarea termine de ejecutar con exito
 Volvemos a ejecutar el comando de verificación en el cliente
 <br>`# rpm -q chrony`
 
+Ahora el paquete esta instalado sin embargo el servicio no esta activo
+<br>`# systemctl status chronyd`
 
+Tampoco esta configurado con algun servidor que provea la hora
+<br>`# cat /etc/chrony.conf | grep server`
 
-
- 
-
+Satellite nos ayuda a instalar el paquete y para la configuracion de los sistema nos apoyaremos en puppet.
 
 <h3><br><strong>## Registrar clases de puppet</strong></h3>
 
