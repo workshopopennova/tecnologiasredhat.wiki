@@ -160,5 +160,13 @@ Con lo aprendido sobre clases de puppet implemente un nuevo grupo llamado <stron
 <br>- El paquete tuned ya viene implementado en los RHEL8
 <br>- El comando para listar los perfiles disponibles es <strong>tuned-adm list</strong> y el comando para validar el perfil actual es  <strong>tuned-adm active</strong>
 
+<h3><strong>## Ejercicio propuesto 02</strong></h3>
+El auditor de la empresa considera que el login via SSH con el usuario ROOT es inseguro sugiere deshabilitar esa caracteristica en los servidores, utilizando lo aprendido realice las siguientes operaciones en secuencia:
+
+<br>- Cree un usuario personal en su sistema cliente
+<br>- Cree un nuevo grupo de configuración llamado <strong>Nro de Alumno</strong>-Seguridad
+<br>- Habilite la politica de seguridad que bloquea el acceso ssh para el usuario root, validelo con un intento de conexion con root
+<br>- Loguese con su usuario personal y realice el cambio a root con el comando <strong>su - root</strong>
+<br>- Retire la política de bloqueo y certifique la configuración para enviarla en un informe al auditor
 
 <p><br><a href="sat">volver</a></p>
