@@ -52,7 +52,31 @@ Instalamos los agentes de katello
 
 <h3><br><strong>## Instalar un paquete vía Satellite</strong></h3>
 
-Las clases de puppet a través de los módulos de puppet facilitan la configuración de servicios a través del uso de parámetros, estos modulos pueden ser cargados por la linea de comandos o por entorno gráfico, a continuación el instructor cargara el modulo de puppet CHRONY para los siguiente
+La plataforma de satellite permite instalar un paquete a los clientes registrados, intentemos instalar el paquete CHRONY al cliente satellite, antes de iniciar la instalación ingrese al terminal del cliente satellite y valide que no tenga el rpm de chrony instalado
+
+<br>`# rpm -q chrony`
+<br>`package chrony is not installed`
+
+Ingresamos al cliente en la sección de Hosts > Hosts de contenido y seleccionamos el cliente
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1512.png?raw=true"></p>
+
+En la sección de Paquetes le damos a Acciones
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1513.png?raw=true"></p>
+
+Ejecutamos la accion de instalar el paquete chrony
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1514.png?raw=true"></p>
+
+Esperamos que la tarea termine de ejecutar con exito
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1515.png?raw=true"></p>
+
+Volvemos a ejecutar el comando de verificación en el cliente
+<br>`# rpm -q chrony`
+
+
+
+
+ 
+
 
 <h3><br><strong>## Registrar clases de puppet</strong></h3>
 
