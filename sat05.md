@@ -33,52 +33,64 @@ La siguiente demostración tiene como finalidad aprender a crear organizaciones 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat500.png?raw=true"width="800" height="400"></p>
 
 En la pagina de Organziaciones darle click al boton **Nueva organización**
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat501.png?raw=true"width="800" height="400"></p>
 
+Ingresar los datos como se muestra en la imagen y darle click al boton **Enviar**
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat502.png?raw=true"width="800" height="400"></p>
+
+Verificar que la nueva organización se haya creado de manera satisfactoria en la pagina **Organizaciones**
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat503.png?raw=true"width="800" height="400"></p>
+
+# Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
+
+```
+[root@satellite ~]# hammer auth login basic
+[Foreman] Username: admin
+[Foreman] Password for admin:
+Successfully logged in as 'admin'.
+```
+```
+[root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
+[root@satellite ~]# hammer organization list
+---|----------------------|----------------------|-------------------------------------|---------------------
+ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
+---|----------------------|----------------------|-------------------------------------|---------------------
+12 | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
+1  | Default Organization | Default Organization |                                     | Default_Organization
+4  | Global Bank          | Global Bank          | Organización Principal              | principal
+3  | Opennova             | Opennova             |                                     | ON
+---|----------------------|----------------------|-------------------------------------|---------------------
+
+```
+```
+[root@satellite ~]# hammer organization delete --name Aplicaciones
+[....................................................................................................................................................] [100%]
+[root@satellite ~]# hammer organization list
+---|----------------------|----------------------|------------------------|---------------------
+ID | TITLE                | NAME                 | DESCRIPTION            | LABEL
+---|----------------------|----------------------|------------------------|---------------------
+1  | Default Organization | Default Organization |                        | Default_Organization
+4  | Global Bank          | Global Bank          | Organización Principal | principal
+3  | Opennova             | Opennova             |                        | ON
+---|----------------------|----------------------|------------------------|---------------------
+```
+
+# Crear Ubicaciones en Satellite por GUI. (Demostrativo)
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat504.png?raw=true"width="800" height="400"></p>
 
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat505.png?raw=true"width="800" height="400"></p>
 
-# Crear Organizaciones por CLI hammer Satellite.
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat506.png?raw=true"width="800" height="400"></p>
 
-```
-[root@satellite ~]# hammer auth login basic
-[Foreman] Username: admin
-[Foreman] Password for admin:
-Successfully logged in as 'admin'.
-```
-```
-[root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
-[root@satellite ~]# hammer organization list
----|----------------------|----------------------|-------------------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
----|----------------------|----------------------|-------------------------------------|---------------------
-12 | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
-1  | Default Organization | Default Organization |                                     | Default_Organization
-4  | Global Bank          | Global Bank          | Organización Principal              | principal
-3  | Opennova             | Opennova             |                                     | ON
----|----------------------|----------------------|-------------------------------------|---------------------
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat507.png?raw=true"width="800" height="400"></p>
 
-```
-```
-[root@satellite ~]# hammer organization delete --name Aplicaciones
-[....................................................................................................................................................] [100%]
-[root@satellite ~]# hammer organization list
----|----------------------|----------------------|------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION            | LABEL
----|----------------------|----------------------|------------------------|---------------------
-1  | Default Organization | Default Organization |                        | Default_Organization
-4  | Global Bank          | Global Bank          | Organización Principal | principal
-3  | Opennova             | Opennova             |                        | ON
----|----------------------|----------------------|------------------------|---------------------
-```
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat508.png?raw=true"width="800" height="400"></p>
 
-# Crear Ubicaciones por GUI Satellite. (Demostrativo)
-
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat500.png?raw=true"width="800" height="400"></p>
-
-# Crear Organizaciones por CLI hammer Satellite.
+# Crear Ubicaciones en Satellite por CLI hammer. (Demostrativo)
 
 ```
 [root@satellite ~]# hammer auth login basic
@@ -87,27 +99,28 @@ ID | TITLE                | NAME                 | DESCRIPTION            | LABE
 Successfully logged in as 'admin'.
 ```
 ```
-[root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
-[root@satellite ~]# hammer organization list
----|----------------------|----------------------|-------------------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
----|----------------------|----------------------|-------------------------------------|---------------------
-12 | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
-1  | Default Organization | Default Organization |                                     | Default_Organization
-4  | Global Bank          | Global Bank          | Organización Principal              | principal
-3  | Opennova             | Opennova             |                                     | ON
----|----------------------|----------------------|-------------------------------------|---------------------
+[root@satellite ~]# hammer location create --name 'San Isidro' --description 'Data Center Level 3'
+Location created.
+[root@satellite ~]# hammer location list
+---|------------------|------------------|--------------------
+ID | TITLE            | NAME             | DESCRIPTION
+---|------------------|------------------|--------------------
+2  | Default Location | Default Location |
+6  | Lima             | Lima             | Sede Sucursal
+8  | Panamá           | Panamá           | Sede Principal
+13 | San Isidro       | San Isidro       | Data Center Level 3
+---|------------------|------------------|--------------------
+```
+```
+[root@satellite ~]# hammer location delete --name 'San Isidro'
+Location deleted.
+[root@satellite ~]# hammer location list
+---|------------------|------------------|---------------
+ID | TITLE            | NAME             | DESCRIPTION
+---|------------------|------------------|---------------
+2  | Default Location | Default Location |
+6  | Lima             | Lima             | Sede Sucursal
+8  | Panamá           | Panamá           | Sede Principal
+---|------------------|------------------|---------------
+```
 
-```
-```
-[root@satellite ~]# hammer organization delete --name Aplicaciones
-[....................................................................................................................................................] [100%]
-[root@satellite ~]# hammer organization list
----|----------------------|----------------------|------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION            | LABEL
----|----------------------|----------------------|------------------------|---------------------
-1  | Default Organization | Default Organization |                        | Default_Organization
-4  | Global Bank          | Global Bank          | Organización Principal | principal
-3  | Opennova             | Opennova             |                        | ON
----|----------------------|----------------------|------------------------|---------------------
-```
