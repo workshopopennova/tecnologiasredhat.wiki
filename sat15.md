@@ -50,13 +50,23 @@ Luego instalamos el cliente con
 <br>`# yum install -y puppet`
 
 Ahora modificamos el archivo de configuración `/etc/puppetlabs/puppet/puppet.conf` para que incluya la linea
-<br>`# server=satellite.opennova.pe`
+<br>`server=satellite.opennova.pe`
 
 Validamos la configuración del cliente
 <br>`# puppet agent --test --noop`
 
-Se creo una petición de certificado digital pero esta pendiente de aprobación, para ello vamos a la sección de Infraestructura > Proxis inteligentes
+Se creo una petición de certificado digital pero esta pendiente de aprobación, para ello vamos a la sección de Infraestructura > Proxis inteligentes y seleccionamos el servidor satellite
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1502.png?raw=true"></p>
+
+En la sección de CA Puppet se vera una alerta de certificado, ingresamos
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1503.png?raw=true"></p>
+
+Buscamos nuestro cliente de satellite y le damos registrar
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1504.png?raw=true"></p>
+
+Validamos de nuevo el cliente y verificamos que no aparezcan errores (ejecutar 2 veces)
+<br>`# puppet agent --test --noop`
+
 
 
 
