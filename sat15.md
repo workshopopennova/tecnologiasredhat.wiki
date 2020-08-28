@@ -2,20 +2,20 @@
 
 <p>
 <strong>Meta:</strong>
-<br>Conocer el flujo de actualización de un sistema cliente
+<br>Conocer las herramientas de automatización de Satellite
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Registar un sistema RHEL cliente
-<br>- Aplicar actualizaciones del sistema RHEL cliente
+<br>- Automatizar operaciones con puppet
+<br>- Automatizar operaciones con ansible
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>- Gestión de clientes de satellite
+<br>- Gestión de operaciones
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Registrar un sistema RHEL a la plataforma Satellite</strong>
+<br><strong>- Instalar clases de puppet</strong>
 <br><strong>- Gestión de actualizaciones de un sistema cliente</strong>
 <br><strong>- Ejercicio propuesto 01</strong>
 <br><strong>- Ejercicio propuesto 02</strong>
@@ -26,7 +26,22 @@
 <br><strong>- Satellite</strong>
 <br><strong>- RHEL client</strong>
 
-<h3><br><strong>## Registrar un sistema RHEL a la plataforma Satellite</strong></h3>
+<h3><br><strong>## Registrar clases de puppet</strong></h3>
+
+Las clases de puppet a través de los módulos de puppet facilitan la configuración de servicios a través del uso de parámetros, estos modulos pueden ser cargados por la linea de comandos o por entorno gráfico, a continuación el instructor cargara el modulo de puppet CHRONY para los siguientes laboratorios
+
+Para buscar modulos relacionados con el servicio chrony
+<br>`# puppet module search chrony`
+
+Una vez identificado el modulo lo instalamos con
+<br>`# puppet module install aboe-chrony`
+
+Se importa el modulo en el ambiente produccion
+
+
+
+
+
 
 Desde la linea de comandos descargamos los requisitos para registrar el sistema cliente
 <br>`# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm`
