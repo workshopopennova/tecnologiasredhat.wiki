@@ -159,4 +159,16 @@ ID | TITLE            | NAME             | DESCRIPTION
 [root@satellite ~]# hammer organization add-location --name Aplicaciones --location 'San Isidro'
 The location has been associated.
 ```
+```
+[root@satellite ~]# hammer organization info --name Aplicaciones | tail -n 10
+
+Locations:
+    San Isidro
+Created at:             2020/08/28 06:20:53
+Updated at:             2020/08/28 06:20:53
+Label:                  apps
+Description:            Servidores del area de aplicaciones
+Red Hat Repository URL: https://cdn.redhat.com
+Service Levels:
+```
 
