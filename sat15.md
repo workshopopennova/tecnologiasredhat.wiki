@@ -137,9 +137,6 @@ En la sección de Hosts > Todos los hosts, seleccionamos nuestro cliente satelli
 Editamos el cliente
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1508.png?raw=true"></p>
 
-Editamos el cliente
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1508.png?raw=true"></p>
-
 Nos aseguramos que los parámetros de puppet del cliente estén configurados
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1509.png?raw=true"></p>
 
