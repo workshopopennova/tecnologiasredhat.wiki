@@ -1,144 +1,221 @@
-<h1>Entendimiento y Gestión de usuarios</h1>
+<h1>Entendimiento y gestión de usuarios</h1>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat100.png?raw=true"></p>
 <p>
 <strong>Meta:</strong>
-<br>- Entender el proceso de instalación de la solución Red Hat Satellite así como el diseño sugerido para una correcta implementación.
+<br>- Entendimiento de la gestión de organizaciones y ubicaciones en Red Hat Satellite.
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Instalación de Red Hat Satellite (Demostración)
+<br>- Identificación y planificación de Organizaciones y Ubicaciones en Red Hat Satellite (Demostración)
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>-  .(Teórico - Practico)
-<br>- Validación de pre-requisitos para la instalación de Red Hat Satellite.(Teórico)
-<br>- Instalación de Red Hat Satellite. (Demostración)
+<br>- Crear Organizaciones en Satellite por GUI. (Demostrativo)
+<br>- Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
+<br>- Crear Ubicaciones en Satellite por GUI. (Demostrativo)
+<br>- Crear Ubicaciones en Satellite por CLI hammer. (Demostrativo)
+<br>- Laboratorio: Creando Organizaciones y Ubicaciones en Red Hat Satellite por GUI y Hammer
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br>- Instalación de Red Hat Satellite
 </p>
 
-# Validación de pre-requisitos para la instalación de Red Hat Satellite
+# Crear Organizaciones en Satellite por GUI. (Demostrativo)
+La siguiente demostración tiene como finalidad aprender a crear organizaciones por la herramienta gráfica.
 
-Los siguientes requisitos se aplican al sistema operativo base:
-* arquitectura x86_64
-* La última versión de Red Hat Enterprise Linux 7 Server
-* CPU de 4 núcleos a 2,0 GHz como mínimo
-* Se requiere un mínimo de 20 GB de RAM para que el servidor satélite funcione. Además, también se recomienda un mínimo de 4 GB de RAM para SWAP. Es posible que el satélite que se ejecuta con menos RAM que el valor mínimo no funcione correctamente
-* Un nombre de host único, que puede contener letras minúsculas, números, puntos (.) Y guiones (-)
-* Una suscripción actual a Red Hat Satellite
-* Acceso de usuario administrativo (root)
-* Una máscara de sistema de 0022 (umask 0022)
-* Resolución DNS completa registro A y PTR usando un nombre de dominio completamente calificado
+**Administrar > Organizaciones**
 
-El servidor en el cual se instalara satellite deberá ser dedicado para este servicio.
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat500.png?raw=true"width="800" height="400"></p>
 
-**Requerimientos de almacenamiento**
+En la pagina de Organziaciones darle click al boton **Nueva organización**
 
-| Directorio | Tamaño en instalacion | Tamaño en ejecucion|
-| --- | --- | --- |
-| /var/cache/pulp/ | 1 MB | 20 GB |
-| /var/lib/pulp/ | 1 MB | 300 GB |
-|/var/lib/mongodb/ | 3.5 GB | 50 GB|
-|/var/lib/qpidd/ | 25 MB | Not Applicable|
-|/var/log/ |10 MB | 10 GB |
-|/var/lib/pgsql/ | 100 MB | 10 GB |
-|/var/spool/squid/ | 0 MB | 10 GB |
-| /usr | 3 GB | Not Applicable |
-| /opt | 3 GB | Not Applicable |
-| /opt/puppetlabs | 500 MB | Not Applicable |
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat501.png?raw=true"width="800" height="400"></p>
 
-*El tamaño del tiempo de ejecución se midió con los repositorios de Red Hat Enterprise Linux 6, 7 y 8 sincronizados.
+Ingresar los datos como se muestra en la imagen y darle click al boton **Enviar**
 
-# Instalación de Red Hat Satellite. (Demostración)
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat502.png?raw=true"width="800" height="400"></p>
 
-El proceso de instalación inicia con la habilitación de los siguientes repositorios:
-```
-subscription-manager repos --enable=rhel-7-server-rpms \
---enable=rhel-7-server-satellite-6.7-rpms \
---enable=rhel-7-server-satellite-maintenance-6-rpms \
---enable=rhel-server-rhscl-7-rpms \
---enable=rhel-7-server-ansible-2.8-rpms
-```
+Verificar que la nueva organización se haya creado de manera satisfactoria en la pagina **Organizaciones**
 
-Instalando Red Hat Satellite packages
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat503.png?raw=true"width="800" height="400"></p>
+
+# Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
+Autenticarse utilizando la herramienta hammer
 ```
-yum update
+[root@satellite ~]# hammer auth login basic
+[Foreman] Username: admin
+[Foreman] Password for admin:
+Successfully logged in as 'admin'.
 ```
-``` 
-yum install satellite
+Crear la organización **Aplicaciones** con etiqueta **apps** y descripción **'Servidores del área de aplicaciones'**
 ```
+[root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
 ```
-yum install chrony
-systemctl start chronyd
-systemctl enable chronyd
-yum install sos
+Listar las organizaciones para validar
 ```
-```
-satellite-installer --scenario satellite \
---foreman-initial-organization "initial_organization_name" \
---foreman-initial-location "initial_location_name" \
---foreman-initial-admin-username admin_user_name \
---foreman-initial-admin-password admin_password
+[root@satellite ~]# hammer organization list
+---|----------------------|----------------------|-------------------------------------|---------------------
+ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
+---|----------------------|----------------------|-------------------------------------|---------------------
+12 | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
+1  | Default Organization | Default Organization |                                     | Default_Organization
+4  | Global Bank          | Global Bank          | Organización Principal              | principal
+3  | Opennova             | Opennova             |                                     | ON
+---|----------------------|----------------------|-------------------------------------|---------------------
 ```
 
-
-
-`# subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms`
-
-`# subscription-manager repos --enable=rhel-8-for-x86_64-appstream-rpms`
-
-
-En caso de no contar con una suscripción activa, se puede utilizar un repositorio creado a partir del ISO de RHEL 8.2 editando el archivo de configuración de repositorio en la ruta `/etc/yum.repos.d/rhel.repo` con el siguiente contenido:
-```text
-[BaseOS]
-name=BaseOS
-enabled=1
-baseurl=<ruta de la ISO montada>/BaseOS
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-###
-[AppStream]
-name=AppStream
-enabled=1
-baseurl=<ruta de la ISO montada>/AppStream
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-###
+Borrar la organización **Aplicaciones**
+```
+[root@satellite ~]# hammer organization delete --name Aplicaciones
+[....................................................................................................................................................] [100%]
+```
+Listar las organizaciones para validar
+```
+[root@satellite ~]# hammer organization list
+---|----------------------|----------------------|------------------------|---------------------
+ID | TITLE                | NAME                 | DESCRIPTION            | LABEL
+---|----------------------|----------------------|------------------------|---------------------
+1  | Default Organization | Default Organization |                        | Default_Organization
+4  | Global Bank          | Global Bank          | Organización Principal | principal
+3  | Opennova             | Opennova             |                        | ON
+---|----------------------|----------------------|------------------------|---------------------
 ```
 
+# Crear Ubicaciones en Satellite por GUI. (Demostrativo)
+**Administrar > Ubicaciones**
 
-El comando `dnf repolist` nos permitirá validar la disponibilidad de los repositorios ya sean por suscripción o por ISO
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat504.png?raw=true"width="800" height="400"></p>
 
-`# dnf repolist`
+En la pagina de Ubicaciones darle click al boton **Nueva ubicacion**
 
-Al validar la disponibilidad de los repositorios se podrá activar el módulo de IDM con:
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat505.png?raw=true"width="800" height="400"></p>
 
-`# dnf module enable idm:DL1`
+Ingresar los datos como se muestra en la imagen y darle click al boton **Enviar**
 
-`# dnf distro-sync`
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat506.png?raw=true"width="800" height="400"></p>
 
-Finalmente, el proceso de instalación se podrá iniciar con el comando:
+Verificar que la nueva ubicacion se haya creado de manera satisfactoria en la pagina **Ubicaciones**
 
-`# dnf module install idm:DL1/server`
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat507.png?raw=true"width="800" height="400"></p>
 
-Considerar que el proceso de instalación puede realizarse con diferentes módulos además del servidor base, también existen otros módulos:
-<br>- server
-<br>- dns
-<br>- adtrust
-<br>- client
+Asociar la nueva ubicación Panamá a la organización Global Bank
 
-Ahora podemos instalar los modulos de dns y el cliente idm
-<br>`# dnf module install idm:DL1/dns`
-<br>`# dnf module install idm:DL1/client`
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat508.png?raw=true"width="800" height="400"></p>
 
-## Configuración del servidor Red Hat IDM
+En la pagina de Organizaciones darle click al boton **Editar**
 
-Una vez instalado los paquetes necesarios para el servidor Red Hat IDM procedemos a configurar el servicio, para ello primero debemos validar que el servidor cumpla una resolución de nombres básica con el comando `dig`
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat512.png?raw=true"width="800" height="400"></p>
 
-`# dig +short server.example.com`
+**Ubicaciones > Panamá y darle click al símbolo de las flechas**
 
-En caso de no contar un registro DNS podemos utilizar el registro local en el archivo `/etc/hosts` para cumplir con el proceso de instalación hasta que el administrador de red cree el registro en el DNS corporativo
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat509.png?raw=true"width="800" height="400"></p>
 
-`# echo "<IP_LOCAL> idm.opennova.pe" >> /etc/hosts`
+Luego darle click al botón **Enviar**
 
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat510.png?raw=true"width="800" height="400"></p>
+
+En la parte superior izquierda en la parte oscura validar que exista la **organización Global Bank** y **la ubicación Panamá**
+
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat511.png?raw=true"width="800" height="400"></p>
+
+# Crear Ubicaciones en Satellite por CLI hammer. (Demostrativo)
+Autenticarse utilizando la herramienta hammer
+```
+[root@satellite ~]# hammer auth login basic
+[Foreman] Username: admin
+[Foreman] Password for admin:
+Successfully logged in as 'admin'.
+```
+Crear la ubicación **'San Isidro'** con la descripción 'Data Center Level 3'
+```
+[root@satellite ~]# hammer location create --name 'San Isidro' --description 'Data Center Level 3'
+Location created.
+```
+Listar las ubicaciones para validar
+```
+[root@satellite ~]# hammer location list
+---|------------------|------------------|--------------------
+ID | TITLE            | NAME             | DESCRIPTION
+---|------------------|------------------|--------------------
+2  | Default Location | Default Location |
+6  | Lima             | Lima             | Sede Sucursal
+8  | Panamá           | Panamá           | Sede Principal
+13 | San Isidro       | San Isidro       | Data Center Level 3
+---|------------------|------------------|--------------------
+```
+Borrar la ubicación **'San Isidro'**
+```
+[root@satellite ~]# hammer location delete --name 'San Isidro'
+Location deleted.
+```
+Listar las ubicaciones para validar
+```
+[root@satellite ~]# hammer location list
+---|------------------|------------------|---------------
+ID | TITLE            | NAME             | DESCRIPTION
+---|------------------|------------------|---------------
+2  | Default Location | Default Location |
+6  | Lima             | Lima             | Sede Sucursal
+8  | Panamá           | Panamá           | Sede Principal
+---|------------------|------------------|---------------
+```
+
+Crear la organización y ubicación eliminadas en los pasos anteriores
+```
+[root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
+[root@satellite ~]# hammer location create --name 'San Isidro' --description 'Data Center Level 3'
+```
+Asignar la ubicación **'San Isidro'** a la organización **Aplicaciones**
+```
+[root@satellite ~]# hammer organization add-location --help
+Usage:
+    hammer organization add-location [OPTIONS]
+
+Options:
+ --id ID                         Organization ID
+ --location LOCATION_NAME        Location name
+ --location-id LOCATION_ID
+ --location-title LOCATION_TITLE Location title
+ --name NAME                     Organization name
+ --title TITLE                   Organization title
+ -h, --help                      Print help
+```
+```
+[root@satellite ~]# hammer organization list
+---|----------------------|----------------------|-------------------------------------|---------------------
+ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
+---|----------------------|----------------------|-------------------------------------|---------------------
+15 | Aplicaciones         | Aplicaciones         | Servidores del area de aplicaciones | apps
+1  | Default Organization | Default Organization |                                     | Default_Organization
+4  | Global Bank          | Global Bank          | Organizacion Principal              | principal
+3  | Opennova             | Opennova             |                                     | ON
+---|----------------------|----------------------|-------------------------------------|---------------------
+```
+```
+[root@satellite ~]# hammer location list
+---|------------------|------------------|--------------------
+ID | TITLE            | NAME             | DESCRIPTION
+---|------------------|------------------|--------------------
+2  | Default Location | Default Location |
+6  | Lima             | Lima             | Sede Sucursal
+8  | Panamá           | Panamá           | Sede Principal
+14 | San Isidro       | San Isidro       | Data Center Level 3
+---|------------------|------------------|--------------------
+```
+```
+[root@satellite ~]# hammer organization add-location --name Aplicaciones --location 'San Isidro'
+The location has been associated.
+```
+```
+[root@satellite ~]# hammer organization info --name Aplicaciones | tail -n 10
+
+Locations:
+    San Isidro
+Created at:             2020/08/28 06:20:53
+Updated at:             2020/08/28 06:20:53
+Label:                  apps
+Description:            Servidores del area de aplicaciones
+Red Hat Repository URL: https://cdn.redhat.com
+Service Levels:
+```
+# Laboratorio de la Unidad
