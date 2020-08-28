@@ -67,6 +67,48 @@ Buscamos nuestro cliente de satellite y le damos registrar
 Validamos de nuevo el cliente y verificamos que no aparezcan errores (ejecutar 2 veces)
 <br>`# puppet agent --test --noop`
 
+Notamos que el cliente esta registrado en el ambiente Produccion y no hay operaciones por validar, se encuentra listo para enviar la configuración deseada
+
+<h3><br><strong>## Configuración de parámetros de CHRONY con puppet</strong></h3>
+
+Con el cliente listo y la clase de puppet habilitada por el instructor podemos crear nuestro grupo de configuración personalizado para enviar parámetros de configuración del servidor NTP/CHRONY, el objetivo de crear un grupo de configuración es segmentar la cantidad de servidores que requieren esa configuración especifica, el primer paso es ir a la sección Configurar > Grupos de configuración y creamos un grupo nuevo
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1505.png?raw=true"></p>
+
+Nombramos el grupo con un nombre que nos identifique e incluimos la clase CHRONY a nuestro grupo nuevo
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1506.png?raw=true"></p>
+
+En la sección de Hosts > Todos los hosts, seleccionamos nuestro cliente satellite
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1507.png?raw=true"></p>
+
+Editamos el cliente
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1508.png?raw=true"></p>
+
+Editamos el cliente
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1508.png?raw=true"></p>
+
+Nos aseguramos que los parámetros de puppet del cliente estén configurados
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1509.png?raw=true"></p>
+
+En Clases de Puppet añadimos nuestro grupo de configuracion
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1510.png?raw=true"></p>
+
+Aceptamos la configuración y volvemos a ingresar a Editar, ahora vamos a la sección de Parámetros y sobrescribimos los parámetros
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1511.png?raw=true"></p>
+
+En el cliente satellite ejecutamos el comando del verificacion del agente y analizamos la salida
+<br>`# puppet agent --test --noop`
+
+Como vera el comando puppet sugiere
+
+
+
+
+
+
+
+
+
+
 
 
 
