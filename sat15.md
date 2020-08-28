@@ -36,7 +36,8 @@ Para buscar modulos relacionados con el servicio chrony
 Una vez identificado el modulo lo instalamos con
 <br>`# puppet module install aboe-chrony`
 
-Se importa el modulo en el ambiente produccion
+Se importa las clases del modulo en el ambiente producción
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1501.png?raw=true"></p>
 
 
 
