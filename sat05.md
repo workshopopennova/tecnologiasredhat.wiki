@@ -123,4 +123,40 @@ ID | TITLE            | NAME             | DESCRIPTION
 8  | Panamá           | Panamá           | Sede Principal
 ---|------------------|------------------|---------------
 ```
+```
+[root@satellite ~]# hammer organization add-location --help
+Usage:
+    hammer organization add-location [OPTIONS]
+
+Options:
+ --id ID                         Organization ID
+ --location LOCATION_NAME        Location name
+ --location-id LOCATION_ID
+ --location-title LOCATION_TITLE Location title
+ --name NAME                     Organization name
+ --title TITLE                   Organization title
+ -h, --help                      Print help
+
+
+[root@satellite ~]# hammer organization list
+---|----------------------|----------------------|-------------------------------------|---------------------
+ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
+---|----------------------|----------------------|-------------------------------------|---------------------
+15 | Aplicaciones         | Aplicaciones         | Servidores del area de aplicaciones | apps
+1  | Default Organization | Default Organization |                                     | Default_Organization
+4  | Global Bank          | Global Bank          | Organizacion Principal              | principal
+3  | Opennova             | Opennova             |                                     | ON
+---|----------------------|----------------------|-------------------------------------|---------------------
+[root@satellite ~]# hammer location list
+---|------------------|------------------|--------------------
+ID | TITLE            | NAME             | DESCRIPTION
+---|------------------|------------------|--------------------
+2  | Default Location | Default Location |
+6  | Lima             | Lima             | Sede Sucursal
+8  | Panamá           | Panamá           | Sede Principal
+14 | San Isidro       | San Isidro       | Data Center Level 3
+---|------------------|------------------|--------------------
+[root@satellite ~]# hammer organization add-location --name Aplicaciones --location 'San Isidro'
+The location has been associated.
+```
 
