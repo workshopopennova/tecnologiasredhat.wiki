@@ -156,7 +156,7 @@ Ahora validamos los servicios de chrony con
 <br>`# cat /etc/chrony.conf | grep server`
 
 <h3><strong>## Ejercicio propuesto 01</strong></h3>
-Con lo aprendido sobre clases de puppet implemente un nuevo grupo llamado <strong>Alumno</strong>-Redes el cual implementara el perfil de afinamiento del sistema orientado a servicios de redes
+Con lo aprendido sobre clases de puppet implemente un nuevo grupo llamado <strong>Nro de Alumno</strong>-Redes el cual implementara el perfil de afinamiento del sistema orientado a servicios de redes
 <br>- El paquete tuned ya viene implementado en los RHEL8
 <br>- El comando para listar los perfiles disponibles es <strong>tuned-adm list</strong> y el comando para validar el perfil actual es  <strong>tuned-adm active</strong>
 
