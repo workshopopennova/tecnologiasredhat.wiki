@@ -17,11 +17,10 @@
 <strong>Laboratorios:</strong>
 <br><strong>- Registrar un sistema RHEL a la plataforma Satellite</strong>
 <br><strong>- Instalar un paquete vía Satellite</strong>
-<br><strong>- Instalar clases de puppet</strong>
-<br><strong>- Gestión de actualizaciones de un sistema cliente</strong>
-<br><strong>- Ejercicio propuesto 01</strong>
-<br><strong>- Ejercicio propuesto 02</strong>
-<br><strong>- Ejercicio propuesto 03</strong>
+<br><strong>- Registrar clases de puppet</strong>
+<br><strong>- Registrar clientes de puppet</strong>
+<br><strong>- Configuración de parámetros de CHRONY con puppet</strong>
+
 </p>
 
 <strong>Requisitos:</strong>
