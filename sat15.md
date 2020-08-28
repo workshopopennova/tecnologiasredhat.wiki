@@ -152,18 +152,11 @@ Aceptamos la configuración y volvemos a ingresar a Editar, ahora vamos a la sec
 En el cliente satellite ejecutamos el comando del verificacion del agente y analizamos la salida
 <br>`# puppet agent --test --noop`
 
-Como vera el comando puppet sugiere
+Como vera el comando puppet valida que no esta el servicio activo y que no tiene configuraciones de servidores de hora, para aplicar estas nuevas configuración usamos el comando
+<br>`# puppet agent --test`
 
-
-
-
-
-
-
-
-
-
-
-
+Ahora validamos los servicios de chrony con
+<br>`# systemctl status chronyd`
+<br>`# cat /etc/chrony.conf | grep server`
 
 <p><br><a href="sat">volver</a></p>
