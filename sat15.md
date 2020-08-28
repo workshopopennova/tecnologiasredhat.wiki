@@ -41,6 +41,27 @@ Se importa las clases del modulo en el ambiente producción
 
 Se habilita la customización de parámetros de la clase chrony y la infraestructura que lista para que pueda enviar la configuración en el siguiente laboratorio
 
+<h3><br><strong>## Registrar clientes de puppet</strong></h3>
+
+Para la ejecución de las tareas de puppet primero se debe registrar el cliente de puppet en el servidor cliente de satellite, para ello primero validamos que el cliente tenga el repositorio de `satellite-tools-6.7-for-rhel-8-x86_64-rpms` con 
+<br>`# yum repolist`
+
+Luego instalamos el cliente con
+<br>`# yum install -y puppet`
+
+Ahora modificamos el archivo de configuración `/etc/puppetlabs/puppet/puppet.conf` para que incluya la linea
+<br>`# server=satellite.opennova.pe`
+
+Validamos la configuración del cliente
+<br>`# puppet agent --test --noop`
+
+Se creo una petición de certificado digital pero esta pendiente de aprobación, para ello vamos a la sección de Infraestructura > Proxis inteligentes
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1502.png?raw=true"></p>
+
+
+
+
+
 
 
 
