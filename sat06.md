@@ -130,6 +130,44 @@ ID | LOGIN         | NAME          | EMAIL                     | ADMIN | LAST LO
 ---|---------------|---------------|---------------------------|-------|---------------------|--------------
 ```
 
+Autenticarse por linea de comandos con el usuario andy.reyes y realizar consultas.
+```
+[root@satellite ~]# hammer auth login basic --username andy.reyes --password redhat
+Successfully logged in as 'andy.reyes'.
+[root@satellite ~]# hammer organization list
+---|----------------------|----------------------|-------------------------------------|---------------------
+ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
+---|----------------------|----------------------|-------------------------------------|---------------------
+16 | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
+1  | Default Organization | Default Organization |                                     | Default_Organization
+4  | Global Bank          | Global Bank          | Organizacion Principal              | principal
+3  | Opennova             | Opennova             |                                     | ON
+---|----------------------|----------------------|-------------------------------------|---------------------
+[root@satellite ~]# hammer location list
+---|------------------|------------------|--------------------
+ID | TITLE            | NAME             | DESCRIPTION
+---|------------------|------------------|--------------------
+2  | Default Location | Default Location |
+6  | Lima             | Lima             | Sede Sucursal
+8  | Panamá           | Panamá           | Sede Principal
+14 | San Isidro       | San Isidro       | Data Center Level 3
+---|------------------|------------------|--------------------
+[root@satellite ~]# hammer user list
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
+ID | LOGIN         | NAME          | EMAIL                     | ADMIN | LAST LOGIN          | AUTHORIZED BY
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
+4  | admin         | Admin User    | root@opennova.pe          | yes   | 2020/08/29 16:38:26 | Internal
+8  | andy.reyes    | Andy Reyes    | andy.reyes@opennova.pe    | yes   |                     | Internal
+5  | jaime.zamudio | Jaime Zamudio | jaime.zamudio@opennova.pe | yes   | 2020/08/29 02:01:47 | Internal
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
+```
+
+Validar el acceso por GUI
+
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat618.png?raw=true"width="800" height="400"></p>
+
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat617.png?raw=true"width="800" height="400"></p>
+
 Borrar el usuario andy.reyes
 ```
 [root@satellite ~]# hammer user delete --login andy.reyes
