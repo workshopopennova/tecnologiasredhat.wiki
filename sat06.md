@@ -85,38 +85,65 @@ Autenticarse utilizando la herramienta hammer
 [Foreman] Password for admin:
 Successfully logged in as 'admin'.
 ```
-Crear la organización **Aplicaciones** con etiqueta **apps** y descripción **'Servidores del área de aplicaciones'**
+Crear usuario con los datos que se muestran en la siguiente salida.
+
 ```
-[root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
+[root@satellite ~]# hammer user create --login andy.reyes --firstname Andy --lastname Reyes --mail andy.reyes@opennova.pe --default-organization 'Default Organization' --default-location 'Default Location' --password redhat --auth-source 'Internal' --admin true
 ```
-Listar las organizaciones para validar
+NOTA: Para identificar la información de organización,ubicación y fuente de autenticación utilizar las salidas indicadas.
 ```
 [root@satellite ~]# hammer organization list
 ---|----------------------|----------------------|-------------------------------------|---------------------
 ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
 ---|----------------------|----------------------|-------------------------------------|---------------------
-12 | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
+16 | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
 1  | Default Organization | Default Organization |                                     | Default_Organization
 4  | Global Bank          | Global Bank          | Organización Principal              | principal
 3  | Opennova             | Opennova             |                                     | ON
 ---|----------------------|----------------------|-------------------------------------|---------------------
+[root@satellite ~]# hammer location list
+---|------------------|------------------|--------------------
+ID | TITLE            | NAME             | DESCRIPTION
+---|------------------|------------------|--------------------
+2  | Default Location | Default Location |
+6  | Lima             | Lima             | Sede Sucursal
+8  | Panamá           | Panamá           | Sede Principal
+14 | San Isidro       | San Isidro       | Data Center Level 3
+---|------------------|------------------|--------------------
+[root@satellite ~]# hammer auth-source list
+---|----------|--------------------
+ID | NAME     | TYPE OF AUTH SOURCE
+---|----------|--------------------
+1  | Internal | AuthSourceInternal
+---|----------|--------------------
 ```
 
-Borrar la organización **Aplicaciones**
+Listar los usuarios para validar
 ```
-[root@satellite ~]# hammer organization delete --name Aplicaciones
-[....................................................................................................................................................] [100%]
+[root@satellite ~]# hammer user list
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
+ID | LOGIN         | NAME          | EMAIL                     | ADMIN | LAST LOGIN          | AUTHORIZED BY
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
+4  | admin         | Admin User    | root@opennova.pe          | yes   | 2020/08/29 16:38:26 | Internal
+8  | andy.reyes    | Andy Reyes    | andy.reyes@opennova.pe    | yes   |                     | Internal
+5  | jaime.zamudio | Jaime Zamudio | jaime.zamudio@opennova.pe | yes   | 2020/08/29 02:01:47 | Internal
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
+```
+
+Borrar el usuario andy.reyes
+```
+[root@satellite ~]# hammer user delete --login andy.reyes
+User [andy.reyes] deleted.
 ```
 Listar las organizaciones para validar
 ```
-[root@satellite ~]# hammer organization list
----|----------------------|----------------------|------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION            | LABEL
----|----------------------|----------------------|------------------------|---------------------
-1  | Default Organization | Default Organization |                        | Default_Organization
-4  | Global Bank          | Global Bank          | Organización Principal | principal
-3  | Opennova             | Opennova             |                        | ON
----|----------------------|----------------------|------------------------|---------------------
+[root@satellite ~]# hammer user list
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
+ID | LOGIN         | NAME          | EMAIL                     | ADMIN | LAST LOGIN          | AUTHORIZED BY
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
+4  | admin         | Admin User    | root@opennova.pe          | yes   | 2020/08/29 16:38:26 | Internal
+5  | jaime.zamudio | Jaime Zamudio | jaime.zamudio@opennova.pe | yes   | 2020/08/29 02:01:47 | Internal
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
 ```
 
 # Crear Grupos de usuarios en Satellite por GUI. (Demostrativo)
