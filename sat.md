@@ -27,6 +27,6 @@ Manual de procedimientos del workshop de la solución Red Hat Satellite versión
 <br>- Visualizacion de despliegue automatizado
 <br>- Visualizacion de despliegue de capsula
 <br>- Tareas de mantenimiento sobre la infraestructura de RH Satellite
-<br>- Ejemplo de casos de soporte y acceso a la documentación oficial
+<br><a href="sat14">- Ejemplo de casos de soporte y acceso a la documentación oficial</a>
 <br><a href="sat15">- Realizar por lo menos una tarea automatizada con puppet y/o ansible</a>
 <br><a href="sat16">- Actualización de un sistema cliente</a>
