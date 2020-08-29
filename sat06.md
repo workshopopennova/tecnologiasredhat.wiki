@@ -482,22 +482,6 @@ ID  | RESOURCE TYPE   | SEARCH | UNLIMITED? | OVERRIDE? | ROLE            | PERM
 ----|-----------------|--------|------------|-----------|-----------------|-----------------
 ```
 
-
-Borrar la ubicación **'San Isidro'**
-```
-[root@satellite ~]# hammer location delete --name 'San Isidro'
-Location deleted.
-```
-Listar las ubicaciones para validar
-```
-[root@satellite ~]# hammer location list
----|------------------|------------------|---------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|---------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
----|------------------|------------------|---------------
 ```
 Modificar el nombre del rol 'Database Admins' a 'Oracle Database Admins'
 ```
@@ -514,7 +498,6 @@ ID  | RESOURCE TYPE   | SEARCH | UNLIMITED? | OVERRIDE? | ROLE                  
 321 | (Miscellaneous) | none   | yes        | no        | Oracle Database Admins | access_dashboard
 ----|-----------------|--------|------------|-----------|------------------------|-----------------
 ```
-
 Borrar el rol 'Oracle Database Admins'
 ```
 [root@satellite ~]# hammer role delete --name 'Oracle Database Admins'
