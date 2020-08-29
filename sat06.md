@@ -22,7 +22,7 @@
 <strong>Laboratorios:</strong>
 </p>
 
-# Crear Organizaciones en Satellite por GUI. (Demostrativo)
+# Crear usuarios en Satellite por GUI. (Demostrativo)
 La siguiente demostración tiene como finalidad aprender a crear organizaciones por la herramienta gráfica.
 
 **Administrar > Organizaciones**
@@ -41,7 +41,7 @@ Verificar que la nueva organización se haya creado de manera satisfactoria en l
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat503.png?raw=true"width="800" height="400"></p>
 
-# Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
+# Crear usuarios en Satellite por CLI hammer. (Demostrativo)
 Autenticarse utilizando la herramienta hammer
 ```
 [root@satellite ~]# hammer auth login basic
