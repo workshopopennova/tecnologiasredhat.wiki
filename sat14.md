@@ -19,7 +19,6 @@
 <br><strong>- Ejercicio propuesto 01</strong>
 <br><strong>- Tool de soporte de Red Hat</strong>
 <br><strong>- Ejercicio propuesto 02</strong>
-<br><strong>- Ejercicio propuesto 03</strong>
 </p>
 
 <strong>Requisitos:</strong>
