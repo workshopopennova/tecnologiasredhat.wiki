@@ -170,3 +170,48 @@ El auditor de la empresa considera que el login via SSH con el usuario ROOT es i
 <br>- Modifique la política para que vuelva a permitir el acceso remoto ssh para root y certifique la politica para responder al informe de auditoria
 
 <p><br><a href="sat">volver</a></p>
+
+<h3><br><strong>## Otras opciones para programación de tareas</strong></h3>
+
+Satellite ademas de puppet cuenta con diferentes opción de integración con otra herramientas de ejecución de tareas, entre ellas ansible o incluso lo mas simple como comandos SSH, en el siguiente ejemplo ejecutamos la tarea remota de copia de un log importante
+
+En la sección de Todos los hosts, seleccionamos nuestro cliente de satellite
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1516.png?raw=true"></p>
+
+Programamos un trabajo remoto
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1517.png?raw=true"></p>
+
+Definimos el trabajo remoto
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1518.png?raw=true"></p>
+
+Definimos las credenciales del usuario a ejecutar y sobre todo la opción de ejecutar ahora
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1519.png?raw=true"></p>
+
+El programa debe finalizar con exito
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1520.png?raw=true"></p>
+
+Ingresamos al cliente satellite y validamos si se ejecuto la tarea
+
+<h3><strong>## Ejercicio propuesto 04</strong></h3>
+Es importante respaldar la configuracion de un sistema, por buena practica estas confifuracion se realizan en /etc, ejecute una tarea remota via satellite que permita este respaldo bajo las siguiente condiciones
+<br>- El archivo de respaldo debe guardarse en la carpeta /tmp
+<br>- El archivo de respaldado debe tener el formato backup_config_DiaMesAño.tar.gz
+<br>- El respaldo debe realizarse de forma programada pero no inmediata, 2 minutos después de la creación de la tarea
+
+<br>- Tips de Linux
+<br>- el comando <strong>tar -czvf carpeta.tar.gz carpeta/</strong> permite crear el archivo comprimido
+<br>- el comando <strong>date '+%d%m%Y'/</strong> entrega la fecha en formato DiaMesAño
+
+
+
+
+
+
+
+
+
+
+
+
+
+
