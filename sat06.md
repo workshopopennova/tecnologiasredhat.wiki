@@ -208,11 +208,11 @@ ID | LOGIN         | NAME          | EMAIL                     | ADMIN | LAST LO
 ```
 
 # Crear Grupos de usuarios en Satellite por GUI. (Demostrativo)
-**Administrar > Ubicaciones**
+**Administrar > Grupos de usuario**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat604.png?raw=true"width="800" height="400"></p>
 
-En la pagina de Ubicaciones darle click al boton **Nueva ubicacion**
+En la pagina de Grupos de usuario darle click al botón **Crear grupos de usuario**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat605.png?raw=true"width="800" height="400"></p>
 
@@ -220,15 +220,13 @@ Ingresar los datos como se muestra en la imagen y darle click al boton **Enviar*
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat606.png?raw=true"width="800" height="400"></p>
 
-Verificar que la nueva ubicacion se haya creado de manera satisfactoria en la pagina **Ubicaciones**
-
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat607.png?raw=true"width="800" height="400"></p>
 
-Asociar la nueva ubicación Panamá a la organización Global Bank
+Verificar y editar el grupo de usuarios
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat608_00.png?raw=true"width="800" height="400"></p>
 
-En la pagina de Organizaciones darle click al boton **Editar**
+En la opción de roles seleccionar la **casilla de Administrar** y darle al botón **Enviar**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat608_01.png?raw=true"width="800" height="400"></p>
 
