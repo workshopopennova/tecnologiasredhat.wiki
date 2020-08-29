@@ -168,6 +168,29 @@ Validar el acceso por GUI
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat617.png?raw=true"width="800" height="400"></p>
 
+Actualizar la contraseña del usuario andy.reyes
+```
+[root@satellite ~]# hammer user update --password redhat123 --login andy.reyes
+[Foreman] Username: andy.reyes
+[Foreman] Password for andy.reyes:
+User [andy.reyes] updated.
+```
+Validar que ahora acepte la nueva contraseña
+```
+[root@satellite ~]# hammer auth login basic --username andy.reyes --password redhat
+Invalid credentials, continuing with session for 'andy.reyes'.
+[root@satellite ~]# hammer auth login basic --username andy.reyes --password redhat123
+Successfully logged in as 'andy.reyes'.
+[root@satellite ~]# hammer user list
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
+ID | LOGIN         | NAME          | EMAIL                     | ADMIN | LAST LOGIN          | AUTHORIZED BY
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
+4  | admin         | Admin User    | root@opennova.pe          | yes   | 2020/08/29 16:38:26 | Internal
+8  | andy.reyes    | Andy Reyes    | andy.reyes@opennova.pe    | yes   | 2020/08/29 17:14:23 | Internal
+5  | jaime.zamudio | Jaime Zamudio | jaime.zamudio@opennova.pe | yes   | 2020/08/29 02:01:47 | Internal
+---|---------------|---------------|---------------------------|-------|---------------------|--------------
+```
+
 Borrar el usuario andy.reyes
 ```
 [root@satellite ~]# hammer user delete --login andy.reyes
