@@ -169,7 +169,6 @@ El auditor de la empresa considera que el login via SSH con el usuario ROOT es i
 <br>- Loguese con su usuario personal y realice el cambio a root con el comando <strong>su - root</strong>
 <br>- Modifique la política para que vuelva a permitir el acceso remoto ssh para root y certifique la politica para responder al informe de auditoria
 
-<p><br><a href="sat">volver</a></p>
 
 <h3><br><strong>## Otras opciones para programación de tareas</strong></h3>
 
@@ -193,17 +192,18 @@ El programa debe finalizar con exito
 Ingresamos al cliente satellite y validamos si se ejecuto la tarea
 
 <h3><strong>## Ejercicio propuesto 04</strong></h3>
-Es importante respaldar la configuracion de un sistema, por buena practica estas confifuracion se realizan en /etc, ejecute una tarea remota via satellite que permita este respaldo bajo las siguiente condiciones
+Es importante respaldar la configuración de un sistema, por buena practica estas confifuraciones se realizan en /etc, ejecute una tarea remota via satellite que permita este respaldo bajo las siguiente condiciones:
 <br>- El archivo de respaldo debe guardarse en la carpeta /tmp
-<br>- El archivo de respaldado debe tener el formato backup_config_DiaMesAño.tar.gz
-<br>- El respaldo debe realizarse de forma programada pero no inmediata, 2 minutos después de la creación de la tarea
+<br>- El archivo de respaldo debe tener el formato backup_config_DiaMesAño.tar.gz
+<br>- El respaldo debe realizarse de forma programada pero no inmediatament sino 2 minutos después de la creación de la tarea
 
-<br>- Tips de Linux
+<br>Tips de Linux
 <br>- el comando <strong>tar -czvf carpeta.tar.gz carpeta/</strong> permite crear el archivo comprimido
-<br>- el comando <strong>date '+%d%m%Y'/</strong> entrega la fecha en formato DiaMesAño
+<br>- el comando <strong>date '+%d%m%Y'</strong> entrega la fecha en formato DiaMesAño
 
 
 
+<p><br><a href="sat">volver</a></p>
 
 
 
