@@ -33,4 +33,8 @@ El comando sosreport es una herramienta que recoge información sobre la configu
 El resultado del comando sosreport es el punto de partida común para los ingenieros de soporte de Red Hat support cuando realizan el análisis inicial de un caso referido a un sistema Red Hat Enterprise Linux.
 
 Para instalar el comando sosreport instalamos el paquete 
-`# yum install  sos`
+<br>`# yum install sos`
+
+Una vez instalado ejecutamos el comando
+<br>`# sosreport`
+
