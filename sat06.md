@@ -298,84 +298,70 @@ Created at:            2020/08/29 17:05:52
 Updated at:            2020/08/29 18:45:25
 ```
 
+Agregar un nuevo usuario al grupo dba_admins
+```
+[root@satellite ~]# hammer user-group add-user --user jaime.zamudio --name dba_admins
+The user has been associated.
+[root@satellite ~]# hammer user-group info --name dba_admins
+Id:                   2
+Name:                 dba_admins
+Admin:                yes
+Users:
+    andy.reyes
+    jaime.zamudio
+User groups:
 
-```
-Borrar la ubicación **'San Isidro'**
-```
-[root@satellite ~]# hammer location delete --name 'San Isidro'
-Location deleted.
-```
-Listar las ubicaciones para validar
-```
-[root@satellite ~]# hammer location list
----|------------------|------------------|---------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|---------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
----|------------------|------------------|---------------
-```
+External user groups:
 
-Crear la organización y ubicación eliminadas en los pasos anteriores
-```
-[root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
-[root@satellite ~]# hammer location create --name 'San Isidro' --description 'Data Center Level 3'
-```
-Asignar la ubicación **'San Isidro'** a la organización **Aplicaciones**
-```
-[root@satellite ~]# hammer organization add-location --help
-Usage:
-    hammer organization add-location [OPTIONS]
+Roles:
 
-Options:
- --id ID                         Organization ID
- --location LOCATION_NAME        Location name
- --location-id LOCATION_ID
- --location-title LOCATION_TITLE Location title
- --name NAME                     Organization name
- --title TITLE                   Organization title
- -h, --help                      Print help
-```
-```
-[root@satellite ~]# hammer organization list
----|----------------------|----------------------|-------------------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
----|----------------------|----------------------|-------------------------------------|---------------------
-15 | Aplicaciones         | Aplicaciones         | Servidores del area de aplicaciones | apps
-1  | Default Organization | Default Organization |                                     | Default_Organization
-4  | Global Bank          | Global Bank          | Organizacion Principal              | principal
-3  | Opennova             | Opennova             |                                     | ON
----|----------------------|----------------------|-------------------------------------|---------------------
-```
-```
-[root@satellite ~]# hammer location list
----|------------------|------------------|--------------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|--------------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
-14 | San Isidro       | San Isidro       | Data Center Level 3
----|------------------|------------------|--------------------
-```
-```
-[root@satellite ~]# hammer organization add-location --name Aplicaciones --location 'San Isidro'
-The location has been associated.
-```
-```
-[root@satellite ~]# hammer organization info --name Aplicaciones | tail -n 10
-
-Locations:
-    San Isidro
-Created at:             2020/08/28 06:20:53
-Updated at:             2020/08/28 06:20:53
-Label:                  apps
-Description:            Servidores del area de aplicaciones
-Red Hat Repository URL: https://cdn.redhat.com
-Service Levels:
+Created at:           2020/08/29 18:11:53
+Updated at:           2020/08/29 18:11:53
 ```
 
+Modificar el nombre del grupo de usuarios a dbas_admin
+```
+[root@satellite ~]# hammer user-group update --name dba_admins --new-name dbas_admins
+User group [dbas_admins] updated.
+[root@satellite ~]# hammer user-group list
+---|-------------|------
+ID | NAME        | ADMIN
+---|-------------|------
+1  | apps_admins | yes
+2  | dbas_admins | yes
+---|-------------|------
+[root@satellite ~]# hammer user-group info --name dbas_admins
+Id:                   2
+Name:                 dbas_admins
+Admin:                yes
+Users:
+    andy.reyes
+    jaime.zamudio
+User groups:
+
+External user groups:
+
+Roles:
+
+Created at:           2020/08/29 18:11:53
+Updated at:           2020/08/29 19:20:02
+```
+
+```
+Borrar el grupo de usuarios **dbas_admin**
+```
+[root@satellite ~]# hammer user-group delete --name dbas_admins
+User group [dbas_admins] deleted.
+```
+Listar el grupo de usuario para validar
+```
+[root@satellite ~]# hammer user-group list
+---|-------------|------
+ID | NAME        | ADMIN
+---|-------------|------
+1  | apps_admins | yes
+---|-------------|------
+```
 # Crear Roles en Satellite por GUI. (Demostrativo)
 **Administrar > Ubicaciones**
 
