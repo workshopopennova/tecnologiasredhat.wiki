@@ -252,7 +252,7 @@ ID | NAME        | ADMIN
 1  | apps_admins | yes
 2  | dba_admins  | yes
 ---|-------------|------
-
+```
 Listar la información del grupo de usuario dba_admins
 
 ```
@@ -347,7 +347,7 @@ Created at:           2020/08/29 18:11:53
 Updated at:           2020/08/29 19:20:02
 ```
 
-```
+
 Borrar el grupo de usuarios **dbas_admin**
 ```
 [root@satellite ~]# hammer user-group delete --name dbas_admins
@@ -363,31 +363,35 @@ ID | NAME        | ADMIN
 ---|-------------|------
 ```
 # Crear Roles en Satellite por GUI. (Demostrativo)
-**Administrar > Ubicaciones**
+**Administrar > Roles**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat609.png?raw=true"width="800" height="400"></p>
 
-En la pagina de Ubicaciones darle click al boton **Nueva ubicacion**
+En la pagina de Roles darle click al botón **Crear rol**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat610.png?raw=true"width="800" height="400"></p>
 
-Ingresar los datos como se muestra en la imagen y darle click al boton **Enviar**
+Ingresar los datos como se muestra en la imagen y darle click al botón **Enviar**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat611.png?raw=true"width="800" height="400"></p>
 
-Verificar que la nueva ubicacion se haya creado de manera satisfactoria en la pagina **Ubicaciones**
+Verificar que el rol se haya creado de manera satisfactoria y darle click al botón **Filtros**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat612.png?raw=true"width="800" height="400"></p>
 
-Asociar la nueva ubicación Panamá a la organización Global Bank
+En la pagina de filtros darle click al botón **Crear filtro**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat613.png?raw=true"width="800" height="400"></p>
 
-En la pagina de Organizaciones darle click al boton **Editar**
+Ingresar los datos como se muestra en la imagen y darle click al botón **Enviar**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat614.png?raw=true"width="800" height="400"></p>
 
+Verificar que el filtro se haya creado de manera satisfactoria
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat615.png?raw=true"width="800" height="400"></p>
+
+Validar en el perfil de un usuario si en la opción de **roles** ahora se pueda buscar el rol Application Admins como muestra la imagen
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat616.png?raw=true"width="800" height="400"></p>
 
