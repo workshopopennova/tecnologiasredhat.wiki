@@ -403,23 +403,86 @@ Autenticarse utilizando la herramienta hammer
 [Foreman] Password for admin:
 Successfully logged in as 'admin'.
 ```
-Crear la ubicación **'San Isidro'** con la descripción 'Data Center Level 3'
+Crear el rol **Database Admins** con los datos que se muestran en la siguiente salida.
 ```
-[root@satellite ~]# hammer location create --name 'San Isidro' --description 'Data Center Level 3'
-Location created.
+[root@satellite ~]# hammer role create --name 'Database Admins' --description 'Administradores de Base de Datos' --organization 'Default Organization' --location 'Default Location'
+User role [Database Admins] created.
 ```
-Listar las ubicaciones para validar
+Listar los roles para validar
 ```
-[root@satellite ~]# hammer location list
----|------------------|------------------|--------------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|--------------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
-13 | San Isidro       | San Isidro       | Data Center Level 3
----|------------------|------------------|--------------------
+[root@satellite ~]# hammer role list
+---|--------------------------------|--------
+ID | NAME                           | BUILTIN
+---|--------------------------------|--------
+27 | Access Insights Admin          | no
+26 | Access Insights Viewer         | no
+16 | Ansible Roles Manager          | no
+17 | Ansible Tower Inventory Reader | no
+32 | Application Admins             | no
+11 | Auditor                        | no
+10 | Bookmarks manager              | no
+24 | Boot disk access               | no
+29 | Compliance manager             | no
+28 | Compliance viewer              | no
+30 | Create ARF report              | no
+33 | Database Admins                | no
+1  | Default role                   | yes
+19 | Discovery Manager              | no
+18 | Discovery Reader               | no
+7  | Edit hosts                     | no
+5  | Edit partition tables          | no
+2  | Manager                        | no
+3  | Organization admin             | no
+25 | Red Hat Access Logs            | no
+20 | Register hosts                 | no
+15 | Remote Execution Manager       | no
+14 | Remote Execution User          | no
+9  | Site manager                   | no
+4  | System admin                   | no
+12 | Tasks Manager                  | no
+13 | Tasks Reader                   | no
+8  | Viewer                         | no
+6  | View hosts                     | no
+22 | Virt-who Manager               | no
+21 | Virt-who Reporter              | no
+23 | Virt-who Viewer                | no
+---|--------------------------------|--------
 ```
+También se puede simplificar la vista con el siguiente comando
+```
+[root@satellite ~]# hammer role list --search 'Database Admins'
+---|-----------------|--------
+ID | NAME            | BUILTIN
+---|-----------------|--------
+33 | Database Admins | no
+---|-----------------|--------
+```
+Listar el permiso **access dashboard**
+```
+[root@satellite ~]# hammer filter available-permissions --search 'access_dashboard'
+---|------------------|----------------
+ID | NAME             | RESOURCE
+---|------------------|----------------
+35 | access_dashboard | (Miscellaneous)
+---|------------------|----------------
+
+```
+Asociar permiso **access_dashboard** a rol **Database Admins**
+```
+[root@satellite ~]# hammer filter create --permissions 'access_dashboard' --role 'Database Admins'
+```
+
+Listar el filtro asociado al rol 'Database Admins'
+```
+[root@satellite ~]# hammer filter list --search 'Database Admins'
+----|-----------------|--------|------------|-----------|-----------------|-----------------
+ID  | RESOURCE TYPE   | SEARCH | UNLIMITED? | OVERRIDE? | ROLE            | PERMISSIONS
+----|-----------------|--------|------------|-----------|-----------------|-----------------
+321 | (Miscellaneous) | none   | yes        | no        | Database Admins | access_dashboard
+----|-----------------|--------|------------|-----------|-----------------|-----------------
+```
+
+
 Borrar la ubicación **'San Isidro'**
 ```
 [root@satellite ~]# hammer location delete --name 'San Isidro'
@@ -436,63 +499,26 @@ ID | TITLE            | NAME             | DESCRIPTION
 8  | Panamá           | Panamá           | Sede Principal
 ---|------------------|------------------|---------------
 ```
+Modificar el nombre del rol 'Database Admins' a 'Oracle Database Admins'
+```
+[root@satellite ~]# hammer role update --new-name 'Oracle Database Admins' --name 'Database Admins'
+User role [Oracle Database Admins] updated.
+```
 
-Crear la organización y ubicación eliminadas en los pasos anteriores
+Validamos que el cambio conserve el permiso **access_dashboard** hacia el rol **'Oracle Database Admins'**
 ```
-[root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
-[root@satellite ~]# hammer location create --name 'San Isidro' --description 'Data Center Level 3'
+[root@satellite ~]# hammer filter list --search 'Oracle Database Admins'
+----|-----------------|--------|------------|-----------|------------------------|-----------------
+ID  | RESOURCE TYPE   | SEARCH | UNLIMITED? | OVERRIDE? | ROLE                   | PERMISSIONS
+----|-----------------|--------|------------|-----------|------------------------|-----------------
+321 | (Miscellaneous) | none   | yes        | no        | Oracle Database Admins | access_dashboard
+----|-----------------|--------|------------|-----------|------------------------|-----------------
 ```
-Asignar la ubicación **'San Isidro'** a la organización **Aplicaciones**
-```
-[root@satellite ~]# hammer organization add-location --help
-Usage:
-    hammer organization add-location [OPTIONS]
 
-Options:
- --id ID                         Organization ID
- --location LOCATION_NAME        Location name
- --location-id LOCATION_ID
- --location-title LOCATION_TITLE Location title
- --name NAME                     Organization name
- --title TITLE                   Organization title
- -h, --help                      Print help
+Borrar el rol 'Oracle Database Admins'
 ```
+[root@satellite ~]# hammer role delete --name 'Oracle Database Admins'
+User role [Oracle Database Admins] deleted.
 ```
-[root@satellite ~]# hammer organization list
----|----------------------|----------------------|-------------------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
----|----------------------|----------------------|-------------------------------------|---------------------
-15 | Aplicaciones         | Aplicaciones         | Servidores del area de aplicaciones | apps
-1  | Default Organization | Default Organization |                                     | Default_Organization
-4  | Global Bank          | Global Bank          | Organizacion Principal              | principal
-3  | Opennova             | Opennova             |                                     | ON
----|----------------------|----------------------|-------------------------------------|---------------------
-```
-```
-[root@satellite ~]# hammer location list
----|------------------|------------------|--------------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|--------------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
-14 | San Isidro       | San Isidro       | Data Center Level 3
----|------------------|------------------|--------------------
-```
-```
-[root@satellite ~]# hammer organization add-location --name Aplicaciones --location 'San Isidro'
-The location has been associated.
-```
-```
-[root@satellite ~]# hammer organization info --name Aplicaciones | tail -n 10
 
-Locations:
-    San Isidro
-Created at:             2020/08/28 06:20:53
-Updated at:             2020/08/28 06:20:53
-Label:                  apps
-Description:            Servidores del area de aplicaciones
-Red Hat Repository URL: https://cdn.redhat.com
-Service Levels:
-```
 # Laboratorio de la Unidad
