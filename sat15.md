@@ -195,7 +195,7 @@ Ingresamos al cliente satellite y validamos si se ejecuto la tarea
 Es importante respaldar la configuración de un sistema, por buena practica estas confifuraciones se realizan en /etc, ejecute una tarea remota via satellite que permita este respaldo bajo las siguiente condiciones:
 <br>- El archivo de respaldo debe guardarse en la carpeta /tmp
 <br>- El archivo de respaldo debe tener el formato backup_config_DiaMesAño.tar.gz
-<br>- El respaldo debe realizarse de forma programada pero no inmediatament sino 2 minutos después de la creación de la tarea
+<br>- El respaldo debe realizarse de forma programada pero no inmediatamente sino 2 minutos después de la creación de la tarea
 
 <br>Tips de Linux
 <br>- el comando <strong>tar -czvf carpeta.tar.gz carpeta/</strong> permite crear el archivo comprimido
