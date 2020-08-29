@@ -226,7 +226,7 @@ Verificar y editar el grupo de usuarios
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat608_00.png?raw=true"width="800" height="400"></p>
 
-En la opción de roles seleccionar la **casilla de Administrar** y darle al botón **Enviar**
+En la opción de **roles** seleccionar la **casilla de Administrar** y darle al botón **Enviar**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat608_01.png?raw=true"width="800" height="400"></p>
 
@@ -238,22 +238,67 @@ Autenticarse utilizando la herramienta hammer
 [Foreman] Password for admin:
 Successfully logged in as 'admin'.
 ```
-Crear la ubicación **'San Isidro'** con la descripción 'Data Center Level 3'
+Crear el grupo de usuario dba_admins con los datos que se muestran en la siguiente salida.
 ```
-[root@satellite ~]# hammer location create --name 'San Isidro' --description 'Data Center Level 3'
-Location created.
+[root@satellite ~]# hammer user-group create --name dba_admins --organization "Default Organization" --location "Default Location" --admin true --users andy.reyes
+User group [dba_admins] created.
 ```
-Listar las ubicaciones para validar
+Listar los grupos de usuario para validar
 ```
-[root@satellite ~]# hammer location list
----|------------------|------------------|--------------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|--------------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
-13 | San Isidro       | San Isidro       | Data Center Level 3
----|------------------|------------------|--------------------
+[root@satellite ~]# hammer user-group list
+---|-------------|------
+ID | NAME        | ADMIN
+---|-------------|------
+1  | apps_admins | yes
+2  | dba_admins  | yes
+---|-------------|------
+
+Listar la información del grupo de usuario dba_admins
+
+```
+[root@satellite ~]# hammer user-group info --name dba_admins
+Id:                   2
+Name:                 dba_admins
+Admin:                yes
+Users:
+    andy.reyes
+User groups:
+
+External user groups:
+
+Roles:
+
+Created at:           2020/08/29 18:11:53
+Updated at:           2020/08/29 18:11:53
+```
+Listar la información del usuario y verificar que tiene el grupo asociado
+```
+[root@satellite ~]# hammer user info --login andy.reyes
+Id:                    9
+Login:                 andy.reyes
+Name:                  Andy Reyes
+Email:                 andy.reyes@opennova.pe
+Admin:                 yes
+Last login:            2020/08/29 18:45:40
+Authorized by:         Internal
+Effective admin:       yes
+Locale:                default
+Timezone:              default
+Description:
+Default organization:  Default Organization
+Default location:      Default Location
+Roles:
+
+User groups:
+ 1) Usergroup: dba_admins
+    Roles:
+Inherited User groups:
+
+Created at:            2020/08/29 17:05:52
+Updated at:            2020/08/29 18:45:25
+```
+
+
 ```
 Borrar la ubicación **'San Isidro'**
 ```
