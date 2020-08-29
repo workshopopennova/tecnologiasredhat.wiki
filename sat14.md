@@ -16,14 +16,13 @@
 <p>
 <strong>Laboratorios:</strong>
 <br><strong>- Registrar un sistema RHEL a la plataforma Satellite</strong>
-<br><strong>- Gestión de actualizaciones de un sistema cliente</strong>
 <br><strong>- Ejercicio propuesto 01</strong>
+<br><strong>- Tool de soporte de Red Hat</strong>
 <br><strong>- Ejercicio propuesto 02</strong>
 <br><strong>- Ejercicio propuesto 03</strong>
 </p>
 
 <strong>Requisitos:</strong>
-<br><strong>- Satellite</strong>
 <br><strong>- RHEL client</strong>
 
 <h3><br><strong>## Instalar el sosreport</strong></h3>
@@ -42,8 +41,10 @@ Cuando aperturamos un caso de soporte, el sistema de Red Hat nos genera un codig
 <br>`Please enter the case id that you are generating this report for []: <strong>20091983</strong>`
 <br>`Your sosreport has been generated and saved in: <strong>/var/tmp/sosreport-client01-20091983-2020-08-29-ezrwzxn.tar.xz</strong>`
 
-<br><h3><strong>Ejercicio prepuesto 01:</strong></h3>
+<br><h3><strong>Ejercicio propuesto 01:</strong></h3>
 Usted aperturo un nuevo caso de soporte desde la pagina de Red Hat, siendo asignado para usted el Cogido 20202020NumeroDeAlumno, desde su cliente satellite, cree un sosreport para adjuntarlo en el caso
+
+<h3><br><strong>## Tool de soporte</strong></h3>
 
 En caso desee subir el archivo sosreport directamente desde el sistema suscrito, puede apoyarse en el tool de soporte, instalelo con
 <br>`# yum install redhat-support-tool`
@@ -53,7 +54,7 @@ Luego ejecute el comando donde se indica el nro de caso de soporte despues de -c
 
 Deberá ingresar el sus credenciales de su cuenta de Red Hat para subir el archivo, el instructor hará una demostración
 
-<br><h3><strong>Ejercicio prepuesto 02:</strong></h3>
+<br><h3><strong>Ejercicio propuesto 02:</strong></h3>
 Si tiene una cuenta de Red Hat, cree un caso de soporte del tipo consulta, identifique el numero de caso, ejecute un sosreport y subalo a su caso desde el terminal de Linux, valide que el archivo sosreport este cargado y luego cierre el caso de soporte
 
 
