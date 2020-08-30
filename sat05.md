@@ -219,31 +219,33 @@ Red Hat Repository URL: https://cdn.redhat.com
 Service Levels:
 ```
 # Laboratorio de la Unidad
-El siguiente laboratorio se realizara en el servidor Satellite instalado en el capitulo anterior
-Realizar:
-1. Crear Organización y Ubicaciones utilizando la GUI
-- Crear una Organización con los siguiente datos:
-  Nombre: AplicacionesX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Aplicaciones1, Aplicaciones2, Aplicaciones3, etc.)
-  Label: appsX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: apps1, apps2, apps3, etc.)
-  Descripción: 'Servidores de aplicaciones de la Organización AplicacionesX' (Donde X es el numero de la estación asignada que va del 1 al 6).
-
-- Crear una Ubicación con los siguiente datos:
-  Nombre: PanamáX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Panamá1, Panamá2, Panamá3, etc.)
-  Descripción: 'SedeX' (Donde X es el numero de la estación asignada que va del 1 al 6).
-
-- Asociar la Ubicación PanamáX a la Organización AplicacionesX 
-
-2. Crear Organización y Ubicación utilizando la CLI hammer.
-- Crear una Organización con los siguiente datos:
-  Nombre: CajerosX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Aplicaciones1, Aplicaciones2, Aplicaciones3, etc.)
-  Label: cajX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: apps1, apps2, apps3, etc.)
-  Descripción: 'Servidores de la Organización CajerosX' (Donde X es el numero de la estación asignada que va del 1 al 6).
-
-- Crear una Ubicación con los siguiente datos:
-  Nombre: LimaX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Lima1, Lima2, Lima3, etc.)
-  Descripción: 'SedeX' (Donde X es el numero de la estación asignada que va del 1 al 6).
-
-- Asociar la Ubicación LimaX a la Organización CajerosX 
+<br>El siguiente laboratorio se realizara en el servidor Satellite instalado en el capitulo anterior
+<br>Realizar:
+<br>
+<br>**1. Crear Organización y Ubicaciones utilizando la GUI**
+<br>**Crear una Organización con los siguiente datos:**
+<br>**Nombre:** AplicacionesX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Aplicaciones1, Aplicaciones2, Aplicaciones3, etc.)
+<br>**Label:** appsX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: apps1, apps2, apps3, etc.)
+<br>**Descripción:** 'Servidores de aplicaciones de la Organización AplicacionesX' (Donde X es el numero de la estación asignada que va del 1 al 6). 
+<br>
+<br>**Crear una Ubicación con los siguiente datos:**
+<br>**Nombre:** PanamáX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Panamá1, Panamá2, Panamá3, etc.)
+<br>**Descripción:** 'SedeX' (Donde X es el numero de la estación asignada que va del 1 al 6).
+<br>
+**Asociar la Ubicación PanamáX a la Organización AplicacionesX **
+<br>
+<br>**2. Crear Organización y Ubicación utilizando la CLI hammer.**
+<br>
+<br>**Crear una Organización con los siguiente datos:**
+<br>**Nombre:** CajerosX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Aplicaciones1, Aplicaciones2, Aplicaciones3, etc.)
+<br>**Label:** cajX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: apps1, apps2, apps3, etc.)
+<br>**Descripción:** 'Servidores de la Organización CajerosX' (Donde X es el numero de la estación asignada que va del 1 al 6).
+<br>
+<br>**Crear una Ubicación con los siguiente datos:**
+<br>**Nombre:** LimaX (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Lima1, Lima2, Lima3, etc.)
+<br>**Descripción:** 'SedeX' (Donde X es el numero de la estación asignada que va del 1 al 6).
+<br>
+**Asociar la Ubicación LimaX a la Organización CajerosX **
 
 Utilizar la demostración previa como solucionario para este laboratorio. 
 Si tiene dudas o consultas escriba a los instructores a cargo por el chat.
