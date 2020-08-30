@@ -42,8 +42,7 @@ Los siguientes pasos se realizaran posterior al registro de suscripción y al re
 Seguir la secuencia de pasos como se indica a continuación:
 
 ```
-[root@client01 ~]#  curl --insecure --output katello-ca-consumer-latest.noarch.rpm \ 
-https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm
+[root@client01 ~]#  curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm
 ```
 ```
 [root@client01 ~]# yum localinstall katello-ca-consumer-latest.noarch.rpm -y
