@@ -2,21 +2,22 @@
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat100.png?raw=true"></p>
 <p>
 <strong>Meta:</strong>
-<br>- Entendimiento de la gestión de organizaciones y ubicaciones en Red Hat Satellite.
+<br>- Entendimiento de la gestión de paquetes de software en Red Hat Satellite.
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Identificación y planificación de Organizaciones y Ubicaciones en Red Hat Satellite (Demostración)
+<br>- Identificación y planificación de paquetes de software en Red Hat Satellite (Demostración)
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>- Crear Usuarios en Satellite por GUI. (Demostrativo)
-<br>- Crear Usuarios en Satellite por CLI hammer. (Demostrativo)
-<br>- Crear Grupos en Satellite por GUI. (Demostrativo)
-<br>- Crear Grupos en Satellite por CLI hammer. (Demostrativo)
-<br>- Crear Roles en Satellite por GUI. (Demostrativo)
-<br>- Crear Roles en Satellite por CLI hammer. (Demostrativo)
-<br>- Laboratorio: Creando usuarios, grupos y roles en Red Hat Satellite por GUI y CLI
+<br>- Visualizar contenido de suscripciones. (Demostrativo)
+<br>- Visualizar contenido de repositorios Red Hat. (Demostrativo)
+<br>- Visualizar contenido de productos. (Demostrativo)
+<br>- Visualizar estado de sincronizacion. (Demostrativo)
+<br>- Crear plan de sincronizacion. (Demostrativo)
+<br>- Actualizar parches de seguridad por GUI. (Demostrativo)
+<br>- Actualizar parches de seguridad por CLI. (Demostrativo)
+<br>- Laboratorio: Actualizar parches de seguridad de los sistemas cliente.
 </p>
 <p>
 <strong>Laboratorios:</strong>
