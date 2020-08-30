@@ -1,30 +1,19 @@
-<h1>Ejemplo de casos de soporte y acceso a la documentación oficial</h1>
+<h1>Visualización de despliegue automatizado</h1>
 
 <p>
 <strong>Meta:</strong>
-<br>Conocer el flujo de creación de un caso de soporte
+<br>Conocer el flujo de aprovisionamiento
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Generar sosreport
-<br>- Utilizar el tool de soporte
+<br>- Desplegar sistemas via Satellite
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>- Gestión de incidentes
-</p>
-<p>
-<strong>Laboratorios:</strong>
-<br><strong>- Registrar un sistema RHEL a la plataforma Satellite</strong>
-<br><strong>- Ejercicio propuesto 01</strong>
-<br><strong>- Tool de soporte de Red Hat</strong>
-<br><strong>- Ejercicio propuesto 02</strong>
+<br>- Gestión de aprovisionamiento
 </p>
 
-<strong>Requisitos:</strong>
-<br><strong>- RHEL client</strong>
-
-<h3><br><strong>## Instalar el sosreport</strong></h3>
+<h3><br><strong>## Aprovisionamiento</strong></h3>
 
 El comando sosreport es una herramienta que recoge información sobre la configuración, información del sistema e información diagnóstica de un sistema Red Hat Enterprise Linux system. Por ejemplo: la versión de kernel que está corriendo, los módulos cargados y los archivos de configuración del sistema y de los servicios. El comando también corre programas externos para recoger más información y almacena el resultado en un archivo.
 
