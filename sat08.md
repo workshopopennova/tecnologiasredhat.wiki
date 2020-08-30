@@ -39,11 +39,13 @@ En la pagina de Suscripciones darle click al boton **Manage manifest**
 
 Visualizar la opción de Subscription Manifest
 
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat803.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat802.png?raw=true"width="800" height="400"></p>
 
 # Visualizar contenido de repositorios Red Hat. (Demostrativo)
 
 **Content > Red Hat Repositories**
+
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat803.png?raw=true"width="800" height="400"></p>
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat804.png?raw=true"width="800" height="400"></p>
 
