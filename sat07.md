@@ -146,7 +146,16 @@ Para borrar el registro ejecutar la opción Delete Hosts como se muestra en la i
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat709.png?raw=true"width="800" height="400"></p>
 
-# Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
+A nivel de sistema operativo se debe ejecutar los siguientes comandos:
+```
+[root@client01 ~]# subscription-manager unregister
+[root@client01 ~]# subscription-manager clean
+[root@client01 ~]# yum clean all
+```
+
+
+# Crear una llave de activación por la GUI . (Demostrativo)
+
 Autenticarse utilizando la herramienta hammer
 ```
 [root@satellite ~]# hammer auth login basic
