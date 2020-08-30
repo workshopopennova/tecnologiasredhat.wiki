@@ -1,44 +1,49 @@
-<h1>Entendimiento y gestión de organizaciones</h1>
+<h1>Registrando Hosts</h1>
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat100.png?raw=true"></p>
 <p>
 <strong>Meta:</strong>
-<br>- Entendimiento de la gestión de organizaciones y ubicaciones en Red Hat Satellite.
+<br>- Entendimiento el procedimiento de registro de host de contenido en Red Hat Satellite.
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Identificación y planificación de Organizaciones y Ubicaciones en Red Hat Satellite (Demostración)
+<br>- Identificación y planificación de los recursos host de contenido en Red Hat Satellite (Demostración)
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>- Crear Organizaciones en Satellite por GUI. (Demostrativo)
-<br>- Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
-<br>- Crear Ubicaciones en Satellite por GUI. (Demostrativo)
-<br>- Crear Ubicaciones en Satellite por CLI hammer. (Demostrativo)
-<br>- Laboratorio: Creando Organizaciones y Ubicaciones en Red Hat Satellite por GUI y Hammer
+<br>- Registrar un host de contenido de forma manual GUI. (Demostrativo)
+<br>- Crear una llave de activación por la GUI . (Demostrativo)
+<br>- Registrar un host de contenido por una llave de activación. (Demostrativo)
+<br>- Crear una llave de activación por la CLI . (Demostrativo)
+<br>- Laboratorio: Registrando host de contenido
 </p>
 <p>
 <strong>Laboratorios:</strong>
 </p>
 
-# Crear Organizaciones en Satellite por GUI. (Demostrativo)
-La siguiente demostración tiene como finalidad aprender a crear organizaciones por la herramienta gráfica.
+# Registrar un host de contenido de forma manual GUI. (Demostrativo)
+La siguiente demostración tiene como finalidad aprender a registrar un host de contenido de forma manual por la herramienta gráfica.
 
 **Administrar > Organizaciones**
 
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat500.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat700.png?raw=true"width="800" height="400"></p>
 
 En la pagina de Organziaciones darle click al boton **Nueva organización**
 
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat501.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat701.png?raw=true"width="800" height="400"></p>
 
 Ingresar los datos como se muestra en la imagen y darle click al boton **Enviar**
 
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat502.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat702.png?raw=true"width="800" height="400"></p>
 
 Verificar que la nueva organización se haya creado de manera satisfactoria en la pagina **Organizaciones**
 
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat503.png?raw=true"width="800" height="400"></p>
-
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat703.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat704.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat705.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat705_00.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat705.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat705.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat705.png?raw=true"width="800" height="400"></p>
 # Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
 Autenticarse utilizando la herramienta hammer
 ```
