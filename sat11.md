@@ -22,4 +22,9 @@ Aunque el uso de configuraciones de red especiales es técnicamente posible en e
 
 Debido a que el proceso de descubrimiento actualmente tiene posibilidades limitadas para configurar interfaces de red, y debido a que la interfaz de aprovisionamiento también es la interfaz principal, para simplificar la configuración, tenga una interfaz principal separada de la interfaz utilizada en producción. Las características de la plantilla de Satellite 6 se pueden utilizar para implementar scripts posteriores a la instalación para configurar interfaces si es necesario.
 
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1101.png?raw=true"></p>
+
+A continuación el instructor demostrara del descubrimiento de equipos para el depliegue
+
+
 <p><br><a href="sat">volver</a></p>
