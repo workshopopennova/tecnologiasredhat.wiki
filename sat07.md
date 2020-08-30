@@ -23,7 +23,7 @@
 # Registrar un host de contenido de forma manual GUI. (Demostrativo)
 La siguiente demostración tiene como finalidad aprender a registrar un host de contenido de forma manual por la herramienta gráfica.
 
-**Administrar > Content Host**
+**Hosts > Content Host**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat700.png?raw=true"width="800" height="400"></p>
 
@@ -155,146 +155,53 @@ A nivel de sistema operativo se debe ejecutar los siguientes comandos:
 
 
 # Crear una llave de activación por la GUI . (Demostrativo)
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat504.png?raw=true"width="800" height="400"></p>
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat504.png?raw=true"width="800" height="400"></p>
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat504.png?raw=true"width="800" height="400"></p>
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat504.png?raw=true"width="800" height="400"></p>
-
-# Crear Ubicaciones en Satellite por GUI. (Demostrativo)
-**Administrar > Ubicaciones**
-
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat504.png?raw=true"width="800" height="400"></p>
-
-En la pagina de Ubicaciones darle click al boton **Nueva ubicacion**
-
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat505.png?raw=true"width="800" height="400"></p>
-
-Ingresar los datos como se muestra en la imagen y darle click al boton **Enviar**
-
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat506.png?raw=true"width="800" height="400"></p>
-
-Verificar que la nueva ubicacion se haya creado de manera satisfactoria en la pagina **Ubicaciones**
-
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat507.png?raw=true"width="800" height="400"></p>
-
-Asociar la nueva ubicación Panamá a la organización Global Bank
-
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat508.png?raw=true"width="800" height="400"></p>
-
-En la pagina de Organizaciones darle click al boton **Editar**
-
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat512.png?raw=true"width="800" height="400"></p>
-
-**Ubicaciones > Panamá y darle click al símbolo de las flechas**
-
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat509.png?raw=true"width="800" height="400"></p>
-
-Luego darle click al botón **Enviar**
-
+**Content > Activation Keys**
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat510.png?raw=true"width="800" height="400"></p>
 
-En la parte superior izquierda en la parte oscura validar que exista la **organización Global Bank** y **la ubicación Panamá**
+En la pagina de Llaves de activacion hace click en el boton **Create Activation Key**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat511.png?raw=true"width="800" height="400"></p>
 
-# Crear Ubicaciones en Satellite por CLI hammer. (Demostrativo)
-Autenticarse utilizando la herramienta hammer
+En la pagina **Nueva llave de activación** ingresar la información como se muestra en la imagen
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat512.png?raw=true"width="800" height="400"></p>
+
+En el tab de **Información** indicar la **versión** como se muestra en la imagen
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat513.png?raw=true"width="800" height="400"></p>
+
+En el tab de **Suscripciones** agregar la **suscripción** respectiva como se muestra en la imagen
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat514.png?raw=true"width="800" height="400"></p>
+
+En el tab de **Repository Sets** marcar los **3 repositorios** indicados y darle a **Override to Enabled**
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat515.png?raw=true"width="800" height="400"></p>
+
+Verificar que la llave de activación se haya creado correctamente
+
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat516.png?raw=true"width="800" height="400"></p>
+
+# Registrar un host de contenido por una llave de activación. (Demostrativo)
+En el sistema operativo ejecutar lo siguiente:
+
 ```
-[root@satellite ~]# hammer auth login basic
-[Foreman] Username: admin
-[Foreman] Password for admin:
-Successfully logged in as 'admin'.
-```
-Crear la ubicación **'San Isidro'** con la descripción 'Data Center Level 3'
-```
-[root@satellite ~]# hammer location create --name 'San Isidro' --description 'Data Center Level 3'
-Location created.
-```
-Listar las ubicaciones para validar
-```
-[root@satellite ~]# hammer location list
----|------------------|------------------|--------------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|--------------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
-13 | San Isidro       | San Isidro       | Data Center Level 3
----|------------------|------------------|--------------------
-```
-Borrar la ubicación **'San Isidro'**
-```
-[root@satellite ~]# hammer location delete --name 'San Isidro'
-Location deleted.
-```
-Listar las ubicaciones para validar
-```
-[root@satellite ~]# hammer location list
----|------------------|------------------|---------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|---------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
----|------------------|------------------|---------------
+[root@client01 ~]# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm
+[root@client01 ~]# yum localinstall katello-ca-consumer-latest.noarch.rpm -y
+[root@client01 ~]# subscription-manager register --org="Default_Organization" --activationkey="rhel8"
 ```
 
-Crear la organización y ubicación eliminadas en los pasos anteriores
+Validar que se pueda tener los repositorios
 ```
-[root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
-[root@satellite ~]# hammer location create --name 'San Isidro' --description 'Data Center Level 3'
+[root@client01 ~]# yum repolist
+Updating Subscription Management repositories.
+repo id                                                      repo name
+rhel-8-for-x86_64-appstream-rpms                             Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
+rhel-8-for-x86_64-baseos-rpms                                Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
+satellite-tools-6.7-for-rhel-8-x86_64-rpms                   Red Hat Satellite Tools 6.7 for RHEL 8 x86_64 (RPMs)
+[root@client01 ~]# yum list all
 ```
-Asignar la ubicación **'San Isidro'** a la organización **Aplicaciones**
-```
-[root@satellite ~]# hammer organization add-location --help
-Usage:
-    hammer organization add-location [OPTIONS]
+Finalmente verificar en la pagina de Host de contenido que se pueda visualizar el sistema suscrito y con información disponible
 
-Options:
- --id ID                         Organization ID
- --location LOCATION_NAME        Location name
- --location-id LOCATION_ID
- --location-title LOCATION_TITLE Location title
- --name NAME                     Organization name
- --title TITLE                   Organization title
- -h, --help                      Print help
-```
-```
-[root@satellite ~]# hammer organization list
----|----------------------|----------------------|-------------------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
----|----------------------|----------------------|-------------------------------------|---------------------
-15 | Aplicaciones         | Aplicaciones         | Servidores del area de aplicaciones | apps
-1  | Default Organization | Default Organization |                                     | Default_Organization
-4  | Global Bank          | Global Bank          | Organizacion Principal              | principal
-3  | Opennova             | Opennova             |                                     | ON
----|----------------------|----------------------|-------------------------------------|---------------------
-```
-```
-[root@satellite ~]# hammer location list
----|------------------|------------------|--------------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|--------------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
-14 | San Isidro       | San Isidro       | Data Center Level 3
----|------------------|------------------|--------------------
-```
-```
-[root@satellite ~]# hammer organization add-location --name Aplicaciones --location 'San Isidro'
-The location has been associated.
-```
-```
-[root@satellite ~]# hammer organization info --name Aplicaciones | tail -n 10
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat517.png?raw=true"width="800" height="400"></p>
 
-Locations:
-    San Isidro
-Created at:             2020/08/28 06:20:53
-Updated at:             2020/08/28 06:20:53
-Label:                  apps
-Description:            Servidores del area de aplicaciones
-Red Hat Repository URL: https://cdn.redhat.com
-Service Levels:
-```
-# Laboratorio de la Unidad
+# Crear una llave de activación por la CLI . (Demostrativo)
+
+# Laboratorio de la Unidad: Registrar el cliente asignado mediante procedimiento manual y creando llave de activacion.
+
