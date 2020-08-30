@@ -24,7 +24,7 @@ Manual de procedimientos del workshop de la solución Red Hat Satellite versión
 <br><a href="sat08">- Entendimiento y Gestión de paquetes de software</a>
 <br>- Validación de los reportes sacados por RH Satellite
 <br>- Gestion de vistas
-<br>- Visualizacion de despliegue automatizado
+<br><a href="sat11">- Visualización de despliegue automatizado</a>
 <br><a href="sat12">- Visualización de despliegue de capsula</a>
 <br>- Tareas de mantenimiento sobre la infraestructura de RH Satellite
 <br><a href="sat14">- Ejemplo de casos de soporte y acceso a la documentación oficial</a>
