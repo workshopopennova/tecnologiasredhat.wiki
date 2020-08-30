@@ -155,47 +155,10 @@ A nivel de sistema operativo se debe ejecutar los siguientes comandos:
 
 
 # Crear una llave de activación por la GUI . (Demostrativo)
-
-Autenticarse utilizando la herramienta hammer
-```
-[root@satellite ~]# hammer auth login basic
-[Foreman] Username: admin
-[Foreman] Password for admin:
-Successfully logged in as 'admin'.
-```
-Crear la organización **Aplicaciones** con etiqueta **apps** y descripción **'Servidores del área de aplicaciones'**
-```
-[root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
-```
-Listar las organizaciones para validar
-```
-[root@satellite ~]# hammer organization list
----|----------------------|----------------------|-------------------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
----|----------------------|----------------------|-------------------------------------|---------------------
-12 | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
-1  | Default Organization | Default Organization |                                     | Default_Organization
-4  | Global Bank          | Global Bank          | Organización Principal              | principal
-3  | Opennova             | Opennova             |                                     | ON
----|----------------------|----------------------|-------------------------------------|---------------------
-```
-
-Borrar la organización **Aplicaciones**
-```
-[root@satellite ~]# hammer organization delete --name Aplicaciones
-[....................................................................................................................................................] [100%]
-```
-Listar las organizaciones para validar
-```
-[root@satellite ~]# hammer organization list
----|----------------------|----------------------|------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION            | LABEL
----|----------------------|----------------------|------------------------|---------------------
-1  | Default Organization | Default Organization |                        | Default_Organization
-4  | Global Bank          | Global Bank          | Organización Principal | principal
-3  | Opennova             | Opennova             |                        | ON
----|----------------------|----------------------|------------------------|---------------------
-```
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat504.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat504.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat504.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat504.png?raw=true"width="800" height="400"></p>
 
 # Crear Ubicaciones en Satellite por GUI. (Demostrativo)
 **Administrar > Ubicaciones**
