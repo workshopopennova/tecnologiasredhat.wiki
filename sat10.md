@@ -65,65 +65,64 @@ Cree un nuevo entorno y vista que permita registrar el repositorio AppStream, Ba
 
 <h3><br><strong>## Construyendo RPMS</strong></h3>
 
-Satellite despliega contenido via RPMs, la gran mayoria del contenido como programas, librerias, documentacion, etc Red Hat lo entrega a traves de este formato, vamos a crear un RPM versionado, nos conectamos a nuestro cliente satellite y creamos un programa que cree un archivo de configuracion
- y lo empaquetamos
+Satellite despliega contenido vía RPMs, la gran mayoría del contenido como programas, librerías, documentación, etc Red Hat lo entrega a traves de este formato, vamos a crear un RPM versionado, nos conectamos a nuestro cliente satellite y creamos un programa que cree un archivo de configuración y lo empaquetamos
 
-# mkdir programa-1.0
-# echo "Hola Andy" >> programa-1.0/programa.conf
-# tar -czvf programa-1.0.tar.gz programa-1.0
+<br>`# mkdir programa-1.0`
+<br>`# echo "Hola Andy" >> programa-1.0/programa.conf`
+<br>`# tar -czvf programa-1.0.tar.gz programa-1.0`
 
 Al tener un archivo empaquetado con la fuente de nuestro programa, debemos instalar el componente que permite la construir de RPMs
-# yum install -y rpmdevtools
+<br>`# yum install -y rpmdevtools`
 
-Cremos una estructura de RPMs con el comando
-# rpmdev-setuptree
+Creamos una estructura de RPMs con el comando
+<br>`# rpmdev-setuptree`
 
 Copiamos el paquete en la ruta de contenidos
-# cp programa-1.0.tar.gz rpmbuild/SOURCES/
+<br>`# cp programa-1.0.tar.gz rpmbuild/SOURCES/`
 
 Creamos el archivo spec con el siguiente contenido
-# vi rpmbuild/SPECS/programa.spec
+<br>`# vi rpmbuild/SPECS/programa.spec`
 
-Name:           programa
-Version:        1.0
-Release:        0
-Summary:        Programa
-License:        GPL
-URL:            http://satellite.opennova.pe
-Source0:        programa-1.0.tar.gz
-BuildRequires:  /bin/bash
-Requires:       /bin/bash
-%description
-Script de saludo
-%define debug_package %{nil}
-%prep
-%setup -q
-%build
-%install
-mkdir -p $RPM_BUILD_ROOT/usr/bin
-install -m 0644 programa.conf $RPM_BUILD_ROOT/etc
-%files
-/etc/programa.conf
+<br>`Name:           programa`
+<br>`Version:        1.0`
+<br>`Release:        0`
+<br>`Summary:        Programa`
+<br>`License:        GPL`
+<br>`URL:            http://satellite.opennova.pe`
+<br>`Source0:        programa-1.0.tar.gz`
+<br>`BuildRequires:  /bin/bash`
+<br>`Requires:       /bin/bash`
+<br>`%description`
+<br>`Programa de ejemplo`
+<br>`%define debug_package %{nil}`
+<br>`%prep`
+<br>`%setup -q`
+<br>`%build`
+<br>`%install`
+<br>`mkdir -p $RPM_BUILD_ROOT/usr/bin`
+<br>`install -m 0644 programa.conf $RPM_BUILD_ROOT/etc`
+<br>`%files`
+<br>`/etc/programa.conf`
 
 Creamos el RPM con el comando
-[root@client01 ~]# rpmbuild -ba rpmbuild/SPECS/programa.spec
+<br>`# rpmbuild -ba rpmbuild/SPECS/programa.spec`
 
 Validamos que tengamos el RPM en la ruta
-[root@client01 ~]# ls rpmbuild/RPMS/x86_64/
+<br>`# ls rpmbuild/RPMS/x86_64/`
 
 Ahora que tenemos el programa lo instalamos con
-[root@client01 ~]# yum install rpmbuild/RPMS/x86_64/programa-1.0-0.x86_64.rpm
+<br>`# yum install rpmbuild/RPMS/x86_64/programa-1.0-0.x86_64.rpm`
 
 Con la instalacion del programa validamos que el archivo /tmp/programa.conf exista con el contenido
 
-Ejerciocio propuesto 01
-Actualice el programa para que sea la version 2.0 con contenido nuevo, no borre el rpm anterior ni lo desisntale, actualicelo
+<h3><br><strong>## Ejercicio propuesto 01</strong></h3>
+Actualice el programa para que sea la version 2.0 con contenido nuevo, no borre el rpm anterior ni lo desisntale, actualicelo!!!
 
 Ahora que tiene un RPM versioando, se puede crear repositorios custom en satellite y gestionar su contenido por RPMs
 
-Ejerciocio propuesto 02
+<h3><br><strong>## Ejercicio propuesto 02</strong></h3>
 
-Cree una 3ra version de su RPM pero este nueva version tiene como dependencia el JAVA, su RPM custom debe invocar la instalacion de JAVA por si mismo
+Cree una 3ra versión de su RPM pero este nueva versión tiene como dependencia el JAVA, su RPM custom debe invocar la instalacion de JAVA por si mismo
 
 
 
