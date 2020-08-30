@@ -25,9 +25,11 @@
 </p>
 
 # Visualizar contenido de suscripciones. (Demostrativo)
-La siguiente demostración tiene como finalidad aprender a crear usuarios por la herramienta gráfica.
+La siguiente demostración tiene como finalidad aprender los contenidos de software en satellite.
 
-**Administrar > Usuarios**
+**Content > Subscriptions**
+
+Visualizar la pagina de Suscripciones y las opciones para cagar manifiesto.
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat800.png?raw=true"width="800" height="400"></p>
 
