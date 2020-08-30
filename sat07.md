@@ -156,27 +156,27 @@ A nivel de sistema operativo se debe ejecutar los siguientes comandos:
 
 # Crear una llave de activación por la GUI . (Demostrativo)
 **Content > Activation Keys**
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat510.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat710.png?raw=true"width="800" height="400"></p>
 
 En la pagina de Llaves de activacion hace click en el boton **Create Activation Key**
 
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat511.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat711.png?raw=true"width="800" height="400"></p>
 
 En la pagina **Nueva llave de activación** ingresar la información como se muestra en la imagen
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat512.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat712.png?raw=true"width="800" height="400"></p>
 
 En el tab de **Información** indicar la **versión** como se muestra en la imagen
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat513.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat713.png?raw=true"width="800" height="400"></p>
 
 En el tab de **Suscripciones** agregar la **suscripción** respectiva como se muestra en la imagen
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat514.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat714.png?raw=true"width="800" height="400"></p>
 
 En el tab de **Repository Sets** marcar los **3 repositorios** indicados y darle a **Override to Enabled**
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat515.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat715.png?raw=true"width="800" height="400"></p>
 
 Verificar que la llave de activación se haya creado correctamente
 
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat516.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat716.png?raw=true"width="800" height="400"></p>
 
 # Registrar un host de contenido por una llave de activación. (Demostrativo)
 En el sistema operativo ejecutar lo siguiente:
@@ -199,7 +199,7 @@ satellite-tools-6.7-for-rhel-8-x86_64-rpms                   Red Hat Satellite T
 ```
 Finalmente verificar en la pagina de Host de contenido que se pueda visualizar el sistema suscrito y con información disponible
 
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat517.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat717.png?raw=true"width="800" height="400"></p>
 
 # Crear una llave de activación por la CLI . (Demostrativo)
 
