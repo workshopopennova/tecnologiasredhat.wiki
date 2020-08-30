@@ -115,29 +115,14 @@ Ahora que tenemos el programa lo instalamos con
 
 Con la instalacion del programa validamos que el archivo /tmp/programa.conf exista con el contenido
 
-<h3><br><strong>## Ejercicio propuesto 01</strong></h3>
+<h3><br><strong>## Ejercicio propuesto 02</strong></h3>
 Actualice el programa para que sea la version 2.0 con contenido nuevo, no borre el rpm anterior ni lo desisntale, actualicelo!!!
 
 Ahora que tiene un RPM versioando, se puede crear repositorios custom en satellite y gestionar su contenido por RPMs
 
-<h3><br><strong>## Ejercicio propuesto 02</strong></h3>
+<h3><br><strong>## Ejercicio propuesto 03</strong></h3>
 
-Cree una 3ra versión de su RPM pero este nueva versión tiene como dependencia el JAVA, su RPM custom debe invocar la instalacion de JAVA por si mismo
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Cree una 3ra versión de su RPM pero este nueva versión tiene como dependencia a JAVA, su RPM custom debe invocar la instalacion de JAVA por si mismo
 
 
 
