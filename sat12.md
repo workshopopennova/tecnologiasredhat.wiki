@@ -8,10 +8,7 @@
 <strong>Objetivos:</strong>
 <br>- Visualizar el despliegue de la capsula
 </p>
-<p>
-<strong>Secciones:</strong>
-<br>- Gestión de clientes de satellite
-</p>
+
 
 <h3><br><strong>## Conociendo la capsula de Satellite</strong></h3>
 
@@ -28,9 +25,14 @@ Red Satellite Capsule Server es un componente de Satellite que proporciona servi
 <br>- Puppet CA administra firma y limpieza de certificado
 <br>- Baseboard Management Controller (BMC) para administración de energía
 
-Satellite Capsule Server es un medio para escalar la instalación de Satellite. Las organizaciones pueden crear varias Capsule en diferentes sitios geográficos en donde se localicen los centros de datos. Su administración se centraliza a través de Satellite Server. Cuando un usuario de Satellite promueve contenido a un entorno de producción, Satellite Server enviará el contenido desde el Satellite Server a cada uno de los Satellite Capsule Server. Los sistemas host extraen el contenido y la configuración de los Satellite Capsule Server en su sitio y no desde el Satellite Server central .
+Satellite Capsule Server es un medio para escalar la instalación de Satellite. Las organizaciones pueden crear varias Capsule en diferentes sitios geográficos en donde se localicen los centros de datos. Su administración se centraliza a través de Satellite Server. Cuando un usuario de Satellite promueve contenido a un entorno de producción, Satellite Server enviará el contenido desde el Satellite Server a cada uno de los Satellite Capsule Server. Los sistemas host extraen el contenido y la configuración de los Satellite Capsule Server en su sitio y no desde el Satellite Server central.
 
 Al crear varios Satellite Capsule Server: disminuirá la carga en el servidor central, aumentará la redundancia y reducirá el uso de ancho de banda.
+
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1201.png?raw=true"></p>
+
+A continuación el instructor demostrara la instalación de una capsula desde certo en un sistema operativo nuevo
+
 
 
 
