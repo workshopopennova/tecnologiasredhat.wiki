@@ -29,31 +29,35 @@ La siguiente demostración tiene como finalidad aprender los contenidos de softw
 
 **Content > Subscriptions**
 
-Visualizar la pagina de Suscripciones y las opciones para cagar manifiesto.
+Visualizar la pagina de **Suscripciones** y las opciones para cagar manifiesto.
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat800.png?raw=true"width="800" height="400"></p>
 
-En la pagina de Usuarios darle click al boton **Crear usuario**
+En la pagina de Suscripciones darle click al boton **Manage manifest**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat801.png?raw=true"width="800" height="400"></p>
 
-Ingresar los datos como se muestra en la imagen y darle click al boton **Enviar**
+Visualizar la opción de Subscription Manifest
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat803.png?raw=true"width="800" height="400"></p>
 
-Verificar que el nuevo usuario se haya creado de manera satisfactoria en la pagina **Usuarios**
+# Visualizar contenido de repositorios Red Hat. (Demostrativo)
+
+**Content > Red Hat Repositories**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat804.png?raw=true"width="800" height="400"></p>
 
-Seleccionar en la lista de la **columna acciones** la opción **Impersonate** para validar los accesos efectivos
+En la pagina de **Red Hat Repositories** Visualizar las opciones de Repositorios Disponibles y Repositorios Habilitados
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat805.png?raw=true"width="800" height="400"></p>
 
-Verificar que se ha cambiado al usuario temporalmente de manera satisfactoria
+En repositorios disponibles inspeccionar el repositorio de Red Hat Enterprise Linux 7 como muestra la siguiente imagen
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat806.png?raw=true"width="800" height="400"></p>
 
-Marcar el símbolo de Impersonate y confirmar para salir del modo
+# Visualizar contenido de productos. (Demostrativo)
+
+**Content > Product**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat807.png?raw=true"width="800" height="400"></p>
 
