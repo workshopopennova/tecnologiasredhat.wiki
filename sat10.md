@@ -29,6 +29,8 @@ Para crear un nuevo entorno, nos dirigimos a la seccion Content > Lifecycle Envi
 Nombremos el entorno nuevo entorno personal
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1002.png?raw=true"></p>
 
+<br><h3><strong>## Crear y publicar una vista en el entorno</strong></h3>
+
 Ahora que tenemos un nuevo entorno, podemos crear una nueva vista en la seccion Content > Content Views 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1003.png?raw=true"></p>
 
