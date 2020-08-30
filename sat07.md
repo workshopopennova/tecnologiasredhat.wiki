@@ -1,4 +1,4 @@
-<h1>Registrando Hosts</h1>
+<h1>Registrando Hosts de contenido</h1>
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat100.png?raw=true"></p>
 <p>
 <strong>Meta:</strong>
@@ -23,27 +23,128 @@
 # Registrar un host de contenido de forma manual GUI. (Demostrativo)
 La siguiente demostración tiene como finalidad aprender a registrar un host de contenido de forma manual por la herramienta gráfica.
 
-**Administrar > Organizaciones**
+**Administrar > Content Host**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat700.png?raw=true"width="800" height="400"></p>
 
-En la pagina de Organziaciones darle click al boton **Nueva organización**
+En la pagina de Host de contenido darle click al boton **Registrar host de contenido**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat701.png?raw=true"width="800" height="400"></p>
 
-Ingresar los datos como se muestra en la imagen y darle click al boton **Enviar**
+Los datos que se muestran en las imágenes son los primeros pasos que se tendrán que realizar de manera secuencial en los clientes asignados para poder registrarlos
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat702.png?raw=true"width="800" height="400"></p>
 
-Verificar que la nueva organización se haya creado de manera satisfactoria en la pagina **Organizaciones**
+Los siguientes pasos se realizaran posterior al registro de suscripción y al registro del canal respectivo
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat703.png?raw=true"width="800" height="400"></p>
+
+Seguir la secuencia de pasos como se indica a continuación:
+
+```
+[root@client01 ~]#  curl --insecure --output katello-ca-consumer-latest.noarch.rpm \ 
+https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm
+```
+```
+[root@client01 ~]# yum localinstall katello-ca-consumer-latest.noarch.rpm -y
+```
+```
+[root@client01 ~]# subscription-manager register --org="Default_Organization" --environment="Library"
+Registering to: satellite.opennova.pe:443/rhsm
+Username: admin
+Password:
+The system has been registered with ID: f3e3aea1-abce-4647-8a02-5533c5062ff5
+The registered system name is: client01.opennova.pe
+```
+
+Una vez registrado el host de contenido este estará en estado **Unentitled** darle click al enlace del host
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat704.png?raw=true"width="800" height="400"></p>
+
+Se debe modificar el tab de Suscripciones como se muestra en la siguiente imagen para agregarle una suscripción valida.
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat705.png?raw=true"width="800" height="400"></p>
+
+Una vez modificado correctamente se deberá visualizar con el estado de **Fully Entitled**
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat705_00.png?raw=true"width="800" height="400"></p>
+
+En el tab de Información modificar el contenido como se muestra en la siguiente imagen
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat706.png?raw=true"width="800" height="400"></p>
+
+Luego de esto se podrá visualizar que esta operativo en la columna de Estatus de suscripción
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat707.png?raw=true"width="800" height="400"></p>
+
+Para validar deberemos ejecutar los siguientes comandos en el sistema operativo
+
+```
+[root@client01 ~]# subscription-manager list
++-------------------------------------------+
+    Installed Product Status
++-------------------------------------------+
+Product Name:   Red Hat Enterprise Linux for x86_64
+Product ID:     479
+Version:        8.2
+Arch:           x86_64
+Status:         Subscribed
+Status Details:
+Starts:         04/15/2020
+Ends:           04/14/2021
+```
+
+Validar los repositorios asociados
+```
+[root@client01 ~]# subscription-manager repos --list
++----------------------------------------------------------+
+    Available Repositories in /etc/yum.repos.d/redhat.repo
++----------------------------------------------------------+
+Repo ID:   rhel-8-for-x86_64-appstream-rpms
+Repo Name: Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
+Repo URL:  https://satellite.opennova.pe/pulp/repos/Default_Organization/Library/content/dist/rhel8/8.2/x86_64/appstream/os
+Enabled:   1
+
+Repo ID:   satellite-tools-6.7-for-rhel-8-x86_64-rpms
+Repo Name: Red Hat Satellite Tools 6.7 for RHEL 8 x86_64 (RPMs)
+Repo URL:  https://satellite.opennova.pe/pulp/repos/Default_Organization/Library/content/dist/layered/rhel8/x86_64/sat-tools/6.7/os
+Enabled:   0
+
+Repo ID:   rhel-8-for-x86_64-baseos-rpms
+Repo Name: Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
+Repo URL:  https://satellite.opennova.pe/pulp/repos/Default_Organization/Library/content/dist/rhel8/8.2/x86_64/baseos/os
+Enabled:   1
+```
+
+Ahora debemos habilitar el repositorio el repositorio satellite-tools-6.7-for-rhel-8-x86_64-rpms
+
+```
+[root@client01 ~]# subscription-manager repos --enable=satellite-tools-6.7-for-rhel-8-x86_64-rpms
+[root@client01 ~]# yum repolist
+Updating Subscription Management repositories.
+repo id                                                      repo name
+rhel-8-for-x86_64-appstream-rpms                             Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
+rhel-8-for-x86_64-baseos-rpms                                Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
+satellite-tools-6.7-for-rhel-8-x86_64-rpms                   Red Hat Satellite Tools 6.7 for RHEL 8 x86_64 (RPMs)
+```
+
+Procedemos a instalar las clientes y herramientas de katello 
+```
+[root@client01 ~]# yum -y install katello-host-tools
+[root@client01 ~]# yum -y install katello-host-tools-tracer
+[root@client01 ~]# yum -y install katello-agent
+```
+Instalar paquetes básicos de administración para validar el funcionamiento de los repositorios de sistema operativo
+
+```
+yum install -y net-tools bind-utils sos git vim bash-completion
+```
+Finalmente en la vista de host de contenido podrán verificar que ahora pueden ver tanto: erratas, bugfix y mejoras, así como la cantidad de paquetes disponibles involucrados.
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat708.png?raw=true"width="800" height="400"></p>
+
+Para borrar el registro ejecutar la opción Delete Hosts como se muestra en la imagen
+
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat709.png?raw=true"width="800" height="400"></p>
 
 # Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
