@@ -14,36 +14,12 @@
 </p>
 
 <h3><br><strong>## Aprovisionamiento</strong></h3>
+El proceso de descubrimiento se basa en PXE: los sistemas deben arrancar desde la red utilizando una única conexión Ethernet a la LAN o VLAN. Todas las demás configuraciones de interfaz de red no son compatibles (vinculación, formación de equipos, puentes, DSL, Wi-Fi y otras).
 
-El comando sosreport es una herramienta que recoge información sobre la configuración, información del sistema e información diagnóstica de un sistema Red Hat Enterprise Linux system. Por ejemplo: la versión de kernel que está corriendo, los módulos cargados y los archivos de configuración del sistema y de los servicios. El comando también corre programas externos para recoger más información y almacena el resultado en un archivo.
+Debe tener una LAN o VLAN separada para el descubrimiento y el aprovisionamiento de PXE. Puede configurar los sistemas para que utilicen troncales VLAN, pero también debe configurar la interfaz de aprovisionamiento con la etiqueta VLAN correcta para la VLAN de aprovisionamiento y luego cambiar la etiqueta a la VLAN de producción mediante un script posterior a la instalación.
 
-El resultado del comando sosreport es el punto de partida común para los ingenieros de soporte de Red Hat support cuando realizan el análisis inicial de un caso referido a un sistema Red Hat Enterprise Linux.
+Aunque el uso de configuraciones de red especiales es técnicamente posible en el modo sin PXE, donde los sistemas descubiertos usan kexec para cargar un nuevo kernel con Anaconda que evita el arranque PXE por completo, la imagen de descubrimiento actualmente no permite tal configuración. Si bien es posible usar extensiones de descubrimiento o un script para reconfigurar la red, el complemento de descubrimiento de Satellite 6 no puede funcionar con dicha configuración.
 
-Para instalar el comando sosreport instalamos el paquete 
-<br>`# yum install sos`
-
-Cuando aperturamos un caso de soporte, el sistema de Red Hat nos genera un codigo de atencion, es recomendable ejecutar el comando sosreport referenciando ese numero de caso de soporte, por ejemplo si reportamos un incidente y el sistema nos genera el codigo 20091983 entonces usamos el siguiente procedimiento para empaquetar todos los archivos importantes via sosreport
-
-<br>`# sosreport`
-<br>`Press ENTER to continue, or CTRL-C to quit.`
-<br>`Please enter the case id that you are generating this report for []: <strong>20091983</strong>`
-<br>`Your sosreport has been generated and saved in: <strong>/var/tmp/sosreport-client01-20091983-2020-08-29-ezrwzxn.tar.xz</strong>`
-
-<br><h3><strong>Ejercicio propuesto 01:</strong></h3>
-Usted aperturo un nuevo caso de soporte desde la pagina de Red Hat, siendo asignado para usted el Cogido 20202020NumeroDeAlumno, desde su cliente satellite, cree un sosreport para adjuntarlo en el caso
-
-<h3><br><strong>## Tool de soporte</strong></h3>
-
-En caso desee subir el archivo sosreport directamente desde el sistema suscrito, puede apoyarse en el tool de soporte, instalelo con
-<br>`# yum install redhat-support-tool`
-
-Luego ejecute el comando donde se indica el nro de caso de soporte despues de -c y el archivo sosreport despues de -f
-<br>`# redhat-support-tool addattachment -c 0000000 -f  /var/tmp/sosreport-00000.tar.xz`
-
-Deberá ingresar el sus credenciales de su cuenta de Red Hat para subir el archivo, el instructor hará una demostración
-
-<br><h3><strong>Ejercicio propuesto 02:</strong></h3>
-Si tiene una cuenta de Red Hat, cree un caso de soporte del tipo consulta, identifique el numero de caso, ejecute un sosreport y subalo a su caso desde el terminal de Linux, valide que el archivo sosreport este cargado y luego cierre el caso de soporte
-
+Debido a que el proceso de descubrimiento actualmente tiene posibilidades limitadas para configurar interfaces de red, y debido a que la interfaz de aprovisionamiento también es la interfaz principal, para simplificar la configuración, tenga una interfaz principal separada de la interfaz utilizada en producción. Las características de la plantilla de Satellite 6 se pueden utilizar para implementar scripts posteriores a la instalación para configurar interfaces si es necesario.
 
 <p><br><a href="sat">volver</a></p>
