@@ -61,7 +61,7 @@ Editamos las propiedades para que este host pertenesca a nuestro entorno y vista
 Ahora regresamos a la vista de contenidos y los recursos empezaran a registrarse en el entorno a medida que sean registrados y puedas ser enviados a futuros reportes
 
 <h3><strong>## Ejercicio propuesto 01</strong></h3>
-Cree un nuevo entorno y vista que permita registrar el repositorio AppStream y su cliente personal de Satellite
+Cree un nuevo entorno y vista que permita registrar el repositorio AppStream, Base y el Tools de Satellite y su cliente personal de Satellite
 
 
 <p><br><a href="sat">volver</a></p>
