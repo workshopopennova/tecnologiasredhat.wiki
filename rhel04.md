@@ -126,13 +126,13 @@ A continuación se indicaran los pasos necesario para la creación de repositori
 [root@nova ~]# cat /etc/yum.repos.d/rhel82.repo
 [rhel82-BaseOS]
 name=RHEL82 BaseOS Local Repository
-baseurl=file:///mnt/rhel82/BaseOS
+baseurl=ftp:///192.168.0.120/rhel8/BaseOS
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 [rhel82-AppStream]
 name=RHEL82 AppStream Local Repository
-baseurl=file:///mnt/rhel82/AppStream
+baseurl=ftp:///192.168.0.120/rhel8/AppStream
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
@@ -156,7 +156,7 @@ rhel82-BaseOS                                                         RHEL82 Bas
 # Laboratorio: Configurando repositorio local e instalando software
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 1. Configurar un repositorio local con la iso y/o url proporcionada. El nombre del repositorio deberá ser rhel82.repo y debera contener las directivas de configuración para los repositorios BaseOS y AppStream.
-2. Instalar el paquete de software git.
+2. Instalar el paquete bash-completion.
 3. Instalar el grupo de paquetes Networking Tools.
 4. Instalar el servicio vsftpd.
 5. Instalar el servicio httpd
@@ -170,21 +170,21 @@ Solución:
 [root@nova ~]# cat /etc/yum.repos.d/rhel82.repo
 [rhel82-BaseOS]
 name=RHEL82 BaseOS Local Repository
-baseurl=file:///mnt/rhel82/BaseOS
+baseurl=ftp:///192.168.0.120/rhel8/BaseOS
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 [rhel82-AppStream]
 name=RHEL82 AppStream Local Repository
-baseurl=file:///mnt/rhel82/AppStream
+baseurl=ftp:///192.168.0.120/rhel8/AppStream
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ```
 
-2. Instalar el paquete de software git.
+2. Instalar el paquete de bash-completion.
 ```
-[root@nova ~]# yum install -y git
+[root@nova ~]# yum install -y bash-completion
 ```
 3. Instalar el grupo de paquetes Networking Tools.
 ```
