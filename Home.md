@@ -16,7 +16,7 @@
 
 | Nombre | Correo | Estación | IP |
 | --- | --- | --- | --- |
-|     |     | server01  | 192.168.0.151|
+|    Miguel Cadena |     | server01  | 192.168.0.151|
 |     |     | server02  | 192.168.0.152|
 |     |     | server03  | 192.168.0.153|
 |     |     | server04  | 192.168.0.154|
