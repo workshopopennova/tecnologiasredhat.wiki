@@ -229,5 +229,6 @@ Visualizar el estado de la sincronizacion de los productos
 <br>
 <br>**3. Re-registrar el cliente con la llave de activación rhel8 modificada como se indica en la demostración, utilizar el procedimiento como referencia**
 <br> Borrar el cliente asignado de la pagina de Host de contenido y luego aplicar los comandos subscription-manager para des-registrar u registrar el host de contenido con la nueva llave. Adicionalemente deberá instalar el paquete java-1.8.0-ibm.
+<br>
 <br>**4. Crear un plan de sincronizacion llamado CustomX Sync Plan como se indica en la demostración, utilizar el procedimiento como referencia**
 <br> Asociar el producto Red Hat Enterprise Linux for x86_64 y deberá ejecutarse todos los viernes a las 11:45 pm.
