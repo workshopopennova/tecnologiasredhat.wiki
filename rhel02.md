@@ -157,10 +157,10 @@ brw-rw----. 1 root disk 259, 2 Aug 30 20:49 /dev/nvme0n1p2
 ```
 4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
 ```
-[root@nova ~]# ls -l /boot/vmlinuz-3.10.0-862.el7.x86_64
--rwxr-xr-x. 1 root root 6381872 Mar 21  2018 /boot/vmlinuz-3.10.0-862.el7.x86_64 
-[root@nova ~]# ls -l /boot/initramfs-3.10.0-862.el7.x86_64.img
--rw-------. 1 root root 45580048 Aug  6 20:22 /boot/initramfs-3.10.0-862.el7.x86_64.img
+[root@nova ~]# ls -l /boot/vmlinuz-4.18.0-193.el8.x86_64
+-rwxr-xr-x. 1 root root 8913760 Mar 27 09:48 /boot/vmlinuz-4.18.0-193.el8.x86_64
+[root@nova ~]# ls -l /boot/initramfs-4.18.0-193.el8.x86_64.img
+-rw-------. 1 root root 29600719 Aug 22 14:58 /boot/initramfs-4.18.0-193.el8.x86_64.img
 ```
 5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
 ```
