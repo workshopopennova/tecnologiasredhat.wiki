@@ -14,7 +14,7 @@
 
 
 
-| Nombre | Correo | Estacion | IP |
+| Nombre | Correo | Estación | IP |
 | --- | --- | --- | --- |
 |     |     | server01  | 192.168.0.151|
 |     |     | server02  | 192.168.0.152|
