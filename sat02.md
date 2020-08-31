@@ -345,3 +345,4 @@ foreman_tasks:
     Server Response: Duration: 4ms
 ```
 # Laboratorio: Instalando Red Hat Satellite
+1. Instalar Red Hat Satellite utilizando el procedimiento INSTALACIÓN OFFLINE explicado
