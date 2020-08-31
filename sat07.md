@@ -264,5 +264,9 @@ ID | NAME  | HOST LIMIT     | LIFECYCLE ENVIRONMENT | CONTENT VIEW
 ```
 
 # Laboratorio de la Unidad: 
-**Registrar el cliente asignado mediante procedimiento manual y creando llave de activación rhel8 como lo indicado en el presente capitulo.**
+<br>**1. Registrar el cliente asignado mediante procedimiento manual indicado en la demostración**
+<br> Una vez registrado y validado, proceder a des-registrarlo para registrarlo por una llave de activación.
+<br>
+<br>**2. Registrar el cliente asignado mediante procedimiento de llave de activación se deberá crear la llave de activación rhel8 como se muestra en la demostración**
+<br> Una vez creada la llave proceder a registrar el cliente asignado utilizando la llave de activación rhel8
 
