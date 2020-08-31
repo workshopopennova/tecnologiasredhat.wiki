@@ -17,8 +17,8 @@
 | Nombre | Correo | Estación | IP |
 | --- | --- | --- | --- |
 |    Miguel Cadena |     | server01  | 192.168.0.151|
-|     |     | server02  | 192.168.0.152|
-|     |     | server03  | 192.168.0.153|
+|  Oscar Samudio   |     | server02  | 192.168.0.152|
+|  Bladimir Fernánndez   |     | server03  | 192.168.0.153|
 |     |     | server04  | 192.168.0.154|
 |     |     | server05  | 192.168.0.155|
 |     |     | server06  | 192.168.0.156|
