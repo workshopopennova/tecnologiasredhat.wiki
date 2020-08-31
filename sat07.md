@@ -263,5 +263,6 @@ ID | NAME  | HOST LIMIT     | LIFECYCLE ENVIRONMENT | CONTENT VIEW
 ---|-------|----------------|-----------------------|--------------------------
 ```
 
-# Laboratorio de la Unidad: Registrar el cliente asignado mediante procedimiento manual y creando llave de activación.
+# Laboratorio de la Unidad: 
+**Registrar el cliente asignado mediante procedimiento manual y creando llave de activación rhel8 como lo indicado en el presente capitulo.**
 
