@@ -220,7 +220,6 @@ Service Levels:
 ```
 # Laboratorio de la Unidad
 <br>El siguiente laboratorio se realizara en el servidor Satellite instalado en el capitulo anterior
-<br>Realizar:
 <br>
 ### <br>**1. Crear Organización y Ubicaciones utilizando la GUI**
 <br>**Crear una Organización con los siguiente datos:**
