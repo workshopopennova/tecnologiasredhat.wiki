@@ -347,7 +347,7 @@ foreman_tasks:
 ```
 # Laboratorio: Instalando Red Hat Satellite
 
-<br>1. Instalar Red Hat Satellite utilizando el procedimiento INSTALACIÓN OFFLINE
+<br>**1. Instalar Red Hat Satellite utilizando el procedimiento INSTALACIÓN OFFLINE**
 <br>Utilizar el procedimiento indicado en la explicación.
 <br>
 <br>**2. Configurar el cliente hammer**
