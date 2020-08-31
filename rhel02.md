@@ -136,10 +136,11 @@ Solución:
 
 1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
 ```
-[root@nova ~]# ls -l /dev/sda*
-brw-rw----. 1 root disk 8, 0 Aug 23 13:39 /dev/sda
-brw-rw----. 1 root disk 8, 1 Aug 23 13:39 /dev/sda1
-brw-rw----. 1 root disk 8, 2 Aug 23 13:39 /dev/sda2 
+[root@nova ~]# ls -l /dev/nvme*
+crw-------. 1 root root 243, 0 Aug 30 20:49 /dev/nvme0
+brw-rw----. 1 root disk 259, 0 Aug 30 20:49 /dev/nvme0n1
+brw-rw----. 1 root disk 259, 1 Aug 30 20:49 /dev/nvme0n1p1
+brw-rw----. 1 root disk 259, 2 Aug 30 20:49 /dev/nvme0n1p2
 ```
 
 2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
