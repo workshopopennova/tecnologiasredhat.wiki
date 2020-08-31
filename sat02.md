@@ -248,7 +248,7 @@ Es buena idea indicar el el archivo /etc/hosts
 ```
 [root@satellite ~]# rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 [root@satellite ~]# mkdir /mnt/sat67
-[root@satellite ~]# mount /mnt/cdrom /mnt/sat67
+[root@satellite ~]# mount /dev/cdrom /mnt/sat67
 [root@satellite ~]# cd /mnt/sat67; ./install_packages
 [root@satellite ~]# satellite-installer --help
 [root@satellite ~]# satellite-installer --scenario satellite \
