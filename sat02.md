@@ -177,10 +177,10 @@ Es buena idea indicar el el archivo /etc/hosts
 
 **Realizar una lista de paquetes necesarios para la administración de la maquina virtual.**
 ```
-[root@satellite ~]# yum install chrony
+[root@satellite ~]# yum install sos git net-tools bind-utils vim mlocate chrony
 [root@satellite ~]# systemctl start chronyd
 [root@satellite ~]# systemctl enable chronyd
-[root@satellite ~]# yum install sos git net-tools bind-utils vim mlocate
+
 ```
 **NOTA: Si necesita instalar algún paquete adicional como bash-completion, dig, net-tools, git, vim, entre otros necesarios para su administración realizarlo antes de la instalación y configuración del producto**
 
