@@ -224,7 +224,12 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ```
 [root@satellite ~]# yum repolist
 ```
-
+Es buena idea indicar el el archivo /etc/hosts
+<br>**\<IP\> \<FQDN Satellite\> \<Short name Satellite\>**
+<br>**NOTA: Utilizar las ips y nombres dns asignados**
+```
+192.168.0.151 server01.opennova.pe server01
+```
 ```
 [root@satellite ~]# firewall-cmd \
 --add-port="80/tcp" --add-port="443/tcp" \
