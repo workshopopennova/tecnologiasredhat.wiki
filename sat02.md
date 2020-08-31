@@ -346,4 +346,12 @@ foreman_tasks:
     Server Response: Duration: 4ms
 ```
 # Laboratorio: Instalando Red Hat Satellite
-1. Instalar Red Hat Satellite utilizando el procedimiento INSTALACIÓN OFFLINE explicado
+
+<br>1. Instalar Red Hat Satellite utilizando el procedimiento INSTALACIÓN OFFLINE
+<br>Utilizar el procedimiento indicado en la explicación.
+<br>
+<br>**2. Configurar el cliente hammer**
+<br> Configurar hammer para que utilice sesiones **:use_sessions:**
+<br> Logearse al satellite por la herramienta hammer utilizando **hammer auth login basic**
+<br> Setear el timeout de sesion a 30 minutos
+<br> Validar por hammer los servicios principales
