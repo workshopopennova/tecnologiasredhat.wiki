@@ -222,8 +222,7 @@ Service Levels:
 <br>El siguiente laboratorio se realizara en el servidor Satellite instalado en el capitulo anterior
 <br>Realizar:
 <br>
-<br>**1. Crear Organización y Ubicaciones utilizando la GUI**
-<br>
+### <br>**1. Crear Organización y Ubicaciones utilizando la GUI**
 <br>**Crear una Organización con los siguiente datos:**
 <br>Nombre: **AplicacionesX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **Aplicaciones1, Aplicaciones2, Aplicaciones3, etc**.)
 <br>Label: **appsX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **apps1, apps2, apps3, etc.**)
@@ -235,8 +234,7 @@ Service Levels:
 <br>
 <br>**Asociar la Ubicación PanamáX a la Organización AplicacionesX**
 <br>
-<br>**2. Crear Organización y Ubicación utilizando la CLI hammer.**
-<br>
+### 2. Crear Organización y Ubicación utilizando la CLI hammer.**
 <br>**Crear una Organización con los siguiente datos:**
 <br>Nombre: **CajerosX** (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Aplicaciones1, Aplicaciones2, Aplicaciones3, etc.)
 <br>Label: **cajX** (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: apps1, apps2, apps3, etc.)
