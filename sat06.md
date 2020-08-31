@@ -523,7 +523,7 @@ User role [Oracle Database Admins] deleted.
 <br>
 <br>**Asociar el usuario userX al grupo grupoX y al rolX**
 <br>
-### 2. Crear una Organización y Ubicación utilizando la CLI hammer.**
+### 2. Crear una Organización y Ubicación utilizando la CLI hammer.
 <br>**Crear una usuario con los siguiente datos:**
 <br>Nombre: **AplicacionesX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **Aplicaciones1, Aplicaciones2, Aplicaciones3, etc**.)
 <br>Label: **appsX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **apps1, apps2, apps3, etc.**)
