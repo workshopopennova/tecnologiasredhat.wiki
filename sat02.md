@@ -224,6 +224,22 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ```
 [root@satellite ~]# yum repolist
 ```
+
+```
+[root@satellite ~]# firewall-cmd \
+--add-port="80/tcp" --add-port="443/tcp" \
+--add-port="5647/tcp" --add-port="8000/tcp" \
+--add-port="8140/tcp" --add-port="9090/tcp" \
+--add-port="53/udp" --add-port="53/tcp" \
+--add-port="67/udp" --add-port="69/udp" \
+--add-port="5000/tcp"
+```
+```
+[root@satellite ~]# firewall-cmd --runtime-to-permanent
+```
+```
+[root@satellite ~]# firewall-cmd --list-all
+```
 ```
 [root@satellite ~]# rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 [root@satellite ~]# mkdir /mnt/sat67
