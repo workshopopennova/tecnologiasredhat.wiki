@@ -276,6 +276,7 @@ NOTA: Foreman bloquea la instalación post-instalación para evitar que se insta
 ```
 [root@satellite ~]# vim /root/.hammer/cli.modules.d/foreman.yml
 ```
+<br>Agregar el parámetro **:use_sessions:** true como se muestra en la siguiente imagen
 ```
 [root@satellite ~]# cat /root/.hammer/cli.modules.d/foreman.yml
 :foreman:
