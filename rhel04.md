@@ -156,7 +156,7 @@ rhel82-BaseOS                                                         RHEL82 Bas
 # Laboratorio: Configurando repositorio local e instalando software
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 1. Configurar un repositorio local con la iso y/o url proporcionada. El nombre del repositorio deberá ser rhel82.repo y debera contener las directivas de configuración para los repositorios BaseOS y AppStream.
-2. Instalar el paquete bash-completion.
+2. Instalar el paquete bash-completion, sos.
 3. Instalar el grupo de paquetes Networking Tools.
 4. Instalar el servicio vsftpd.
 5. Instalar el servicio httpd
@@ -182,9 +182,9 @@ gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ```
 
-2. Instalar el paquete de bash-completion.
+2. Instalar los paquetes de bash-completion, sos.
 ```
-[root@nova ~]# yum install -y bash-completion
+[root@nova ~]# yum install -y bash-completion sos
 ```
 3. Instalar el grupo de paquetes Networking Tools.
 ```
