@@ -210,11 +210,25 @@ satellite-installer --scenario satellite \
 ```
 
 **Instalacion offline**
+
+Validar que el cliente tenga el repositorio local para Red Hat Enteprise Linux 7.8
+```
+[root@satellite ~]# cat /etc/yum.repos/rhel.repo
+[rhel]
+name=rhel
+enabled=1
+baseurl=ftp://192.168.0.120/rhel7
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+```
+```
+[root@satellite ~]# yum repolist
+```
 ```
 [root@satellite ~]# rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-[root@satellite ~]# mkdir /media/iso
-[root@satellite ~]# mount -o loop /tmp/satellite-6.7.2-rhel-7-x86_64-dvd /media/iso
-[root@satellite ~]# cd /media/iso; ./install_packages
+[root@satellite ~]# mkdir /mnt/sat67
+[root@satellite ~]# mount /mnt/cdrom /mnt/sat67
+[root@satellite ~]# cd /mnt/sat67; ./install_packages
 [root@satellite ~]# satellite-installer --help
 [root@satellite ~]# satellite-installer --scenario satellite \
 --foreman-initial-admin-username admin\
