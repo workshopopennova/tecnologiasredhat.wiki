@@ -205,7 +205,7 @@ Es buena idea indicar el el archivo /etc/hosts
 ```
 ```
 satellite-installer --scenario satellite \
---foreman-initial-admin-username admin\
+--foreman-initial-admin-username admin \
 --foreman-initial-admin-password redhat
 ```
 
@@ -231,7 +231,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 [root@satellite ~]# cd /mnt/sat67; ./install_packages
 [root@satellite ~]# satellite-installer --help
 [root@satellite ~]# satellite-installer --scenario satellite \
---foreman-initial-admin-username admin\
+--foreman-initial-admin-username admin \
 --foreman-initial-admin-password redhat
 ```
 
