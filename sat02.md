@@ -180,8 +180,8 @@ Es buena idea indicar el el archivo /etc/hosts
 [root@satellite ~]# yum install sos git net-tools bind-utils vim mlocate chrony
 [root@satellite ~]# systemctl start chronyd
 [root@satellite ~]# systemctl enable chronyd
-
 ```
+
 **NOTA: Si necesita instalar algún paquete adicional como bash-completion, dig, net-tools, git, vim, entre otros necesarios para su administración realizarlo antes de la instalación y configuración del producto**
 
 **Actualizar el sistema en conjunto y reiniciar**
@@ -209,7 +209,7 @@ satellite-installer --scenario satellite \
 --foreman-initial-admin-password redhat
 ```
 
-**Instalacion offline**
+### **Instalacion offline**
 
 Validar que el cliente tenga el repositorio local para Red Hat Enteprise Linux 7.8
 ```
@@ -230,6 +230,14 @@ Es buena idea indicar el el archivo /etc/hosts
 ```
 192.168.0.151 server01.opennova.pe server01
 ```
+
+Instalar paquetes necesarios para su administracion
+```
+[root@satellite ~]# yum install sos git net-tools bind-utils vim mlocate chrony
+[root@satellite ~]# systemctl start chronyd
+[root@satellite ~]# systemctl enable chronyd
+```
+
 ```
 [root@satellite ~]# firewall-cmd \
 --add-port="80/tcp" --add-port="443/tcp" \
@@ -345,6 +353,9 @@ foreman_tasks:
     Status:          ok
     Server Response: Duration: 4ms
 ```
+Configurar mensaje personalizado para pagina de Login
+
+
 # Laboratorio: Instalando Red Hat Satellite
 
 <br>**1. Instalar Red Hat Satellite utilizando el procedimiento INSTALACIÓN OFFLINE**
