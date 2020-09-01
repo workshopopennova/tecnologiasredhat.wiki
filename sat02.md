@@ -387,12 +387,12 @@ Generar una contraseña aleatoria
 [root@satellite ~]# foreman-rake permissions:reset
 Reset to user: admin, password: zaJxRftxb7Gbvca
 ```
-Ingresar con el password y cambiar por uno nuevo
+**Ingresar con el password y cambiar por uno nuevo**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat205.png?raw=true"width="800" height="400"></p>
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat206.png?raw=true"width="800" height="400"></p>
 
-Asignar una contraseña nueva
+**Asignar una contraseña nueva**
 ```
 [root@satellite ~]# foreman-rake permissions:reset password=redhat123
 ```
@@ -407,3 +407,6 @@ Asignar una contraseña nueva
 <br> Logearse al satellite por la herramienta hammer utilizando **hammer auth login basic**
 <br> Setear el timeout de sesion a 30 minutos
 <br> Validar por hammer los servicios principales
+<br> Utilizar satellite-maintain service para listar, ver el estado y reiniciar los servicios de satellite.
+<br> Configurar un mensaje de inicio de sesión que diga la frase: "Red Hat Satellite Global Bank"
+<br> Cambiar la contraseña del usuario admin por los 2 métodos: Con el uso de clave autogeneradas luego cambiarlo por la GUI y luego cambiarla indicando el password exacto que debe tener.
