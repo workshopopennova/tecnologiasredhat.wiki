@@ -400,12 +400,12 @@ Reset to user: admin, password: zaJxRftxb7Gbvca
 # Laboratorio: Instalando Red Hat Satellite
 
 <br>**1. Instalar Red Hat Satellite utilizando el procedimiento INSTALACIÓN OFFLINE**
-<br>Utilizar el procedimiento indicado en la explicación.
+<br>- Utilizar el procedimiento indicado en la explicación.
 <br>
 <br>**2. Configurar el cliente hammer**
 <br>- Configurar hammer para que utilice sesiones **:use_sessions:**
 <br>- Logearse al satellite por la herramienta hammer utilizando **hammer auth login basic**
-<br>- Setear el timeout de sesion a 30 minutos
+<br>- Setear el timeout de sesión a 30 minutos
 <br>- Validar por hammer los servicios principales
 <br>- Utilizar satellite-maintain service para listar, ver el estado y reiniciar los servicios de satellite.
 <br>- Configurar un mensaje de inicio de sesión que diga la frase: "Red Hat Satellite Global Bank"
