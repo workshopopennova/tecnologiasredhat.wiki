@@ -218,16 +218,16 @@ satellite-installer --scenario satellite \
 ```
 [root@satellite ~]# screen -S jaime 
 ```
-Listar conexión screen, identificar el id ejemplo: 3081
+**Listar conexión screen, identificar el id ejemplo: 3081**
 ```
 [root@satellite ~]# screen -ls
 There is a screen on:
         3081.jaime      (Attached)
 1 Socket in /var/run/screen/S-root.
 ```
-En caso de des-conexión abrir otro terminal y ejecutar el comando indicado para restablecer la conexión, recordar poner el id que se genere en su terminal
+**En caso de des-conexión abrir otro terminal y ejecutar el comando indicado para restablecer la conexión, recordar poner el id que se genere en su terminal**
 ```
-[root@satellite ~]# screen -r id
+[root@satellite ~]# screen -r 3081
 ```
 
 ### **Instalacion offline**
