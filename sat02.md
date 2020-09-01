@@ -355,6 +355,11 @@ foreman_tasks:
 ```
 Configurar mensaje personalizado para pagina de Login
 
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat202.png?raw=true"></p>
+
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat203.png?raw=true"></p>
+
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat204.png?raw=true"></p>
 
 # Laboratorio: Instalando Red Hat Satellite
 
