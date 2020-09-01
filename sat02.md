@@ -233,7 +233,7 @@ Es buena idea indicar el el archivo /etc/hosts
 
 Instalar paquetes necesarios para su administracion
 ```
-[root@satellite ~]# yum install sos git net-tools bind-utils vim mlocate chrony
+[root@satellite ~]# yum install sos git net-tools bind-utils vim mlocate chrony screen
 [root@satellite ~]# systemctl start chronyd
 [root@satellite ~]# systemctl enable chronyd
 ```
