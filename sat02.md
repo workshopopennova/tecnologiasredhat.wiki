@@ -209,6 +209,27 @@ satellite-installer --scenario satellite \
 --foreman-initial-admin-password redhat
 ```
 
+**Nota: Para evitar problemas de perdida de conectividad hacia la terminar virtual se recomienda ejecutar el procedimiento de instalación por screen**
+<br>**Instalar screen**
+```
+[root@satellite ~]# yum install -y screen
+```
+**Generar un alias de conexión screen**
+```
+[root@satellite ~]# screen -S jaime 
+```
+Listar conexión screen, identificar el id ejemplo: 3081
+```
+[root@satellite ~]# screen -ls
+There is a screen on:
+        3081.jaime      (Attached)
+1 Socket in /var/run/screen/S-root.
+```
+En caso de des-conexión abrir otro terminal y ejecutar el comando indicado para restablecer la conexión, recordar poner el id que se genere en su terminal
+```
+[root@satellite ~]# screen -r id
+```
+
 ### **Instalacion offline**
 
 Validar que el cliente tenga el repositorio local para Red Hat Enteprise Linux 7.8
