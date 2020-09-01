@@ -353,6 +353,26 @@ foreman_tasks:
     Status:          ok
     Server Response: Duration: 4ms
 ```
+
+**Gestionar los servicios de red hat satellite**
+
+Listar servicios Red Hat Satellite
+```
+[root@satellite ~]# satellite-maintain service list
+```
+Listar estado Red Hat Satellite
+```
+[root@satellite ~]# satellite-maintain service status
+```
+Parar servicios Red Hat Satellite
+```
+[root@satellite ~]# satellite-maintain service stop
+```
+Reiniciar servicios Red Hat Satellite
+```
+[root@satellite ~]# satellite-maintain service restart
+```
+
 **Configurar mensaje personalizado para pagina de Login**
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat202.png?raw=true"width="800" height="400"></p>
@@ -360,6 +380,22 @@ foreman_tasks:
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat203.png?raw=true"width="800" height="400"></p>
 
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat204.png?raw=true"width="800" height="400"></p>
+
+**Resetear el password del Administrador**
+Generar una contraseña aleatoria
+```
+[root@satellite ~]# foreman-rake permissions:reset
+Reset to user: admin, password: zaJxRftxb7Gbvca
+```
+Ingresar con el password y cambiar por uno nuevo
+
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat205.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat206.png?raw=true"width="800" height="400"></p>
+
+Asignar una contraseña nueva
+```
+[root@satellite ~]# foreman-rake permissions:reset password=redhat123
+```
 
 # Laboratorio: Instalando Red Hat Satellite
 
