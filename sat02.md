@@ -353,13 +353,13 @@ foreman_tasks:
     Status:          ok
     Server Response: Duration: 4ms
 ```
-Configurar mensaje personalizado para pagina de Login
+**Configurar mensaje personalizado para pagina de Login**
 
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat202.png?raw=true"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat202.png?raw=true"width="800" height="400"></p>
 
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat203.png?raw=true"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat203.png?raw=true"width="800" height="400"></p>
 
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat204.png?raw=true"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat204.png?raw=true"width="800" height="400"></p>
 
 # Laboratorio: Instalando Red Hat Satellite
 
