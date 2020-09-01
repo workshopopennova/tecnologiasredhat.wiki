@@ -254,7 +254,7 @@ Es buena idea indicar el el archivo /etc/hosts
 
 Instalar paquetes necesarios para su administracion
 ```
-[root@satellite ~]# yum install sos git net-tools bind-utils vim mlocate chrony screen
+[root@satellite ~]# yum install sos git net-tools vim mlocate chrony screen
 [root@satellite ~]# systemctl start chronyd
 [root@satellite ~]# systemctl enable chronyd
 ```
@@ -422,7 +422,8 @@ Reset to user: admin, password: zaJxRftxb7Gbvca
 
 <br>**1. Instalar Red Hat Satellite utilizando el procedimiento INSTALACIÓN OFFLINE**
 <br>- Utilizar el procedimiento indicado en la explicación.
-<br>
+<br>- Una vez finalizada la instalación logearse con el usuario: admin password: redhat
+<br>- Post-instalación instalar el paquete bind-utils
 <br>**2. Configurar el cliente hammer**
 <br>- Configurar hammer para que utilice sesiones **:use_sessions:**
 <br>- Logearse al satellite por la herramienta hammer utilizando **hammer auth login basic**
