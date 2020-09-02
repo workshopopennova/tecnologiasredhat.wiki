@@ -38,10 +38,17 @@ Para generar un informe, vaya al menú Monitor y seleccione Plantillas de inform
 El instructor demostrara la generación de informes con las plantillas que Red Hat entrega en la solución de Satellite.
 
 <h3><strong>Ejercicio propuesto</strong></h3>
-Clone el reporte que creo el instructor y genere el archivo html
+Clone el reporte que creo el instructor y genere el archivo de reporte que pueda exportar a un servidor web
 
 <h3><strong>Solución<strong></h3>
 
+Ubique el reporte del instructor y clonelo
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1001.png?raw=true"></p>
+
+Genere su reporte personal mapeando su cliente asignado
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1001.png?raw=true"></p>
+
+<br>Instale un servidor web en su equipo asignado
 <br>`# yum install httpd -y`
 <br>`# systemctl enable httpd`
 <br>`# systemctl start httpd`
@@ -49,7 +56,7 @@ Clone el reporte que creo el instructor y genere el archivo html
 <br>`# firewall-cmd --permanent --add-service=https`
 <br>`# firewall-cmd --reload`
 <br>`# cd /var/www/html/`
-<br>Cargar el archivo de reporte en su equipo asignado
+<br>Cargue el archivo de reporte en su equipo asignado
 <br>`# ln -s Instructor-2020-09-01.html  index.html`
 <br>Validar la pagina por un navegador
 
