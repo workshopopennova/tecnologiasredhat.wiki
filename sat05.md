@@ -223,27 +223,25 @@ Service Levels:
 <br>
 ### <br>**1. Crear una Organización y Ubicaciones utilizando la GUI**
 <br>**Crear una Organización con los siguiente datos:**
-<br>Nombre: **AplicacionesX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **Aplicaciones1, Aplicaciones2, Aplicaciones3, etc**.)
-<br>Label: **appsX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **apps1, apps2, apps3, etc.**)
-<br>Descripción: **'Servidores de aplicaciones de la Organización AplicacionesX'** (Donde X es el numero de la estación asignada que va del 1 al 6). 
+<br>Nombre: **Aplicaciones**
+<br>Label: **apps**
 <br>
 <br>**Crear una Ubicación con los siguiente datos:**
-<br>Nombre: **PanamáX** (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Panamá1, Panamá2, Panamá3, etc.)
-<br>Descripción: **'SedeX'** (Donde X es el numero de la estación asignada que va del 1 al 6).
-<br>
-<br>**Asociar la Ubicación PanamáX a la Organización AplicacionesX**
+<br>Nombre: **Panamá**
+<br>Descripción: **'Sede Principal'**
+<br>**Asociar la Ubicación Panamá a la Organización Aplicaciones**
 <br>
 ### 2. Crear una Organización y Ubicación utilizando la CLI hammer.**
 <br>**Crear una Organización con los siguiente datos:**
-<br>Nombre: **CajerosX** (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Aplicaciones1, Aplicaciones2, Aplicaciones3, etc.)
-<br>Label: **cajX** (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: apps1, apps2, apps3, etc.)
-<br>Descripción: **'Servidores de la Organización CajerosX'** (Donde X es el numero de la estación asignada que va del 1 al 6).
+<br>Nombre: **Cajeros**
+<br>Label: **caj**
+<br>Descripción: **'Servidores de la Organización Cajeros'** 
 <br>
 <br>**Crear una Ubicación con los siguiente datos:**
-<br>Nombre: **LimaX** (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Lima1, Lima2, Lima3, etc.)
-<br>Descripción: **'SedeX'** (Donde X es el numero de la estación asignada que va del 1 al 6).
+<br>Nombre: **Lima** 
+<br>Descripción: **'Sede Sucursal'**
 <br>
-<br>**Asociar la Ubicación LimaX a la Organización CajerosX**
+<br>**Asociar la Ubicación Lima a la Organización Cajeros**
 
 <br>Utilizar la demostración previa como solucionario para este laboratorio. 
 <br>Si tiene dudas o consultas escriba a los instructores a cargo por el chat.
