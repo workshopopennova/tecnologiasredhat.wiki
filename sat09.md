@@ -42,16 +42,16 @@ Clone el reporte que creo el instructor y genere el archivo html
 
 <h3><strong>Solución<strong></h3>
 
-# yum install httpd -y
-# systemctl enable httpd
-# systemctl start httpd
-# firewall-cmd --permanent --add-service=http
-# firewall-cmd --permanent --add-service=https
-# firewall-cmd --reload
-# cd /var/www/html/
-Cargar el archivo de reporte en su equipo asignado
-# ln -s Instructor-2020-09-01.html  index.html
-Validar la pagina por un navegador
+<br>`# yum install httpd -y`
+<br>`# systemctl enable httpd`
+<br>`# systemctl start httpd`
+<br>`# firewall-cmd --permanent --add-service=http`
+<br>`# firewall-cmd --permanent --add-service=https`
+<br>`# firewall-cmd --reload`
+<br>`# cd /var/www/html/`
+<br>Cargar el archivo de reporte en su equipo asignado
+<br>`# ln -s Instructor-2020-09-01.html  index.html`
+<br>Validar la pagina por un navegador
 
 
 
