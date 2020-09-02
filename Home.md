@@ -20,5 +20,5 @@
 |  Oscar Samudio   |     | server02  | 192.168.0.152|
 |  Bladimir Fernánndez   |     | server03  | 192.168.0.153|
 |   Jorge Jarpa  |     | server04  | 192.168.0.154|
-|     |     | server05  | 192.168.0.155|
+|   Malcolm Sandiford  |     | server05  | 192.168.0.155|
 |     |     | server06  | 192.168.0.156|
