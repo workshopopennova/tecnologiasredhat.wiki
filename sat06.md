@@ -509,10 +509,14 @@ User role [Oracle Database Admins] deleted.
 <br>
 ### <br>**1. Crear un usuario, grupo y rol utilizando la GUI**
 <br>**Crear una usuario con los siguiente datos:**
-<br>Nombre: **AplicacionesX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **Aplicaciones1, Aplicaciones2, Aplicaciones3, etc**.)
-<br>Label: **appsX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **apps1, apps2, apps3, etc.**)
-<br>Descripción: **'Servidores de aplicaciones de la Organización AplicacionesX'** (Donde X es el numero de la estación asignada que va del 1 al 6). 
-<br>
+<br>Login: **adminX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **admin1, admin2, admin3, etc**.)
+<br>Nombre: AdminX
+<br>Apellido: X
+<br>Correo: adminx@redhat.com
+<br>Password:redhat
+<br>INTERNAL
+<br> Habilitar al usuario como Administrador de Satellite.
+
 <br>**Crear una grupo de usuarios con los siguiente datos:**
 <br>Nombre: **PanamáX** (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Panamá1, Panamá2, Panamá3, etc.)
 <br>Descripción: **'SedeX'** (Donde X es el numero de la estación asignada que va del 1 al 6).
