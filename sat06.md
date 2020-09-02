@@ -509,39 +509,48 @@ User role [Oracle Database Admins] deleted.
 <br>
 ### <br>**1. Crear un usuario, grupo y rol utilizando la GUI**
 <br>**Crear una usuario con los siguiente datos:**
-<br>Login: **adminX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **admin1, admin2, admin3, etc**.)
-<br>Nombre: AdminX
-<br>Apellido: X
-<br>Correo: adminX@redhat.com
-<br>Password:redhat
-<br>INTERNAL
+<br> Login: **appsuser** 
+<br> Nombre: Administrador
+<br> Apellido: Aplicaciones
+<br> Correo: appsuser@redhat.com
+<br> Autorizado por: INTERNAL
+<br> Contraseña: redhat
+<br> Verificar: redhat
 <br> Habilitar al usuario como Administrador de Satellite.
 
 <br>**Crear una grupo de usuarios con los siguiente datos:**
-<br>Nombre: **PanamáX** (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Panamá1, Panamá2, Panamá3, etc.)
-<br>Descripción: **'SedeX'** (Donde X es el numero de la estación asignada que va del 1 al 6).
-<br>
+<br>Nombre: **apps_admins**
+<br> Asociar el usuario appsuser al grupo apps_admins
+<br> Marcar al grupo como administrador
+<br> 
+
 <br>**Crear un rol con los siguiente datos:**
-<br>Nombre: **PanamáX** (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Panamá1, Panamá2, Panamá3, etc.)
-<br>Descripción: **'SedeX'** (Donde X es el numero de la estación asignada que va del 1 al 6).
+<br> Nombre: **Application Admins**
+<br> Ubicacion y Organizacion: Default Location, Default Organization
+<br> Aplicar el filtro de access_dashboard
+<br> Asociar el rol al usuario appsuser 
 <br>
-<br>**Asociar el usuario userX al grupo grupoX y al rolX**
-<br>
+
 ### 2. Crear una Organización y Ubicación utilizando la CLI hammer.
 <br>**Crear una usuario con los siguiente datos:**
-<br>Nombre: **AplicacionesX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **Aplicaciones1, Aplicaciones2, Aplicaciones3, etc**.)
-<br>Label: **appsX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **apps1, apps2, apps3, etc.**)
-<br>Descripción: **'Servidores de aplicaciones de la Organización AplicacionesX'** (Donde X es el numero de la estación asignada que va del 1 al 6). 
-<br>
+<br> Login: **dbasuser** 
+<br> Nombre: Administrador
+<br> Apellido: Base de Datos
+<br> Correo: dbasuser@redhat.com
+<br> Autorizado por: INTERNAL
+<br> Contraseña: redhat
+<br> Verificar: redhat
+<br> Habilitar al usuario como Administrador de Satellite.
+
 <br>**Crear una grupo de usuarios con los siguiente datos:**
-<br>Nombre: **PanamáX** (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Panamá1, Panamá2, Panamá3, etc.)
-<br>Descripción: **'SedeX'** (Donde X es el numero de la estación asignada que va del 1 al 6).
-<br>
+<br>Nombre: **dbas_admins**
+<br> Asociar el usuario dbasuser al grupo dbas_admins
+<br> Marcar al grupo como administrador
+<br> 
+
 <br>**Crear un rol con los siguiente datos:**
-<br>Nombre: **PanamáX** (Donde X es el numero de la estación asignada que va del 1 al 6. Ejemplo: Panamá1, Panamá2, Panamá3, etc.)
-<br>Descripción: **'SedeX'** (Donde X es el numero de la estación asignada que va del 1 al 6).
+<br> Nombre: **Database Admins**
+<br> Ubicacion y Organizacion: Default Location, Default Organization
+<br> Aplicar el filtro de access_dashboard
+<br> Asociar el rol al usuario dbasuser 
 <br>
-<br>**Asociar el usuario userX al grupo grupoX y al rolX**
-<br>
-<br>Utilizar la demostración previa como solucionario para este laboratorio. 
-<br>Si tiene dudas o consultas escriba a los instructores a cargo por el chat.
