@@ -34,11 +34,8 @@ Los informes incluidos en Satellite 6 utilizan el formato de valores separados p
 Satellite 6 incluye cuatro informes:
 
 <br>- El informe de erratas aplicables muestra una lista de erratas que se aplican a los hosts de contenido (opcionalmente se puede filtrar por hosts o erratas).
-
 <br>- El informe de estados de host muestra el estado de sus hosts satélite (opcionalmente puede filtrar por hosts).
-
 <br>- El informe de hosts registrados muestra información sobre sus hosts de satélite, como la dirección IP, la versión del sistema operativo y las suscripciones adjuntas (opcionalmente, puede filtrar por hosts).
-
 <br>- El informe de suscripciones muestra información sobre las suscripciones, como la cantidad, el número disponible y el SKU (opcionalmente se puede filtrar por parámetros de suscripción).
 
 Para generar un informe, vaya al menú Monitor y seleccione Plantillas de informes . En este punto, haga clic en el botón Generar a la derecha del informe que le gustaría generar. El informe solicitará la entrada del usuario para filtrar opcionalmente los resultados del informe. Deje el filtro en blanco para ver todos los resultados, o puede escribir un filtro para limitar los resultados del informe. Por ejemplo, si solo quisiera ver los hosts RHEL 8 en el informe Hosts registrados, podríamos usar un filtro de host de os = RedHat y os_major = 8 para limitar el informe a los hosts RHEL 8, como se muestra en esta captura de pantalla:
