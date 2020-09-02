@@ -22,15 +22,6 @@
 <strong>Requisitos:</strong>
 <br><strong>- Satellite</strong>
 
-<h3><br><strong>## Crear un nuevo entorno</strong></h3>
-Para crear un nuevo entorno, nos dirigimos a la seccion Content > Lifecycle Environments  y le damos crear un nuevo entorno
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1001.png?raw=true"></p>
-
-Nombremos el entorno nuevo entorno personal
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1002.png?raw=true"></p>
-
-
-
 
 Una de las características interesantes de la versión Red Hat Satellite 6.5 es el nuevo motor de informes. El servidor satélite suele ser un punto focal del entorno de Red Hat de una organización, y el motor de informes permite a los usuarios de satélite crear informes que se pueden exportar. Estos informes pueden incluir detalles sobre los hosts del cliente Satellite, suscripciones, erratas aplicables, etc. El motor de informes utiliza el lenguaje Ruby (ERB) incorporado.
 
