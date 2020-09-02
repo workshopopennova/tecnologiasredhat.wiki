@@ -482,6 +482,11 @@ ID  | RESOURCE TYPE   | SEARCH | UNLIMITED? | OVERRIDE? | ROLE            | PERM
 ----|-----------------|--------|------------|-----------|-----------------|-----------------
 ```
 
+Asignar el rol 'Database Admins' al usuari 'dbasuser'
+```
+[root@satellite ~]# hammer user add-role --role 'Database Admins' --login 'dbasuser'
+```
+
 
 Modificar el nombre del rol 'Database Admins' a 'Oracle Database Admins'
 ```
