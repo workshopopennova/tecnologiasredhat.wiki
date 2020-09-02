@@ -268,5 +268,5 @@ ID | NAME  | HOST LIMIT     | LIFECYCLE ENVIRONMENT | CONTENT VIEW
 <br> Una vez registrado y validado, proceder a des-registrarlo para registrarlo por una llave de activación.
 <br>
 <br>**2. Registrar el cliente asignado mediante procedimiento de llave de activación se deberá crear la llave de activación rhel8 como se muestra en la demostración**
-<br> Una vez creada la llave proceder a registrar el cliente asignado utilizando la llave de activación rhel8
+<br> Una vez creada la llave proceder a registrar el cliente asignado utilizando la llave de activación rhel8_X donde X es el numero de cliente del 1 al 6
 
