@@ -512,7 +512,7 @@ User role [Oracle Database Admins] deleted.
 <br>Login: **adminX** (Donde **X** es el numero de la estación asignada que va del **1 al 6**. Ejemplo: **admin1, admin2, admin3, etc**.)
 <br>Nombre: AdminX
 <br>Apellido: X
-<br>Correo: adminx@redhat.com
+<br>Correo: adminX@redhat.com
 <br>Password:redhat
 <br>INTERNAL
 <br> Habilitar al usuario como Administrador de Satellite.
