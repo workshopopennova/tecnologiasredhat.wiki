@@ -11,17 +11,11 @@
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>- Gestión de vistas
-</p>
-<p>
-<strong>Laboratorios:</strong>
-<br><strong>- Crear un nuevo entorno</strong>
-<br><strong>- Crear y publicar una vista en el entorno</strong>
+<br>- Gestión de reportes
 </p>
 
 <strong>Requisitos:</strong>
 <br><strong>- Satellite</strong>
-
 
 Una de las características interesantes de la versión Red Hat Satellite 6 es el nuevo motor de informes. El servidor satélite suele ser un punto focal del entorno de Red Hat de una organización, y el motor de informes permite a los usuarios de satélite crear informes que se pueden exportar. Estos informes pueden incluir detalles sobre los hosts del cliente Satellite, suscripciones, erratas aplicables, etc. El motor de informes utiliza el lenguaje Ruby (ERB) incorporado.
 
@@ -42,6 +36,25 @@ Satellite incluye diferentes informes como:
 Para generar un informe, vaya al menú Monitor y seleccione Plantillas de informes . En este punto, haga clic en el botón Generar a la derecha del informe que le gustaría generar. El informe solicitará la entrada del usuario para filtrar opcionalmente los resultados del informe. Deje el filtro en blanco para ver todos los resultados, o puede escribir un filtro para limitar los resultados del informe.
 
 El instructor demostrara la generación de informes con las plantillas que Red Hat entrega en la solución de Satellite.
+
+<h3><strong>Ejercicio propuesto</strong></h3>
+Clone el reporte que creo el instructor y genere el archivo html
+
+<h3><strong>Solución<strong></h3>
+
+# yum install httpd -y
+# systemctl enable httpd
+# systemctl start httpd
+# firewall-cmd --permanent --add-service=http
+# firewall-cmd --permanent --add-service=https
+# firewall-cmd --reload
+# cd /var/www/html/
+Cargar el archivo de reporte en su equipo asignado
+# ln -s Instructor-2020-09-01.html  index.html
+Validar la pagina por un navegador
+
+
+
 
 
 
