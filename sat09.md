@@ -43,10 +43,10 @@ Clone el reporte que creo el instructor y genere el archivo de reporte que pueda
 <h3><strong>Solución<strong></h3>
 
 Ubique el reporte del instructor y clonelo
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1001.png?raw=true"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat901.png?raw=true"></p>
 
 Genere su reporte personal mapeando su cliente asignado
-<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat1001.png?raw=true"></p>
+<p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat902.png?raw=true"></p>
 
 <br>Instale un servidor web en su equipo asignado
 <br>`# yum install httpd -y`
@@ -59,14 +59,6 @@ Genere su reporte personal mapeando su cliente asignado
 <br>Cargue el archivo de reporte en su equipo asignado
 <br>`# ln -s Instructor-2020-09-01.html  index.html`
 <br>Validar la pagina por un navegador
-
-
-
-
-
-
-
-
 
 
 
