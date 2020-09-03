@@ -99,7 +99,7 @@ Creamos el archivo spec con el siguiente contenido
 <br>`%setup -q`
 <br>`%build`
 <br>`%install`
-<br>`mkdir -p $RPM_BUILD_ROOT/usr/bin`
+<br>`mkdir -p $RPM_BUILD_ROOT/etc`
 <br>`install -m 0644 programa.conf $RPM_BUILD_ROOT/etc`
 <br>`%files`
 <br>`/etc/programa.conf`
