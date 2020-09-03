@@ -122,7 +122,7 @@ Ahora que tiene un RPM versioando, se puede crear repositorios custom en satelli
 
 <h3><br><strong>## Ejercicio propuesto 03</strong></h3>
 
-Cree una 3ra versión de su RPM pero este nueva versión tiene como dependencia a JAVA, su RPM custom debe invocar la instalacion de JAVA por si mismo
+Desinstale el java actual de su cliente con yum remove java luego, cree una 3ra versión de su RPM pero este nueva versión tiene como dependencia a JAVA, su RPM custom debe invocar la instalacion de JAVA por si mismo
 
 
 
