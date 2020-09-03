@@ -14,11 +14,11 @@
 
 
 
-| Nombre | Correo | Estación | IP |
-| --- | --- | --- | --- |
-|    Miguel Cadena |     | server01  | 192.168.0.151|
-|  Oscar Samudio   |     | server02  | 192.168.0.152|
-|  Bladimir Fernánndez   |     | server03  | 192.168.0.153|
-|   Jorge Jarpa  |     | server04  | 192.168.0.154|
-|   Malcolm Sandiford  |     | server05  | 192.168.0.155|
+| Nombre | Correo | Estación | IP | Client name | Client IP |
+| --- | --- | --- | --- | --- | --- |
+|    Miguel Cadena |     | server01  | 192.168.0.151| client01 | 192.168.0.181 |
+|  Oscar Samudio   |     | server02  | 192.168.0.152| client02 | 192.168.0.182 |
+|  Bladimir Fernánndez   |     | server03  | 192.168.0.153| client03 | 192.168.0.183 |
+|   Jorge Jarpa  |     | server04  | 192.168.0.154| client04 | 192.168.0.184 |
+|   Malcolm Sandiford  |     | server05  | 192.168.0.155| client05 | 192.168.0.185 |
 |     |     | server06  | 192.168.0.156|
