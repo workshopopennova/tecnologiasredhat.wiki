@@ -202,7 +202,7 @@ Es importante respaldar la configuración de un sistema, por buena practica esta
 
 <br>Tips de Linux
 <br>- el comando <strong>tar -czvf carpeta.tar.gz carpeta/</strong> permite crear el archivo comprimido
-<br>- el comando <strong>date '+%d%m%Y%H%M%S'</strong> entrega la fecha en formato DiaMesAño
+<br>- el comando <strong>date '+%d%m%Y%H%M%S'</strong> entrega la fecha en formato DiaMesAñoHoraMinutoSegundo
 
 
 
