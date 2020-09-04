@@ -169,7 +169,7 @@ El auditor de la empresa considera que el login via SSH con el usuario ROOT es i
 <br>- Habilite la política de seguridad que bloquea el acceso ssh para el usuario root, validelo con un intento de conexión con root
 <br>- Loguese con su usuario personal y realice el cambio a root con el comando <strong>su - root</strong>
 <br>- Modifique la política para que vuelva a permitir el acceso remoto ssh para root y certifique la politica para responder al informe de auditoria
-<br>- El instructor ya habilito la clase sshd_config para que pueda ejecutar la configuración, la opción de PermitRootLogin es un boolean</strong>
+<br>- El instructor ya habilito la clase sshd_config para que pueda modificar la configuracion del archivo /etc/ssh/sshd_config 
 
 
 
