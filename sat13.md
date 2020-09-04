@@ -1,4 +1,4 @@
-<h1>Gestión de Vistas</h1>
+<h1>Tareas de mantenimiento sobre la infraestructura de RH Satellite</h1>
 
 <p>
 <strong>Meta:</strong>
@@ -16,4 +16,4 @@
 <p>
 
 
-<h3>El instructore demostrara algunas tareas de mantenimiento como</h3>
+<h3>El instructor demostrara algunas tareas de mantenimiento como</h3>
