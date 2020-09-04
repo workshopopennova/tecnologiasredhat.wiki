@@ -22,7 +22,7 @@ IdM es una de las pocas soluciones de software de identidad, políticas y autori
 <br><strong>Administrar identidades y políticas con varios servidores Linux</strong>
 <br>Sin IdM: cada servidor se administra por separado. Todas las contraseñas se guardan en las máquinas locales. El administrador de TI administra a los usuarios en cada máquina, establece las políticas de autenticación y autorización por separado y mantiene las contraseñas locales.
 
-<br><strong>Inicio de sesión único empresarial<*strong>
+<br><strong>Inicio de sesión único empresarial</strong>
 <br>Sin IdM: los usuarios inician sesión en el sistema y se les solicita una contraseña cada vez que acceden a un servicio o aplicación. Estas contraseñas pueden ser diferentes y los usuarios deben recordar qué credencial usar para qué aplicación.
 
 <br><strong>Administrar un entorno mixto de Linux y Windows</strong>
