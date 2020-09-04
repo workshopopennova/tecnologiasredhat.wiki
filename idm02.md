@@ -17,6 +17,7 @@ IdM es una de las pocas soluciones de software de identidad, políticas y autori
 <br>- Unificación de grandes grupos de máquinas Linux
 <br>- Integración nativa con Active Directory
 
+
 <h3><strong>Beneficios de Red Hat IDM</strong></h3>
 <br><strong>Administrar identidades y políticas con varios servidores Linux</strong>
 <br>Sin IdM: cada servidor se administra por separado. Todas las contraseñas se guardan en las máquinas locales. El administrador de TI administra a los usuarios en cada máquina, establece las políticas de autenticación y autorización por separado y mantiene las contraseñas locales.
