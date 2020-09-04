@@ -159,6 +159,7 @@ Ahora validamos los servicios de chrony con
 Con lo aprendido sobre clases de puppet implemente un nuevo grupo llamado <strong>Nro de Alumno</strong>-Redes el cual implementara el perfil de afinamiento del sistema orientado a servicios de redes
 <br>- El paquete tuned ya viene implementado en los RHEL8
 <br>- El comando para listar los perfiles disponibles es <strong>tuned-adm list</strong> y el comando para validar el perfil actual es  <strong>tuned-adm active</strong>
+<br>- El instructor ya habilito la clase tuned para que pueda ejecutar la configuración</strong>
 
 <h3><strong>## Ejercicio propuesto 02</strong></h3>
 El auditor de la empresa considera que el login via SSH con el usuario ROOT es inseguro sugiere deshabilitar esa caracteristica en los servidores, utilizando lo aprendido realice las siguientes operaciones en secuencia:
@@ -168,6 +169,8 @@ El auditor de la empresa considera que el login via SSH con el usuario ROOT es i
 <br>- Habilite la política de seguridad que bloquea el acceso ssh para el usuario root, validelo con un intento de conexión con root
 <br>- Loguese con su usuario personal y realice el cambio a root con el comando <strong>su - root</strong>
 <br>- Modifique la política para que vuelva a permitir el acceso remoto ssh para root y certifique la politica para responder al informe de auditoria
+<br>- El instructor ya habilito la clase sshd_config para que pueda ejecutar la configuración, la opción de PermitRootLogin es un boolean</strong>
+
 
 
 <h3><br><strong>## Otras opciones para programación de tareas</strong></h3>
