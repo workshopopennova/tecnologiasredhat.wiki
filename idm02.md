@@ -9,13 +9,31 @@
 <br>- Conocer la solución Red Hat IDM
 </p>
 
-<h3><strong>## Red Hat Identity Management</strong></h3>
+<h3><strong>Red Hat Identity Management</strong></h3>
 Red Hat Identity Management (IdM) proporciona una forma centralizada y unificada de administrar almacenes de identidades, autenticación, políticas y políticas de autorización en un dominio basado en Linux. IdM reduce significativamente la sobrecarga administrativa de administrar diferentes servicios individualmente y usar diferentes herramientas en diferentes máquinas.
 
 IdM es una de las pocas soluciones de software de identidad, políticas y autorización centralizadas que admite:
 <br>- Funciones avanzadas de los entornos del sistema operativo Linux
 <br>- Unificación de grandes grupos de máquinas Linux
 <br>- Integración nativa con Active Directory
+
+<h3><strong>Beneficios de Red Hat IDM</strong></h3>
+<br><strong>Administrar identidades y políticas con varios servidores Linux</strong>
+<br>Sin IdM: cada servidor se administra por separado. Todas las contraseñas se guardan en las máquinas locales. El administrador de TI administra a los usuarios en cada máquina, establece las políticas de autenticación y autorización por separado y mantiene las contraseñas locales.
+
+<br><strong>Inicio de sesión único empresarial<*strong>
+<br>Sin IdM: los usuarios inician sesión en el sistema y se les solicita una contraseña cada vez que acceden a un servicio o aplicación. Estas contraseñas pueden ser diferentes y los usuarios deben recordar qué credencial usar para qué aplicación.
+
+<br><strong>Administrar un entorno mixto de Linux y Windows</strong>
+<br>Sin IdM: los sistemas Windows se administran en un bosque de Active Directory, pero los equipos de desarrollo, producción y otros tienen muchos sistemas Linux. Los sistemas Linux están excluidos del entorno de Active Directory.
+
+
+
+
+
+
+
+
 
 
 
