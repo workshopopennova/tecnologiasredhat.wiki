@@ -69,10 +69,10 @@ Desde la perspectiva de IdM, el dominio incluye los siguientes tipos de máquina
 <br>- Integración con otros servicios, como sudo
 <br>- Autorización de control de acceso basado en host (HBAC)
 <br>Con SSSD, los administradores de IdM pueden definir toda la configuración de identidad de forma centralizada en el servidor de IdM. El almacenamiento en caché permite que el sistema local continúe con las operaciones de autenticación normales si el servidor IdM deja de estar disponible o si el cliente se desconecta.
-
 <br><strong>certmonger</strong>
 <br>El certmongerservicio supervisa y renueva los certificados del cliente. Puede solicitar nuevos certificados para los servicios del sistema.
 <br>
+
 
 <h3><strong>Replicas IDM</strong></h3>
 <br>Las réplicas son esencialmente clones de servidores de administración de identidad existentes y comparten una configuración de núcleo idéntica. El proceso de instalación de la réplica, entonces, tiene dos partes principales: copiar la configuración requerida del servidor existente y luego instalar la réplica en base a esa información.
