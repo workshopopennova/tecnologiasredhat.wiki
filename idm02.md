@@ -164,4 +164,12 @@ De ser necesario, volver a configurar las reglas de firewall
 
 Una vez instalado el sistema debería realizar respaldos de la infraestructura, podría apoyarse en soluciones de respaldo sobre plataforma de virtualización o en los comandos `ipa-backup` e `ipa-restore`
 
+<h3><strong>Laboratorio</strong></h3>
+<br>- Instale su propio servidor IDM en su dominio asignado de forma interactiva
+<br>- Desinstale el servicio IDM para recuperar el sistema operativo
+<br>- Reinicie el sistema
+<br>- Instale el servidor IDM de forma automatizada con integración con el servidor DNS del salon(192.168.0.120) y los usuarios tenga el ID desde 70000 hasta 80000
+
+
+
 <p><br><a href="idm">volver</a></p>
