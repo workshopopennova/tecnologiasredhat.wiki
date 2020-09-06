@@ -95,6 +95,12 @@ Desde la perspectiva de IdM, el dominio incluye los siguientes tipos de máquina
 <br>- No tenga más de cuatro servidores por centro de datos.
 <br>- En lugar de utilizar un servidor o una réplica, las oficinas pequeñas pueden utilizar SSSD para almacenar en caché las credenciales y utilizar un servidor IdM externo como backend de datos.
 
+<h3><strong>Integración con Active Directory</strong></h3>
+<br>La sincronización es el proceso de copiar datos de usuario entre Active Directory y la administración de identidades.
+La sincronización se define en un acuerdo entre un servidor IdM y un controlador de dominio de Active Directory. El acuerdo de sincronización define toda la información necesaria para identificar las entradas de usuario que se pueden sincronizar (como el subárbol para sincronizar y las clases de objetos requeridas en las entradas de usuario), así como definir cómo se manejan los atributos de la cuenta. Los acuerdos de sincronización se crean con valores predeterminados que se pueden modificar para satisfacer las necesidades de un dominio específico. Cuando dos servidores están involucrados en la sincronización, se denominan pares.
+<br>La sincronización suele ser bidireccional. La información se envía y recibe entre el dominio de IdM y el dominio de Windows en un proceso que es muy similar a cómo los servidores de IdM y las réplicas comparten información entre sí. Es posible configurar la sincronización para sincronizar solo de una manera. Esa es la sincronización unidireccional.
+<br>Para evitar el riesgo de conflictos de datos, la sincronización se configura entre un servidor de administración de identidad y un controlador de dominio de Active Directory. El servidor de administración de identidades propaga los cambios de regreso al dominio IdM, mientras que el controlador de dominio propaga los cambios nuevamente al dominio de Windows.
+<br>Hay algunas características clave para la sincronización de IdM:
 
 <p><br><a href="idm">volver</a></p>
 
