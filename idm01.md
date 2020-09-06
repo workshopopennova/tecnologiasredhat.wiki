@@ -77,7 +77,12 @@ Desde la perspectiva de IdM, el dominio incluye los siguientes tipos de máquina
 <h3><strong>Replicas IDM</strong></h3>
 <br>Las réplicas son esencialmente clones de servidores de administración de identidad existentes y comparten una configuración de núcleo idéntica. El proceso de instalación de la réplica, entonces, tiene dos partes principales: copiar la configuración requerida del servidor existente y luego instalar la réplica en base a esa información.
 
+<br>En el dominio IdM, hay tres tipos de máquinas:
+<br>- Servidores, que administran todos los servicios utilizados por los miembros del dominio.
+<br>- Réplicas, que son esencialmente copias de servidores (y, una vez copiadas, son idénticas a los servidores)
+<br>- Los clientes, que pertenecen a los dominios Kerberos, reciben certificados y tickets emitidos por los servidores y utilizan otros servicios centralizados para la autenticación y autorización.
 
+<br>Una réplica es un clon de un servidor IdM específico. El servidor y la réplica comparten la misma información interna sobre usuarios, máquinas, certificados y políticas configuradas. Estos datos se copian del servidor a la réplica en un proceso llamado réplica . Las dos instancias de Directory Server utilizadas por un servidor IdM, la instancia de Directory Server utilizada por el servidor IdM como almacén de datos y la instancia de Directory Server utilizada por Dogtag Certificate System para almacenar información del certificado, se replican en las correspondientes instancias de Directory Server del consumidor utilizadas. por la réplica de IdM. Las diferentes instancias de Directory Server se reconocen entre sí mediante acuerdos de replicación.. Se crea un acuerdo de replicación inicial entre un servidor maestro y una réplica cuando se crea la réplica; Se pueden agregar acuerdos adicionales a otros servidores o réplicas usando el <strong>ipa-replica-managecomando</strong>.
 
 
 
