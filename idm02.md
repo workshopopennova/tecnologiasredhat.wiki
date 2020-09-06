@@ -28,7 +28,13 @@ IdM es una de las pocas soluciones de software de identidad, políticas y autori
 <br><strong>Administrar un entorno mixto de Linux y Windows</strong>
 <br>Sin IdM: los sistemas Windows se administran en un bosque de Active Directory, pero los equipos de desarrollo, producción y otros tienen muchos sistemas Linux. Los sistemas Linux están excluidos del entorno de Active Directory.
 
-
+<h3><strong>Dominio de gestión de identidades</strong></h3>
+<br>El dominio de administración de identidad (IdM) consta de un grupo de máquinas que comparten la misma configuración, políticas y almacenes de identidad. Las propiedades compartidas permiten que las máquinas dentro del dominio se conozcan entre sí y funcionen juntas.
+Desde la perspectiva de IdM, el dominio incluye los siguientes tipos de máquinas:
+<br>- Servidores IdM, que funcionan como controladores de dominio.
+<br>- Clientes de IdM, que están inscritos en los servidores.
+<br>Los servidores IdM también son clientes IdM inscritos con ellos mismos: las máquinas servidor proporcionan la misma funcionalidad que los clientes.
+<br>IdM admite máquinas Red Hat Enterprise Linux como servidores y clientes de IdM.
 
 
 
