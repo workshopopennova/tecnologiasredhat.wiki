@@ -84,6 +84,9 @@ Desde la perspectiva de IdM, el dominio incluye los siguientes tipos de máquina
 
 <br>Una réplica es un clon de un servidor IdM específico. El servidor y la réplica comparten la misma información interna sobre usuarios, máquinas, certificados y políticas configuradas. Estos datos se copian del servidor a la réplica en un proceso llamado réplica . Las dos instancias de Directory Server utilizadas por un servidor IdM, la instancia de Directory Server utilizada por el servidor IdM como almacén de datos y la instancia de Directory Server utilizada por Dogtag Certificate System para almacenar información del certificado, se replican en las correspondientes instancias de Directory Server del consumidor utilizadas. por la réplica de IdM. Las diferentes instancias de Directory Server se reconocen entre sí mediante acuerdos de replicación.. Se crea un acuerdo de replicación inicial entre un servidor maestro y una réplica cuando se crea la réplica; Se pueden agregar acuerdos adicionales a otros servidores o réplicas usando el <strong>ipa-replica-managecomando</strong>.
 
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm103.png?raw=true"></p>
+
+
 
 
 <p><br><a href="idm">volver</a></p>
