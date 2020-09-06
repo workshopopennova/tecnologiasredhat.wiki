@@ -102,6 +102,21 @@ La sincronización se define en un acuerdo entre un servidor IdM y un controlado
 <br>Para evitar el riesgo de conflictos de datos, la sincronización se configura entre un servidor de administración de identidad y un controlador de dominio de Active Directory. El servidor de administración de identidades propaga los cambios de regreso al dominio IdM, mientras que el controlador de dominio propaga los cambios nuevamente al dominio de Windows.
 <br>Hay algunas características clave para la sincronización de IdM:
 
+<br>- Una operación de sincronización se ejecuta cada cinco minutos.
+<br>- La sincronización solo se puede configurar con un dominio de Active Directory. No se admiten varios dominios.
+<br>- La sincronización solo se puede configurar con un controlador de dominio de Active Directory.
+<br>- Solo se sincroniza la información del usuario.
+<br>- Se pueden sincronizar tanto los atributos de usuario como las contraseñas.
+<br>- Si bien las modificaciones son bidireccionales (van tanto de Active Directory a IdM como de IdM a Active Directory), la creación o adición de cuentas es solo unidireccional, desde Active Directory hasta Identity Management. Las nuevas cuentas creadas en Active Directory se sincronizan con IdM automáticamente. Sin embargo, las cuentas de usuario creadas en IdM también deben crearse en Active Directory antes de sincronizarse.
+<br>- La información de bloqueo de la cuenta se sincroniza de forma predeterminada, por lo que una cuenta de usuario que está deshabilitada en un dominio está deshabilitada en el otro.
+<br>- Los cambios de sincronización de contraseña entran en vigor inmediatamente.
+
+<h3><strong>Directory Server</strong></h3>
+<br>Red Hat Directory Server se compone de varios componentes. El núcleo del directorio en sí es el servidor que implementa el protocolo LDAP. Red Hat Directory Server tiene una interfaz gráfica de usuario del lado del cliente en la parte superior del servidor LDAP que permite a los usuarios finales buscar y cambiar entradas en el directorio. Otros clientes LDAP, tanto programas de terceros como programas personalizados escritos con Mozilla LDAP SDK y OpenLDAP SDK, se pueden usar con Red Hat Directory Server o para integrar otras aplicaciones con Red Hat Directory Server.
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm106.png?raw=true"></p>
+
+
+
 <p><br><a href="idm">volver</a></p>
 
 
