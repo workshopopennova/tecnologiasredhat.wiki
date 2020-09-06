@@ -14,8 +14,8 @@ Workshop elaborado para el cliente ABC  <br>
 Manual de procedimientos del workshop de la solución Red Hat Identity Management versión X sobre plataforma Red Hat Enterprise Linux 8.2
 
 <h2>Tabla de contenidos</h2>
-<br><a href="idm02">- Introducción a Red Hat IDM</a>
-<br><a href="idm01">- Entendimiento y visualización del proceso de instalación</a>
+<br><a href="idm01">- Introducción a Red Hat IDM</a>
+<br><a href="idm02">- Entendimiento y visualización del proceso de instalación</a>
 <br>- Navegación por la UI de Red Hat IDM y conocimiento de sus componentes
 <br><a href="idm04">- Creación de usuarios y políticas de usuario</a>
 <br><a href="idm05">- Creación de registros en el DNS de IDM</a>
