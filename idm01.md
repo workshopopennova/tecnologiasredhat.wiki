@@ -86,7 +86,14 @@ Desde la perspectiva de IdM, el dominio incluye los siguientes tipos de máquina
 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm103.png?raw=true"></p>
 
+<br>Una de las topologías más resistentes es crear una configuración de celda para los servidores / réplicas, donde hay una pequeña cantidad de servidores en una celda que tienen acuerdos de replicación entre sí (una celda estrecha), y luego cada servidor tiene una replicación. acuerdo con otro servidor fuera de la celda, acoplando débilmente esa celda a todas las demás celdas del dominio general.
 
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm104.png?raw=true"></p>
+
+<br>Hay algunas recomendaciones sobre cómo lograr esto fácilmente:
+<br>- Tenga al menos un servidor IdM en cada oficina principal, centro de datos o localidad. Preferiblemente, tenga dos servidores IdM.
+<br>- No tenga más de cuatro servidores por centro de datos.
+<br>- En lugar de utilizar un servidor o una réplica, las oficinas pequeñas pueden utilizar SSSD para almacenar en caché las credenciales y utilizar un servidor IdM externo como backend de datos.
 
 
 <p><br><a href="idm">volver</a></p>
