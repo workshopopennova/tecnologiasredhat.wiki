@@ -36,6 +36,23 @@ Desde la perspectiva de IdM, el dominio incluye los siguientes tipos de máquina
 <br>Los servidores IdM también son clientes IdM inscritos con ellos mismos: las máquinas servidor proporcionan la misma funcionalidad que los clientes.
 <br>IdM admite máquinas Red Hat Enterprise Linux como servidores y clientes de IdM.
 
+<h3><strong>Servicios alojados en los servidores IDM</strong></h3>
+<br><strong>KDC de Kerberos</strong>
+<br>IdM utiliza el protocolo Kerberos para admitir el inicio de sesión único. Con Kerberos, el usuario solo necesita presentar el nombre de usuario y la contraseña correctos una vez. Luego, el usuario puede acceder a los servicios de IdM sin que el sistema vuelva a solicitar las credenciales.
+
+<br><strong>Servidor de directorio LDAP</strong>
+<br>IdM incluye una instancia de servidor de directorio LDAP interno donde almacena toda la información de IdM, como información relacionada con Kerberos, cuentas de usuario, entradas de host, servicios, políticas, DNS y otros.
+
+<br><strong>Autoridad certificadora</strong>
+<br>En la mayoría de las implementaciones, se instala una autoridad de certificación (CA) integrada con el servidor IdM. También puede instalar el servidor sin la CA integrada si crea y proporciona todos los certificados necesarios de forma independiente.
+
+<br><strong>Sistema de nombres de dominio (DNS)</strong>
+<br>IdM utiliza DNS para el descubrimiento dinámico de servicios. La utilidad de instalación del cliente IdM puede utilizar información de DNS para configurar automáticamente la máquina cliente. Una vez que el cliente está inscrito en el dominio de IdM, utiliza DNS para ubicar los servidores y servicios de IdM dentro del dominio.
+
+<br><strong>Protocolo de tiempo de red</strong>
+<br>Muchos servicios requieren que los servidores y los clientes tengan la misma hora del sistema, dentro de una cierta variación. Por ejemplo, los tickets de Kerberos utilizan marcas de tiempo para determinar su validez y evitar ataques de reproducción. Si los tiempos entre el servidor y el cliente se desvían fuera del rango permitido, los tickets de Kerberos se invalidan.
+<br>De forma predeterminada, IdM utiliza el Protocolo de hora de red (NTP) para sincronizar relojes en una red. Con NTP, un servidor central actúa como un reloj autorizado y los clientes sincronizan sus horas para que coincidan con el reloj del servidor. El servidor IdM se configura como servidor NTP para el dominio IdM durante el proceso de instalación del servidor.
+
 
 
 
