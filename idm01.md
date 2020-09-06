@@ -56,9 +56,22 @@ Desde la perspectiva de IdM, el dominio incluye los siguientes tipos de máquina
 <br>Muchos servicios requieren que los servidores y los clientes tengan la misma hora del sistema, dentro de una cierta variación. Por ejemplo, los tickets de Kerberos utilizan marcas de tiempo para determinar su validez y evitar ataques de reproducción. Si los tiempos entre el servidor y el cliente se desvían fuera del rango permitido, los tickets de Kerberos se invalidan.
 <br>De forma predeterminada, IdM utiliza el Protocolo de hora de red (NTP) para sincronizar relojes en una red. Con NTP, un servidor central actúa como un reloj autorizado y los clientes sincronizan sus horas para que coincidan con el reloj del servidor. El servidor IdM se configura como servidor NTP para el dominio IdM durante el proceso de instalación del servidor.
 
+<h3><strong>Clientes IDM</strong></h3>
+<br>Los clientes IdM son máquinas configuradas para operar dentro del dominio IdM. Interactúan con los servidores IdM para acceder a los recursos del dominio. Por ejemplo, pertenecen a los dominios Kerberos configurados en los servidores, reciben certificados y tickets emitidos por los servidores y utilizan otros servicios centralizados para la autenticación y autorización.
+<br>Un cliente de IdM no requiere software de cliente dedicado para interactuar como parte del dominio. Solo requiere la configuración adecuada del sistema de ciertos servicios y bibliotecas, como Kerberos o DNS. Esta configuración indica a la máquina cliente que utilice los servicios de IdM.
 
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm102.png?raw=true"></p>
 
+<br><strong>Daemon de servicios de seguridad del sistema</strong>
+<br>System Security Services Daemon (SSSD) es una aplicación del lado del cliente para almacenar en caché las credenciales. Se recomienda usar SSSD en máquinas cliente porque simplifica la configuración requerida del cliente. SSSD también proporciona funciones adicionales, por ejemplo:
+<br>- Autenticación de cliente sin conexión, garantizada mediante el almacenamiento en caché de las credenciales de las tiendas centralizadas de identidad y autenticación local
+<br>- Consistencia mejorada del proceso de autenticación, porque no es necesario mantener una cuenta central y una cuenta de usuario local para la autenticación fuera de línea
+<br>- Integración con otros servicios, como sudo
+<br>- Autorización de control de acceso basado en host (HBAC)
+<br>Con SSSD, los administradores de IdM pueden definir toda la configuración de identidad de forma centralizada en el servidor de IdM. El almacenamiento en caché permite que el sistema local continúe con las operaciones de autenticación normales si el servidor IdM deja de estar disponible o si el cliente se desconecta.
 
+<br><strong>certmonger</strong>
+<br>El certmongerservicio supervisa y renueva los certificados del cliente. Puede solicitar nuevos certificados para los servicios del sistema.
 
 
 
