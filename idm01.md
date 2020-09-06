@@ -74,6 +74,9 @@ Desde la perspectiva de IdM, el dominio incluye los siguientes tipos de máquina
 <br>El certmongerservicio supervisa y renueva los certificados del cliente. Puede solicitar nuevos certificados para los servicios del sistema.
 
 
+<h3><strong>Replicas IDM</strong></h3>
+<br>Las réplicas son esencialmente clones de servidores de administración de identidad existentes y comparten una configuración de núcleo idéntica. El proceso de instalación de la réplica, entonces, tiene dos partes principales: copiar la configuración requerida del servidor existente y luego instalar la réplica en base a esa información.
+
 
 
 
