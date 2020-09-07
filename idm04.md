@@ -62,7 +62,7 @@ Otra opción de creación es la contraseña aleatoria con el comando
 
 `# ipa user-add jamie.zamudio --first=Jaime --last=Zamudio --random`
 
-<br><strong>Reto: con lo aprendido en esta sección y sus conocimientos de sistemas Linux, intente crear los siguientes usuarios en un procedimiento automatizado</strong>
+<br><strong>Laboratorio: con lo aprendido en esta sección y sus conocimientos de sistemas Linux, intente crear los siguientes usuarios en un procedimiento automatizado</strong>
 <br>Juan,Perez
 <br>Pedro,Rodriguez
 <br>Maria,Gomez
@@ -83,6 +83,19 @@ Otra opción de creación es la contraseña aleatoria con el comando
 <br>Pedro,Benitez
 <br>Rosa,Acosta
 <br>
+
+Tips de Linux: puede utilizar la siguiente estructura de Linux como apoyo
+<br>`# echo "Andy,Reyes" >> users.txt`
+<br>`# vi script.sh`
+<br>`for A in $(cat users.txt)`
+<br>`do`
+<br>`echo $A`
+<br>`done`
+<br>`# sh script.sh`
+
+
+
+
 
 <h3><br><strong>## Creación de un grupo de usuarios vía GUI</strong></h3>
 
