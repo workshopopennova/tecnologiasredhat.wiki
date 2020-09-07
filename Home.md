@@ -16,9 +16,9 @@
 
 | Nombre | Correo | Estación | IP | Client name | Client IP |
 | --- | --- | --- | --- | --- | --- |
-|    Miguel Cadena |     | server01  | 192.168.0.151| client01 | 192.168.0.181 |
-|  Oscar Samudio   |     | server02  | 192.168.0.152| client02 | 192.168.0.182 |
-|  Bladimir Fernánndez   |     | server03  | 192.168.0.153| client03 | 192.168.0.183 |
-|   Jorge Jarpa  |     | server04  | 192.168.0.154| client04 | 192.168.0.184 |
-|   Malcolm Sandiford  |     | server05  | 192.168.0.155| client05 | 192.168.0.185 |
-|     |     | server06  | 192.168.0.156|
+|    Miguel Cadena |     | idm.domain01.net  | 192.168.0.171| client | 192.168.0.181 |
+|  Oscar Samudio   |     | idm.domain02.net  | 192.168.0.172| client | 192.168.0.182 |
+|  Bladimir Fernánndez   |     | idm.domain03.net  | 192.168.0.173| client | 192.168.0.183 |
+|   Jorge Jarpa  |     | idm.domain04.net  | 192.168.0.174| client | 192.168.0.184 |
+|   Malcolm Sandiford  |     | idm.domain05.net  | 192.168.0.175| client | 192.168.0.185 |
+|     |     | idm.domain06.net  | 192.168.0.176|
