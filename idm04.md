@@ -134,7 +134,14 @@ Para remover uno o mas usuarios al grupo usamos
 `# ipa group-remove-member redes --users=luis.fernandez --users=pedro.benitez`
 
 <h3>Laboratorio</h3>
-<br>Cree 3 grupos 1 grupo de
+<br>Cree 3 grupos de usuarios bajo las siguientes condiciones:
+<br>- Grupo: Todos, Integrantes: Todos los usuarios del laboratorio 01
+<br>- Grupo: Alpha, Integrantes: Todos los usuarios del laboratorio 01 cuyo nombre se encuentre en el rando de letras entre A y L
+<br>- Grupo: Beta, Integrantes: Todos los usuarios del laboratorio 01 cuyo nombre se encuentre en el rando de letras entre M y Z
+
+Tips de Linux: Apoyese en la directirva GREP para filtrar usuarios, `grep  '^[A-L]'`
+
+
 
 
 <h3><br><strong>## Gestión por Rest APIs</strong></h3>
