@@ -62,7 +62,8 @@ Otra opción de creación es la contraseña aleatoria con el comando
 
 `# ipa user-add jamie.zamudio --first=Jaime --last=Zamudio --random`
 
-<h4>Laboratorio</h4>
+<h3>Laboratorio</h3>
+
 <br>Con lo aprendido en esta sección y sus conocimientos de sistemas Linux, intente crear los siguientes usuarios en un procedimiento automatizado
 <br>Juan,Perez
 <br>Pedro,Rodriguez
@@ -90,7 +91,7 @@ Tips de Linux: puede utilizar la siguiente estructura de Linux como apoyo
 <br>`# vi script.sh`
 <br>`for A in $(cat users.txt)`
 <br>`do`
-<br>`echo $A`
+<br>`echo $A | awk -F "," '{print $1," ",$2}'`
 <br>`done`
 <br>`# sh script.sh`
 
@@ -131,6 +132,10 @@ Para agregar uno o mas usuarios al grupo usamos
 Para remover uno o mas usuarios al grupo usamos
 
 `# ipa group-remove-member redes --users=luis.fernandez --users=pedro.benitez`
+
+<h3>Laboratorio</h3>
+<br>Cree 3 grupos 1 grupo de
+
 
 <h3><br><strong>## Gestión por Rest APIs</strong></h3>
 
