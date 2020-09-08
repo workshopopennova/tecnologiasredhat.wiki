@@ -65,7 +65,7 @@ Ahora creamos otra política asociada a un nuevo grupo, pero con una mejor prior
 `# ipa pwpolicy-show --user=andy.reyes`
 
 <h3><br><strong>Laboratorio</strong></h3>
-<br>Cree la nueva política de contraseñas asociada al grupo operadores y registre su usuario personal al grupo operadores
+<br>Cree la nueva política de contraseñas asociada al grupo operadores y registre su usuario personal al grupo operadores, valide la politica aplicada
 <br>-
 
 <h3><strong>## Establecer HBCA</strong></h3>
