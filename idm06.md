@@ -16,8 +16,6 @@
 <strong>Laboratorios:</strong>
 <br><strong>- Crear reglas sudo</strong>
 <br><strong>- Crear grupos de reglas sudo</strong>
-<br><strong>- Configurar registros especiales</strong>
-<br><strong>- Configurar zonas DNS</strong>
 </p>
 
 <strong>Requisitos:</strong>
@@ -54,7 +52,10 @@ Ahora volvemos a intentar el cambio de usuario y grupo
 <br>`# chown named a`
 <br>`# chgrp named b`
 
-Esto resuelve el problema de permisos en el sistema, sin embargo es un proceso que deberia realizarse en cada uno de los sistemas operativos de la empresa, en este aspecto IDM permite crear una base de datos centralizada de permisos el cual se replicara en cada uno de los sistema registrados.
+<h3><br><strong>Laboratorio</strong></h3>
+Replique el ejercicio del instructor pero con un usuario propio
+
+Esto resuelve el problema de permisos en el sistema, sin embargo es un proceso que debería realizarse en cada uno de los sistemas operativos de la empresa, en este aspecto IDM permite crear una base de datos centralizada de permisos el cual se replicara en cada uno de los sistema registrados.
 El primer paso es crear los comandos SUDO en la plataforma de IDM con el inicio de sesion
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm501.png?raw=true"></p>
 
