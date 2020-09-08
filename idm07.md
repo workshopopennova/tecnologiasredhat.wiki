@@ -79,8 +79,8 @@ Una vez instalado los paquetes necesarios para el servidor Red Hat IDM procedemo
 
 `# dig +short idm.domain01.net`
 
-A diferencia del servidor IDM el cliente debe integrarse por DNS completamente, por eso debemos cambiar la configuración del adaptador de red de la siguiente manera
-<br>`# vi /etc/sysconfig/network-scripts/ifcfg-ens*`
+A diferencia del servidor IDM el cliente debe integrarse por DNS completamente, por eso debemos validar la configuración del adaptador de red de la siguiente manera
+<br>`# cat /etc/sysconfig/network-scripts/ifcfg-ens*`
 <br>`DNS1=<IP del IDM Server>`
 
 Ahora ya podemos configurar el cliente IDM
