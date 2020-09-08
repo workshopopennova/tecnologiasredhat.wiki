@@ -59,6 +59,10 @@ Es una buena practica actualizar la informacion de forma programada
 <br>`# vi /etc/cron.d/aide`
 <br>`00 00 * * * root /usr/sbin/aide --update`
 
+<h3><strong>Laboratorio</strong></h3>
+<br>Implemente el servicio de AIDE usando como procedimiento el ejemplo del instructor
+
+
 <h3><strong>## Configurar AUDIT</strong></h3>
 
 El servicio de auditoria de linux (audit) permite vigilar el acceso a ciertos ficheros y directorios sobre los que deseamos tener control.
