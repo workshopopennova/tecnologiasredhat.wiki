@@ -64,6 +64,10 @@ Creamos la política y la aplicamos al grupo operadores, luego volvemos a verifi
 Ahora creamos otra política asociada a un nuevo grupo, pero con una mejor prioridad, incluimos a ese usuario en el grupo y volvemos a ejecutar el comando
 `# ipa pwpolicy-show --user=andy.reyes`
 
+<h3><br><strong>Laboratorio</strong></h3>
+<br>Cree la nueva política de contraseñas asociada al grupo operadores y registre su usuario personal al grupo operadores
+<br>-
+
 <h3><strong>## Establecer HBCA</strong></h3>
 
 IDM permite gestionar acceso a servicios dentro de un equipo registrado, sin embargo por default todos los usuarios tienen acceso a todos los hosts, para ello vamos a desactivar el acceso deshabilitando las HBCA default
