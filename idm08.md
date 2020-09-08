@@ -101,13 +101,13 @@ Finalmente agregamos los servicios permitidos, por ahora agreguemos todos los qu
 
 Ahora intentemos volver a iniciar un terminal al cliente IDM
 
-<h3><br><strong>Laboratorio</strong></h3>
-<br>Cree una regla de acceso que permita a su usuario personal ingresar a su cliente IDM
+<h3><strong>Laboratorio</strong></h3>
+<br>Cree una regla de acceso que permita a su usuario personal ingresar a su cliente IDM, valide su correcto uso
 <br>-
 
-<h3><br><strong>Laboratorio</strong></h3>
-Con lo aprendido en el primer workshop instale un servicio Linux que implique autenticación, cree una política que acepte el servicio, luego intente retirar el servicio especifico de la política, usted cuenta con 2 sistemas (server y client) para validar el servicio, evalué resultados</strong>
-
+<h3><strong>Laboratorio</strong></h3>
+<br>Con lo aprendido en el primer workshop instale un servicio Linux que implique autenticación, desactive la regla anterior de acceso al idm client y cree una política que acepte el servicio vsftpd
+<br>-
 
 
 <p><br><a href="idm">volver</a></p>
