@@ -42,6 +42,10 @@ Con el botón AGREGAR, ingresamos un nuevo registro de forwarder para la resoluc
 Finalizamos la configuración con el botón GUARDAR
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm505.png?raw=true"></p>
 
+<h3><br><strong>Laboratorio</strong></h3>
+Cree un forwarder de DNS al servidor 4.2.2.1
+
+
 <h3><br><strong>## Creación de registros DNS</strong></h3>
 Para crear registros nuevos en la zona DNS que se implemento durante el proceso de instalación ingresamos a la sección de Servicios de Red y Zonas DNS
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm506.png?raw=true"></p>
