@@ -93,6 +93,11 @@ Ahora ya podemos configurar el cliente IDM
 
 El cliente IDM ya se encuentra instalado y configurado, ahora se podrán realizar las validaciones de las políticas de acceso definidas en el capitulo anterior
 
+<h3><br><strong>Laboratorio</strong></h3>
+<br>Instale y configure el cliente IDM en su cliente asignado
+<br>-
+<br>-
+
 <h3><br><strong>## Validación de la regla SUDO</strong></h3>
 
 Durante la creación de la regla SUDO respondimos a la sección de QUIEN y QUE pueden ejecutar la política, ahora podemos responder a la pregunta DONDE, para ellos modificamos la regla en la siguiente sección
