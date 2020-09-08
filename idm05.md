@@ -152,8 +152,7 @@ Podemos ejecutar el mismo procedimiento con la linea de comandos
 <br>`# ipa dnszone-add opennovalabs.net`
 <br>`# ipa dnszone-add 1.16.172.in-addr.arpa.`
 <br>`# ipa dnsrecord-add opennovalabs.net client --a-rec 172.16.1.181`
-<br>`# ipa dnsrecord-add 1.16.172.in-addr.arpa. 181 --ptr-rec`
-<br>`# client.opennovalabs.net.`
+<br>`# ipa dnsrecord-add 1.16.172.in-addr.arpa. 181 --ptr-rec client.opennovalabs.net.`
 <br>`# dig +short client.opennovalabs.net`
 
 
