@@ -45,14 +45,14 @@ En caso de no contar con una suscripción activa, se puede utilizar un repositor
 [BaseOS]
 name=BaseOS
 enabled=1
-baseurl=<ruta de la ISO montada>/BaseOS
+baseurl=ftp://192.168.0.120/rhel8/BaseOS
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ###
 [AppStream]
 name=AppStream
 enabled=1
-baseurl=<ruta de la ISO montada>/AppStream
+baseurl=ftp://192.168.0.120/rhel8/AppStream
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ###
