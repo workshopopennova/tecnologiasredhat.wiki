@@ -70,8 +70,8 @@ Este procedimiento puede realizarse tambien con la linea de comandos:
 <br>`# dig +short client.domain01.net`
 <br>`# nslookup client.domain01.net`
 
-<h3><br><strong>Laboratorio</strong></h3>
-<strong>Con lo aprendido cree un registro DNS `mail` que redireccione a la IP `192.168.0.120`</strong>
+<h3><strong>Laboratorio</strong></h3>
+<br><strong>Con lo aprendido cree un registro DNS `mail` que redireccione a la IP `192.168.0.120`</strong>
 
 <h3><br><strong>## Configurar registros especiales</strong></h3>
 
