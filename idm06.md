@@ -54,6 +54,8 @@ Ahora volvemos a intentar el cambio de usuario y grupo
 
 <h3><br><strong>Laboratorio</strong></h3>
 Replique el ejercicio del instructor pero con un usuario propio
+<br>-
+<br>-
 
 Esto resuelve el problema de permisos en el sistema, sin embargo es un proceso que debería realizarse en cada uno de los sistemas operativos de la empresa, en este aspecto IDM permite crear una base de datos centralizada de permisos el cual se replicara en cada uno de los sistema registrados.
 El primer paso es crear los comandos SUDO en la plataforma de IDM con el inicio de sesion
