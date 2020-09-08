@@ -101,9 +101,14 @@ Finalmente agregamos los servicios permitidos, por ahora agreguemos todos los qu
 
 Ahora intentemos volver a iniciar un terminal al cliente IDM
 
-<strong>RETO 01: Intente abrir un terminal con su usuario ahora en el IDM Server, en caso de no tener acceso cree una nueva HBCA que sea solo para el acceso al IDM Server</strong>
+<h3><br><strong>Laboratorio</strong></h3>
+<br>Cree una regla de acceso que permita a su usuario personal ingresar a su cliente IDM
+<br>-
 
-<strong>RETO 02: Con lo aprendido en el primer workshop instale un servicio Linux que implique autenticación, cree una política que acepte el servicio, luego intente retirar el servicio especifico de la política, usted cuenta con 2 sistemas (server y client) para validar el servicio, evalué resultados</strong>
+<h3><br><strong>Laboratorio</strong></h3>
+Con lo aprendido en el primer workshop instale un servicio Linux que implique autenticación, cree una política que acepte el servicio, luego intente retirar el servicio especifico de la política, usted cuenta con 2 sistemas (server y client) para validar el servicio, evalué resultados</strong>
+
+
 
 <p><br><a href="idm">volver</a></p>
 
