@@ -108,13 +108,28 @@ Buscamos nuestro cliente recién registrado y lo desplazamos de la izquierda a l
 
 Aceptamos los cambios en la regla<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm603.png?raw=true"></p>
 
-Con la regla terminada podemos ingresar a un terminal y validar el acceso desde el servidor `client`
+
+<h3><br><strong>Laboratorio</strong></h3>
+<br>Modifique su regla de acceso del capitulo anterior para que sea ejecutable desde su cliente
+<br>-
+
+<h3><br><strong>Laboratorio</strong></h3>
+<br>Valide la constraseña de su usuario personal con el siguiente procedimiento
+<br>- Inicie sesion via ssh con su usuario personal del idm en el servidor idm
+<br>- Ingrese la contraseña actual
+<br>- De ser necesario actualice la constraseña
+<br>-
+
+<h3><br><strong>Laboratorio</strong></h3>
+<br>Con la regla terminada podemos ingresar a un terminal y validar el acceso desde el servidor `client`
 <br>`# su - andy.reyes`
 <br>`$ cd /tmp`
 <br>`$ touch file`
 <br>`$ sudo chown root file`
 <br>`$ sudo chgrp root file`
 <br>`$ ll file`
+
+
 
 <h3><br><strong>## Gestión de equipos</strong></h3>
 
