@@ -158,8 +158,7 @@ Podemos ejecutar el mismo procedimiento con la linea de comandos
 
 
 <h3><strong>Laboratorio</strong></h3>
-<br>Usando lo aprendido cree un dominio minombre.net del rango de IPs 192.168.100 con registros
-<strong>RETO: Usando lo aprendido cree un dominio `minombre.net` con registros reservados para 100 servidores, intente automatizar el proceso</strong>
+<br>Usando lo aprendido cree un dominio minombre.net del rango de IPs 192.168.100.0/24, recuerde crear la zona de resolución directa y reversa
 
 <p><br><a href="idm">volver</a></p>
 
