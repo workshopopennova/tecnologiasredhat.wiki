@@ -119,6 +119,7 @@ Ahora intentemos volver a iniciar un terminal al cliente IDM
 <br>Obtengo el ID de mi isuario
 <br># id andy.reyes
 <br># mkdir /home/andy.reyes
+<br>Cambie el permiso de usuario y grupo con el ID identificado
 <br># chown 70011.70011 /home/andy.reyes
 <br>
 <br>En el server
