@@ -49,8 +49,8 @@ En ambos casos no podremos realizar las operaciones porque los comandos `chown` 
 
 Ahora volvemos a intentar el cambio de usuario y grupo
 <br>`# su - andy`
-<br>`# chown named a`
-<br>`# chgrp named b`
+<br>`# sudo chown named a`
+<br>`# sudo chgrp named b`
 
 <h3><br><strong>Laboratorio</strong></h3>
 Replique el ejercicio del instructor pero con un usuario propio
