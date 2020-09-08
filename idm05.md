@@ -157,6 +157,8 @@ Podemos ejecutar el mismo procedimiento con la linea de comandos
 <br>`# dig +short client.opennovalabs.net`
 
 
+<h3><strong>Laboratorio</strong></h3>
+<br>Usando lo aprendido cree un dominio minombre.net del rango de IPs 192.168.100 con registros
 <strong>RETO: Usando lo aprendido cree un dominio `minombre.net` con registros reservados para 100 servidores, intente automatizar el proceso</strong>
 
 <p><br><a href="idm">volver</a></p>
