@@ -89,6 +89,11 @@ Podemos realizar el mismo procedimiento para carpetas
 <br>`# touch /folder01/file01`
 <br>`# ausearch -k folder01_changes`
 
+
+<h3><strong>Laboratorio</strong></h3>
+<br>Implemente el servicio de auditoria de un archivo y de una carpeta usando como procedimiento el ejemplo del instructor
+
+
 <h3><strong>## Configurar syslog</strong></h3>
 
 Por default los logs de los sistemas RHEL se depuran en la 4ta semana, sin embargo si el administrador desea cambiar esta configuración puede modificar el archivo `/etc/logrotate.conf` y reiniciar el servicio
