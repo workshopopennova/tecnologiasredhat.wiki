@@ -130,7 +130,7 @@ Ahora en el client IDM configure el servicio rsyslog para que apunte a su propio
 Validemos el archivo `/var/log/messages` del servidor IDM y debe incluir también los eventos del cliente IDM
 
 <h3><strong>Laboratorio</strong></h3>
-<br>Implemente el syslog server en su estación IDM Server y el cliente syslog en su estación IDM Cliente
+<br>Implemente el syslog server en su estación IDM Server y el cliente syslog en su estación IDM Cliente, genere acciones que genere errores o denegacion de permisos para auditarlos
 <p><br><a href="idm">volver</a></p>
 
 
