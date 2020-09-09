@@ -23,4 +23,4 @@ Manual de procedimientos del workshop de la solución Red Hat Identity Managemen
 <br><a href="idm07">- Registrar una maquina cliente al IDM y valida su funcionamiento</a>
 <br><a href="idm08">- Lineamientos de aseguramiento</a>
 <br><a href="idm09">- Gestión de auditoria</a>
-<br>- Tareas de mantenimiento sobre la infraestructura de Red Hat IDM
+<br><a href="idm10">- Tareas de mantenimiento sobre la infraestructura de Red Hat IDM</a>
