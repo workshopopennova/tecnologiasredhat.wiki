@@ -123,7 +123,7 @@ Reinicie el servicio
 
 Ahora en el client IDM configure el servicio rsyslog para que apunte a su propio servidor syslog
 <br>`# vi /etc/rsyslog.conf`
-<br>`*.* @192.168.0.1171:514`
+<br>`*.* @192.168.0.171:514`
 <br>`# systemctl restart rsyslog`
 <br>`# logger prueba`
 
