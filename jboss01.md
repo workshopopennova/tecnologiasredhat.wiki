@@ -93,15 +93,46 @@ Regresar al terminal donde se ejecutó el inicio de la instancia y cancelarla co
 <h3><strong>Laboratorio 01</strong></h3>
 Con lo aprendido en clase, despliegue, inicie, valide y detenga una instancia de JBoss EAP 6.4
 
+Con la instancia de JBoss 6.4 cancelada, intente instalar una instancia de JBoss 7.4 en el mismo servidor
 
+Descargar en /tmp el instalador de Jboss 7.4 en formato .jar
+```
+# cd /tmp
+# wget ftp://192.168.10.120/jboss/jboss-eap-7.4.0-installer.jar
+```
 
+Ejecutamos la instalación con parámetros default con excepción del password de admin por Passw0rd$
+```
+# java -jar jboss-eap-7.4.0-installer.jar
+```
 
+Es probable que la instalación no inicie por errores en la JVM, la documentación en https://access.redhat.com/articles/2026253 indica que la versión de EAP 7.4 requiere el JDK 1.8, procedemos a instalarlo
+```
+# java -version
+# sudo sudo yum install java-1.8.0-openjdk.x86_64
+# sudo /usr/sbin/alternatives --config java
+# java -version
+```
 
+Ejecutar la instalacion con parametros default con excepcion del password de admin por Passw0rd$
+```
+# java -jar jboss-eap-7.4.0-installer.jar
+```
 
+Para iniciar la instancia de JBoss 7.4 ejecutamos en un terminal
+```
+# /opt/jboss-eap/EAP-7.4.0/bin/standalone.sh
+```
 
+Ingresar al navegador http://localhost:8080
+Ingresar al navegador http://localhost:9990
 
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm106.png?raw=true"></p>
+Ingresar a la seccion RUNTINE > Desktop > status y validar el JVM
 
+Regresar al terminal donde se ejecutó el inicio de la instancia y cancelarla con CTRL+C
+
+<h3><strong>Laboratorio 02</strong></h3>
+Con lo aprendido en clase, despliegue, inicie, valide y detenga una instancia de JBoss EAP 7.4
 
 
 <p><br><a href="idm">volver</a></p>
