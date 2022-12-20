@@ -24,7 +24,8 @@ Para instalar la primera instancia de JBoss usaremos el instalador dentro de un 
 
 Tambien validaremos la disponibilidad de la JVM con el comando
 ```
-# whoami
+# cd /tmp
+# wget ftp://192.168.10.120/jboss/<archivo>
 ```
 
 Tambien validaremos la disponibilidad de la JVM con el comando
