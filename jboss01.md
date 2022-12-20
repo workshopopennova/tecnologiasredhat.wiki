@@ -90,6 +90,8 @@ En la pestaña RUNTINE, buscar la sección JVM
 
 Regresar al terminal donde se ejecutó el inicio de la instancia y cancelarla con CTRL+C
 
+<h3><strong>Laboratorio 01</strong></h3>
+Con lo aprendido en clase, despliegue, inicie, valide y detenga una instancia de JBoss EAP 6.4
 
 
 
