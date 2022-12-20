@@ -1,4 +1,4 @@
-<h1>Introducción a Red Hat IDM</h1>
+<h1>Dia 01: Introducción a Red Hat JBoss</h1>
 
 <p>
 <strong>Meta:</strong>
