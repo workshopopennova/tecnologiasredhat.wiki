@@ -48,6 +48,49 @@ Por documentacion de JBoss en https://access.redhat.com/articles/111663 la insta
 # java -version
 ```
 
+En caso de contar con mas de una version de java, seleccionar la version default a 1.7 con el comando
+```
+# sudo /usr/sbin/alternatives --config java
+```
+
+Descargamos el instalador de jboss 6.4 en formato .jar
+```
+# cd /tmp
+# wget ftp://192.168.10.120/jboss/jboss-eap-6.4.0-installer.jar
+```
+
+Ejecutamos la instalación con parámetros default con excepción del password de admin por Passw0rd$
+```
+# java -jar jboss-eap-6.4.0-installer.jar
+```
+
+En un terminal iniciar el servicio con el script
+```
+# /opt/jboss-eap/EAP-6.4.0/bin/standalone.sh
+```
+Mientras el terminal este abierto, la instancia estará activa
+
+En otro terminal validar los procesos java en LISTEN y los puertos que abren
+```
+netstat -antup | grep LISTEN
+```
+
+Abrir los puertos 9990 9999 y 8080
+```
+# sudo firewall-cmd --permanent --add-port=9990/tcp
+# sudo firewall-cmd --permanent --add-port=9999/tcp
+# sudo firewall-cmd --permanent --add-port=8080/tcp
+# sudo firewall-cmd --reload
+```
+
+Abrir el navegador web e ingresar a la url http://localhost:8080
+
+Abrir el navegador web e ingresar a la consola con el usuario admin a http://localhost:9990 
+En la pestaña RUNTINE, buscar la sección JVM
+
+Regresar al terminal donde se ejecutó el inicio de la instancia y cancelarla con CTRL+C
+
+
 
 
 
