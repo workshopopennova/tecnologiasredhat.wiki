@@ -18,11 +18,37 @@ Teoria de Jboss EAP
 <h3><strong>Instalacion basica de instancias de JBoss EAP</strong></h3>
 <p>JBoss EAP se puede ejecutar en varios modos, pero el modo de servidor independiente (standalone) es solo eso: una única instancia de JBoss que se puede usar para implementar y administrar aplicaciones Java a través de la consola proporcionada o la CLI o GUI. En su mayor parte, JBoss EAP puede ejecutarse correctamente desde el primer momento, pero podemos configurar aún más el acceso modificando cualquiera de los archivos de configuración del servidor independiente proporcionados.</p>
 
-Para instalar la primer instancia de JBoss usaremos el instalador dentro del recurso ftp://192.168.10.120/jboss, para descargar desde el terminal de Linux cualquier archivo usamos el comando de ´preferencia desde la carpeta /tmp:
+Para instalar la primera instancia de JBoss usaremos el instalador dentro del recurso ftp://192.168.10.120/jboss, para descargar desde el terminal de Linux cualquier archivo usamos el comando de ´preferencia desde la carpeta /tmp:
 ```
 # cd /tmp
 # wget ftp://192.168.10.120/jboss/<archivo>
 ```
+
+Como requisito de instalacion debemos validar que estemos logueados como jboss-eap
+```
+# whoami
+```
+
+Tambien validaremos la disponibilidad de la JVM con el comando
+```
+# java -version
+```
+
+En caso no contar con la JVM, debemos instalarla con los comandos
+```
+# java -version
+# sudo yum search jdk
+# sudo yum install <paquete>
+# java -version
+```
+
+Por documentacion de JBoss en https://access.redhat.com/articles/111663 la instancia en version 6.4 utiliza jdk version 1.7. procedemos a instalarla y verificar su disponibilidad
+
+
+
+
+
+
 
 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm106.png?raw=true"></p>
