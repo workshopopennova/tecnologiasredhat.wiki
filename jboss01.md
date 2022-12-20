@@ -125,6 +125,7 @@ Para iniciar la instancia de JBoss 7.4 ejecutamos en un terminal
 ```
 
 Ingresar al navegador http://localhost:8080
+
 Ingresar al navegador http://localhost:9990
 
 Ingresar a la seccion RUNTINE > Desktop > status y validar el JVM
