@@ -18,6 +18,7 @@ Teoria de Jboss EAP
 <h3><strong>Instalacion basica de instancias de JBoss EAP</strong></h3>
 <p>JBoss EAP se puede ejecutar en varios modos, pero el modo de servidor independiente (standalone) es solo eso: una única instancia de JBoss que se puede usar para implementar y administrar aplicaciones Java a través de la consola proporcionada o la CLI o GUI. En su mayor parte, JBoss EAP puede ejecutarse correctamente desde el primer momento, pero podemos configurar aún más el acceso modificando cualquiera de los archivos de configuración del servidor independiente proporcionados.</p>
 
+<h3><strong>Instalación de Jboss EAP 6.4 con .jar </strong></h3>
 Para instalar la primera instancia de JBoss usaremos el instalador dentro del recurso ftp://192.168.10.120/jboss, para descargar desde el terminal de Linux cualquier archivo usamos el comando de ´preferencia desde la carpeta /tmp:
 ```
 # cd /tmp
@@ -93,6 +94,7 @@ Regresar al terminal donde se ejecutó el inicio de la instancia y cancelarla co
 <h3><strong>Laboratorio 01</strong></h3>
 Con lo aprendido en clase, despliegue, inicie, valide y detenga una instancia de JBoss EAP 6.4
 
+<h3><strong>Instalación de Jboss EAP 7.4 con .jar </strong></h3>
 Con la instancia de JBoss 6.4 cancelada, intente instalar una instancia de JBoss 7.4 en el mismo servidor
 
 Descargar en /tmp el instalador de Jboss 7.4 en formato .jar
