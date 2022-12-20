@@ -21,6 +21,7 @@ Teoria de Jboss EAP
 
 <h3><strong>Instalación de Jboss EAP 6.4 con .jar </strong></h3>
 Para instalar la primera instancia de JBoss usaremos el instalador dentro de un recurso ftp, para descargar desde el terminal de Linux cualquier archivo usamos el comando de preferencia desde la carpeta tmp
+   
 ```
 # cd /tmp
 # wget ftp://192.168.10.120/jboss/<archivo>
