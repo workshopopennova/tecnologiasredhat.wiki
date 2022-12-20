@@ -72,7 +72,7 @@ Mientras el terminal este abierto, la instancia estará activa
 
 En otro terminal validar los procesos java en LISTEN y los puertos que abren
 ```
-netstat -antup | grep LISTEN
+# netstat -antup | grep LISTEN
 ```
 
 Abrir los puertos 9990 9999 y 8080
