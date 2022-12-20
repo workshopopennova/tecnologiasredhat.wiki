@@ -43,6 +43,10 @@ En caso no contar con la JVM, debemos instalarla con los comandos
 ```
 
 Por documentacion de JBoss en https://access.redhat.com/articles/111663 la instancia en version 6.4 utiliza jdk version 1.7. procedemos a instalarla y verificar su disponibilidad
+```
+# sudo yum install java-1.7.0-openjdk.x86_64
+# java -version
+```
 
 
 
