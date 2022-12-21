@@ -134,16 +134,18 @@ Regresar al terminal donde se ejecutó el inicio de la instancia y cancelarla co
 <h3><strong>Laboratorio 02</strong></h3>
 Con lo aprendido en clase, despliegue, inicie, valide y detenga una instancia de JBoss EAP 7.4
 
-
-
 <h3><strong>Laboratorio 03</strong></h3>
-<br>Con lo aprendido en clase descarge desde el servidor ftp el paquete java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm
-<br>Instale el paquete java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm
-<br>Configure el java de IBM como java default
-<br>Inicie, valide y detenga una instancia de JBoss EAP 6.4
-<br>Inicie, valide y detenga una instancia de JBoss EAP 7.4
-<br>Modifique su script de inicio para ambas instancias de *****/bin/standalone.sh a *****/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0 para que acepte conexiones desde cualquier interface, no solo localhost
+Con lo aprendido en clase descarge desde el servidor ftp el paquete java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm
 
+Instale el paquete java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm
+
+Configure el java de IBM como java default
+
+Inicie, valide y detenga una instancia de JBoss EAP 6.4
+
+Inicie, valide y detenga una instancia de JBoss EAP 7.4
+
+Modifique su script de inicio para ambas instancias de *****/bin/standalone.sh a *****/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0 para que acepte conexiones desde cualquier interface, no solo localhost
 
 
 <p><br><a href="idm">volver</a></p>
