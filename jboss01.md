@@ -135,6 +135,7 @@ Regresar al terminal donde se ejecutó el inicio de la instancia y cancelarla co
 Con lo aprendido en clase, despliegue, inicie, valide y detenga una instancia de JBoss EAP 7.4
 
 
+
 <h3><strong>Laboratorio 03</strong></h3>
 <br>Con lo aprendido en clase descarge desde el servidor ftp el paquete java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm
 <br>Instale el paquete java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm
