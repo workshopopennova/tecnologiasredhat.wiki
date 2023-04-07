@@ -201,6 +201,7 @@ Would you like to generate an automatic installation script and properties file?
 [ Console installation done ]
 ```
 
+Verificamos el despliegue 
 
 
 
