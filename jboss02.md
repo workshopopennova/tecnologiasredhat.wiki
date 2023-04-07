@@ -19,7 +19,7 @@
 <br><strong>- Sistema Operativo RHEL 7.9</strong>
 </p>
 
-<strong>## Requisitos de instalación del servidor Red Hat JBoss</strong>
+<strong><h3>## Requisitos de instalación del servidor Red Hat JBoss</h3></strong>
 
 La documentación de Red Hat sobre los productos JBoss, sugiere cumplir los siguientes requisitos alineado a las buenas practicas de implementación
 
@@ -29,7 +29,7 @@ La documentación de Red Hat sobre los productos JBoss, sugiere cumplir los sigu
 <br>- Reservar un usuario no-root dedicado al servicio jboss
 <br>- Mantener las buenas practicas de seguridad(no desactivar firewall o selinux, no usar chmod 777, etc)
 
-<strong>## Implementar JBoss EAP con el instalador en JAR</strong>
+<strong><h3>## Implementar JBoss EAP con el instalador en JAR</h3></strong>
 
 Para resolver este ejercicio, vamos utilizar el servidor jbossX1 con IP 192.168.100.1X1 y cumplimos los requisitos descritos en secciones anteriores
 
@@ -522,7 +522,7 @@ Actualizamos el navegador de la consola de jboss y verificamos de nuevo el statu
 <br>
 
 
-<strong>## Implementar JBoss EAP como servicio del sistema operativo</strong>
+<strong><h3>## Implementar JBoss EAP como servicio del sistema operativo</h3></strong>
 
 Para la implementacion de este ejercicio vamos a usar el sistema jbossX2 con IP 192.168.100.1X2, como vamos a implementar el sistema JBoss 7.4 se recomienda instalar el Java JDK 1.8, usando el usuario root
 ```
