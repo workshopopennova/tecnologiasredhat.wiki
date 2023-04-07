@@ -519,6 +519,8 @@ Actualizamos el navegador de la consola de jboss y verificamos de nuevo el statu
 <br>- Detenga la instancia de jboss 6.4 e implemente la instancia de JBoss 7.4
 <br>- Instale el java disponible en ftp://192.168.100.203/jboss/java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm y valide que su instancia de JBoss 7.4 trabaje con el JVM de IBM
 <br>- Intente intercalar la ejecucion de las instancia 6.4 y 7.4 y valide su funcionamiento
+<br>
+
 
 <strong>## Implementar JBoss EAP como servicio del sistema operativo</strong>
 
@@ -548,6 +550,7 @@ Descargamos el instalador de JBoss 7.4 pero en formato ZIP desde el ftp del salo
 100%[===========================================>] 220,377,044  616MB/s   in 0.3s
 [root@jboss82 tmp]# cd
 ```
+
 
 
 
