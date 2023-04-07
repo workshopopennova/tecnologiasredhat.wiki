@@ -241,10 +241,72 @@ Installation has completed successfully.
 Application installed on /opt/jboss-eap/eap6
 Would you like to generate an automatic installation script and properties file? (y/n) [n]:
 [ Console installation done ]
-
 ```
 
-Verificamos el despliegue 
+Verificamos el despliegue de la instalcion examinando el folder
+```
+[jboss-eap@jboss81 ~]$ ll /opt/jboss-eap/eap6/
+total 404
+drwxrwxr-x. 3 jboss-eap jboss-eap     27 Apr  6 22:38 appclient
+drwxrwxr-x. 4 jboss-eap jboss-eap   4096 Apr  6 22:38 bin
+drwxrwxr-x. 3 jboss-eap jboss-eap     20 Apr  6 22:38 bundles
+drwxrwxr-x. 5 jboss-eap jboss-eap     52 Apr  6 22:38 docs
+drwxrwxr-x. 5 jboss-eap jboss-eap     50 Apr  6 22:38 domain
+drwxrwxr-x. 2 jboss-eap jboss-eap   4096 Apr  6 22:38 icons
+drwxrwxr-x. 2 jboss-eap jboss-eap     60 Apr  6 22:38 installation
+-rw-rw-r--. 1 jboss-eap jboss-eap    419 Mar 27  2015 JBossEULA.txt
+-rw-rw-r--. 1 jboss-eap jboss-eap 363815 Mar 27  2015 jboss-modules.jar
+-rw-rw-r--. 1 jboss-eap jboss-eap  26530 Mar 27  2015 LICENSE.txt
+drwxrwxr-x. 3 jboss-eap jboss-eap     20 Apr  6 22:38 modules
+-rw-rw-r--. 1 jboss-eap jboss-eap   1193 Apr  6 22:38 SHA256SUM
+drwxrwxr-x. 6 jboss-eap jboss-eap     68 Apr  6 22:38 standalone
+drwxrwxr-x. 2 jboss-eap jboss-eap     29 Apr  6 22:38 Uninstaller
+-rw-rw-r--. 1 jboss-eap jboss-eap     66 Mar 27  2015 version.txt
+drwxrwxr-x. 4 jboss-eap jboss-eap    158 Apr  6 22:38 welcome-content
+```
+
+Desde ese mismo terminal, podemos iniciar la instancia (recuerde cambiar la IP a su instancia personal)
+
+```
+[jboss-eap@jboss81 ~]$ /opt/jboss-eap/eap6/bin/standalone.sh -b 192.168.100.181 -bmanagement 192.168.100.181
+```
+
+En otro terminal, como root, verificamos los puertos abiertos por el proceso java, no cierre el primer terminal porque este ejecuta la instancia en vivo
+```
+[root@jboss81 ~]# yum install -y net-tools  ^C
+[root@jboss81 ~]# netstat -antup | grep LISTEN | grep java
+tcp        0      0 192.168.100.181:9990    0.0.0.0:*               LISTEN      3515/java
+tcp        0      0 192.168.100.181:9999    0.0.0.0:*               LISTEN      3515/java
+tcp        0      0 192.168.100.181:8080    0.0.0.0:*               LISTEN      3515/java
+tcp        0      0 192.168.100.181:4447    0.0.0.0:*               LISTEN      3515/java
+```
+
+Por lo tanto debemos abrir permanente los puertos del firewall
+```
+[root@jboss81 ~]# firewall-cmd --permanent --add-port=9990/tcp
+success
+[root@jboss81 ~]# firewall-cmd --permanent --add-port=9999/tcp
+success
+[root@jboss81 ~]# firewall-cmd --permanent --add-port=8080/tcp
+success
+[root@jboss81 ~]# firewall-cmd --permanent --add-port=4447/tcp
+success
+[root@jboss81 ~]# firewall-cmd --reload
+success
+```
+
+Ahora podemos abrir un navegador e intentar conectarnos a la plataforma http://192.168.100.1X1:9990 con el usuario y contraseña de instalacion admin/Passw0rd$
+
+<IMAGEN 01>
+
+Tambien podemos ver la aplicacion defualt de jboss en la urlhttp://192.168.100.1X1:8080
+
+<IMAGEN 02>
+
+
+
+
+
 
 
 
