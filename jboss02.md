@@ -520,5 +520,24 @@ Actualizamos el navegador de la consola de jboss y verificamos de nuevo el statu
 <br>- Instale el java disponible en ftp://192.168.100.203/jboss/java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm y valide que su instancia de JBoss 7.4 trabaje con el JVM de IBM
 <br>- Intente intercalar la ejecucion de las instancia 6.4 y 7.4 y valide su funcionamiento
 
+<strong>## Implementar JBoss EAP como servicio del sistema operativo</strong>
+
+Para la implementacion de este ejercicio vamos a usar el sistema jbossX2 con IP 192.168.100.1X2, como vamos a implementar el sistema JBoss 7.4 se recomienda instalar el Java JDK 1.8
+```
+[root@jboss82 ~]# yum search java | grep 1.8
+java-1.8.0-openjdk.i686 : OpenJDK Runtime Environment 8
+java-1.8.0-openjdk.x86_64 : OpenJDK Runtime Environment 8
+java-1.8.0-openjdk-devel.i686 : OpenJDK Development Environment 8
+java-1.8.0-openjdk-devel.x86_64 : OpenJDK Development Environment 8
+java-1.8.0-openjdk-headless.i686 : OpenJDK Headless Runtime Environment 8
+java-1.8.0-openjdk-headless.x86_64 : OpenJDK Headless Runtime Environment 8
+[root@jboss82 ~]# yum install -y java-1.8.0-openjdk.x86_64
+```
+
+Creamos el usuario jboss-eap para la ejecucion de los procesos java
+
+
+
+
 
 <p><br><a href="idm">volver</a></p>
