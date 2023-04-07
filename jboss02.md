@@ -296,241 +296,229 @@ Tambien podemos ver la aplicacion defualt de jboss en la urlhttp://192.168.100.1
 
 <IMAGEN 02>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Modificar el sistema jbossX1 para que cuente con el entorno gráfico
-```
-[root@jboss81 ~]# yum groupinstall "Server with GUI"
-[root@jboss81 ~]# init 6
+Recuerde que la instancia permanecera activa mientras el terminal de linux con el usuario jboss-eap este activo, para efectos de reemplazo de instancia a una version superior, detendremos ese proceso con CONTROL+C
 ```
 
-Validar la correcta conexión con opciones gráficas con el comando desde su equipo anydesk hacia el jbossX1
-```
-[student@rhel08 ~]## ssh -X root@192.168.100.181
-```
-En caso de una conexion incorrecta, tendra el mensaje que X11 forwarding request failed
-```
-<IMAGEN JBOSS01>
-
-Ahora que cuenta con una conexion en modo grafico, puede descargar el instalador de JBoss 7.4 compatible con la version de java 1.8 instalado automaticamente con la implementacion del modo grafico
-
-
-Creamos un usuario llamado jboss-eap dedicado a la implementacion y ejecucion del servicio jboss
-```
-[root@jboss81 ~]# useradd -u 2048 -d /opt/jboss-eap jboss-eap
-[root@jboss81 ~]# passwd jboss-eap
+^C
+16:07:55,958 INFO  [org.apache.coyote.http11.Http11Protocol] (MSC service thread 1-2) JBWEB003075: Coyote HTTP/1.1 pausing on: http-/192.168.100.181:8080
+16:07:55,958 INFO  [org.apache.coyote.http11.Http11Protocol] (MSC service thread 1-2) JBWEB003077: Coyote HTTP/1.1 stopping on : http-/192.168.100.181:8080
+16:07:55,961 INFO  [org.apache.catalina.core] (MSC service thread 1-1) JBWEB001079: Container org.apache.catalina.core.ContainerBase.[jboss.web].[default-host].[/] has not been started
+16:07:55,962 INFO  [org.jboss.as.connector.subsystems.datasources] (MSC service thread 1-1) JBAS010409: Unbound data source [java:jboss/datasources/ExampleDS]
+16:07:55,984 INFO  [org.jboss.as] (MSC service thread 1-1) JBAS015950: JBoss EAP 6.4.0.GA (AS 7.5.0.Final-redhat-21) stopped in 43ms
 ```
 
-Ahora desde el equipo anydesk iniciamos una segunda conexion con modo grafico al equipos jbossX1 pero con el usuario nuevo jboss-eap
-
+De la misma manera el terminal con el usuario root, podemos verificar que el sistema ya no publica en los puertos de java
 ```
-[student@rhel08 ~]## ssh -X jboss-eap@192.168.100.181
-```
-
-Desde este terminal ejecutamos la instalacion de JBoss
-
-
-
-# subscription-manager register
-# subscription-manager list --available
-# subscription-manager attach --pool=**************
-# subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms
-# subscription-manager repos --enable=rhel-8-for-x86_64-appstream-rpms
+[root@jboss81 ~]# netstat -antup | grep LISTEN | grep java
 ```
 
-
-En caso de no contar con una suscripción activa, se puede utilizar un repositorio creado a partir del ISO de RHEL 8.2 editando el archivo de configuración de repositorio en la ruta `/etc/yum.repos.d/rhel.repo` con el siguiente contenido:
-```text
-[BaseOS]
-name=BaseOS
-enabled=1
-baseurl=ftp://192.168.100.203/rhel82/BaseOS
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-###
-[AppStream]
-name=AppStream
-enabled=1
-baseurl=ftp://192.168.100.203/rhel82/AppStream
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-###
+Para implementar una nueva instancia sobre JBoss 7.4 vamos a reutilizar la infraestructura anterior pero ahora en la ruta /opt/jboss-eap/eap7, sin embargo segun la documentacion de Red Hat Jboss 7.4 este solo funciona con Java jdk 1.8 no 1.7, para ellos primero debemos instalarlo
+```
+[root@jboss81 ~]# yum search java | grep jdk
+java-1.6.0-openjdk.x86_64 : OpenJDK Runtime Environment
+java-1.6.0-openjdk-devel.x86_64 : OpenJDK Development Environment
+java-1.7.0-openjdk.x86_64 : OpenJDK Runtime Environment
+java-1.7.0-openjdk-devel.x86_64 : OpenJDK Development Environment
+java-1.7.0-openjdk-headless.x86_64 : The OpenJDK runtime environment without
+java-1.8.0-openjdk.i686 : OpenJDK Runtime Environment 8
+java-1.8.0-openjdk.x86_64 : OpenJDK Runtime Environment 8
+java-1.8.0-openjdk-devel.i686 : OpenJDK Development Environment 8
+java-1.8.0-openjdk-devel.x86_64 : OpenJDK Development Environment 8
+java-1.8.0-openjdk-headless.i686 : OpenJDK Headless Runtime Environment 8
+java-1.8.0-openjdk-headless.x86_64 : OpenJDK Headless Runtime Environment 8
+java-11-openjdk.i686 : OpenJDK Runtime Environment 11
+java-11-openjdk.x86_64 : OpenJDK Runtime Environment 11
+java-11-openjdk-devel.i686 : OpenJDK Development Environment 11
+java-11-openjdk-devel.x86_64 : OpenJDK Development Environment 11
+java-11-openjdk-headless.i686 : OpenJDK Headless Runtime Environment 11
+java-11-openjdk-headless.x86_64 : OpenJDK Headless Runtime Environment 11
+ldapjdk.noarch : The Mozilla LDAP Java SDK
+[root@jboss81 ~]# yum install -y java-1.8.0-openjdk.x86_64
 ```
 
-
-El comando `dnf repolist` nos permitirá validar la disponibilidad de los repositorios ya sean por suscripción o por ISO
-
-`# dnf repolist`
-
-Como buena practica, el sistema IDM debe contar con una hora sincronizada, para ello habilitar la sincronización con el servidor ntp del salón 192.168.100.200
-
+Por default el ultimo java es el que se configura automaticamente, sin embargo podemos seleccionar si deseamos cambiar entre la version 1.7 o 1.8 con el comando
 ```
-# yum install chrony -y
-# vi /etc/chrony.conf
-server 192.168.100.200 iburst
-# systemctl restart chronyd
-# systemctl enable chronyd
-# chronyc sources
-```
+[root@jboss81 ~]# /usr/sbin/alternatives --config java
 
-En caso de realizar la conexión remota por una red inestable o que tiende a desconexiones, podemos proteger la conexión con el aplicativo screen
+There are 2 programs which provide 'java'.
 
-```
-# yum install -y ftp://ftp.opennova.pe/instaladores/screen-4.6.2-12.el8.x86_64.rpm
+  Selection    Command
+-----------------------------------------------
+   1           java-1.7.0-openjdk.x86_64 (/usr/lib/jvm/java-1.7.0-openjdk-1.7.0.261-2.6.22.2.el7_8.x86_64/jre/bin/java)
+*+ 2           java-1.8.0-openjdk.x86_64 (/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.262.b10-1.el7.x86_64/jre/bin/java)
+
+Enter to keep the current selection[+], or type selection number: 2
+
+[root@jboss81 ~]# java -version
+openjdk version "1.8.0_262"
+OpenJDK Runtime Environment (build 1.8.0_262-b10)
+OpenJDK 64-Bit Server VM (build 25.262-b10, mixed mode)
 ```
 
-Crear conexión
+Ahora que tenemos el java 1.8 como default, descargamos el instalador de jboss 7.4
 ```
-# screen -S andy
-```
-
-Listar conexión screen, identificar el id ejemplo: 3081**
-```
-# screen -ls
-There is a screen on:
-        3081.andy      (Attached)
+[root@jboss81 ~]# cd /tmp
+[root@jboss81 tmp]# wget ftp://192.168.100.203/jboss/jboss-eap-7.4.0-installer.jar
+100%[===========================================>] 243,781,275  751MB/s   in 0.3s
+[root@jboss81 tmp]# cd
 ```
 
-En caso de des-conexión abrir otro terminal y ejecutar el comando indicado para restablecer la conexión, recordar poner el id que se genere en su terminal**
+Como los demas requisitos se van a reutilizar de la instalacion anterior, solo resta ejecutar el nuevo despliegue de la instancia desde el terminal del usuario jboss-eap
 ```
-# screen -r 3081
+[jboss-eap@jboss81 ~]$ java -jar /tmp/jboss-eap-7.4.0-installer.jar
+Select your language below :
+0: English
+1: 中文
+2: Deutsch
+3: français
+4: 日本語
+5: português
+6: español
+Please choose [0] :
+0
+END USER LICENSE AGREEMENT
+ RED HAT JBOSS(r) MIDDLEWARE(tm)
+PLEASE READ THIS END USER LICENSE AGREEMENT CAREFULLY BEFORE USING SOFTWARE FROM RED HAT. BY USING RED HAT SOFTWARE, YOU SIGNIFY YOUR ASSENT TO AND ACCEPTANCE OF THIS END USER LICENSE AGREEMENT AND ACKNOWLEDGE YOU HAVE READ AND UNDERSTAND THE TERMS. AN INDIVIDUAL ACTING ON BEHALF OF AN ENTITY REPRESENTS THAT HE OR SHE HAS THE AUTHORITY TO ENTER INTO THIS END USER LICENSE AGREEMENT ON BEHALF OF THAT ENTITY. IF YOU DO NOT ACCEPT THE TERMS OF THIS AGREEMENT, THEN YOU MUST NOT USE THE RED HAT SOFTWARE. THIS END USER LICENSE AGREEMENT DOES NOT PROVIDE ANY RIGHTS TO RED HAT SERVICES SUCH AS SOFTWARE MAINTENANCE, UPGRADES OR SUPPORT. PLEASE REVIEW YOUR SERVICE OR SUBSCRIPTION AGREEMENT(S) THAT YOU MAY HAVE WITH RED HAT OR OTHER AUTHORIZED RED HAT SERVICE PROVIDERS REGARDING SERVICES AND ASSOCIATED PAYMENTS.
+This end user license agreement (EULA) governs the use of the Red Hat JBoss Middleware and any related updates, source code, appearance, structure and organization (the Programs), regardless of the delivery mechanism.
+1. License Grant.  Subject to the following terms, Red Hat, Inc. (Red Hat) grants to you a perpetual, worldwide license to the Programs (each of which may include multiple software components) pursuant to the GNU Lesser General Public License v. 2.1. With the exception of certain image files identified in Section 2 below, each software component is governed by a license that permits you to run, copy, modify, and redistribute (subject to certain obligations in some cases) the software component. This EULA pertains solely to the Programs and does not limit your rights under, or grant you rights that supersede, the license terms applicable to any particular component.
+2. Intellectual Property Rights.  The Programs and each of their components are owned by Red Hat and other licensors and are protected under copyright law and under other laws as applicable. Title to the Programs and any component, or to any copy, modification, or merged portion shall remain with Red Hat and other licensors, subject to the applicable license. The JBoss trademark, Red Hat trademark, the individual Program trademarks, and the Shadowman logo are registered trademarks of Red Hat and its affiliates in the U.S. and other countries. This EULA does not permit you to distribute the Programs using Red Hat's trademarks, regardless of whether they have been modified. You may make a commercial redistribution of the Programs only if (a) permitted under a separate written agreement with Red Hat authorizing such commercial redistribution or (b) you remove and replaced all occurrences of Red Hat trademarks and logos. Modifications to the software may corrupt the Programs. You should read the information found at http://www.redhat.com/about/corporate/trademark/ before distributing a copy of the Programs.
+3. Limited Warranty.  Except as specifically stated in this Section 3, a separate agreement with Red Hat, or a license for a particular component, to the maximum extent permitted under applicable law, the Programs and the components are provided and licensed as is without warranty of any kind, expressed or implied, including the implied warranties of merchantability, non-infringement or fitness for a particular purpose. Red Hat warrants that the media on which the Programs and the components are provided will be free from defects in materials and manufacture under normal use for a period of 30 days from the date of delivery to you. Neither Red Hat nor its affiliates warrant that the functions contained in the Programs will meet your requirements or that the operation of the Programs will be entirely error free, appear or perform precisely as described in the accompanying documentation, or comply with regulatory requirements. This warranty extends only to the party that purchases subscription services for the Programs from Red Hat and/or its affiliates or a Red Hat authorized distributor.
+4. Limitation of Remedies and Liability.  To the maximum extent permitted by applicable law, your exclusive remedy under this EULA is to return any defective media within 30 days of delivery along with a copy of your payment receipt and Red Hat, at its option, will replace it or refund the money you paid for the media. To the maximum extent permitted under applicable law, under no circumstances will Red Hat, its affiliates, any Red Hat authorized distributor, or the licensor of any component provided to you under this EULA be liable to you for any incidental or consequential damages, including lost profits or lost savings arising out of the use or inability to use the Programs or any component, even if Red Hat, its affiliates, an authorized distributor, and/or licensor has been advised of the possibility of such damages. In no event shall Red Hat's or its affiliates' liability, an authorized distributor's liability or the liability of the licensor of a component provided to you under this EULA exceed the amount that you paid to Red Hat for the media under this EULA.
+5. Export Control. As required by the laws of the United States and other countries, you represent and warrant that you: (a) understand that the Programs and their components may be subject to export controls under the U.S. Commerce Department's Export Administration Regulations (EAR (b) are not located in a prohibited destination country under the EAR or U.S. sanctions regulations (currently Cuba, Iran, Iraq, North Korea, Sudan and Syria, subject to change as posted by the United States government); (c) will not export, re-export, or transfer the Programs to any prohibited destination, persons or entities on the U.S. Bureau of Industry and Security Denied Parties List or Entity List, or the U.S. Office of Foreign Assets Control list of Specially Designated Nationals and Blocked Persons, or any similar lists maintained by other countries, without the necessary export license(s) or authorizations(s); (d) will not use or transfer the Programs for use in connection with any nuclear, chemical or biological weapons, missile technology, or military end-uses where prohibited by an applicable arms embargo, unless authorized by the relevant government agency by regulation or specific license; (e) understand and agree that if you are in the United States and export or transfer the Programs to eligible end users, you will, to the extent required by EAR Section 740.17(e), submit semi-annual reports to the Commerce Department's Bureau of Industry and Security, which include the name and address (including country) of each transferee; and (f) understand that countries including the United States may restrict the import, use, or export of encryption products (which may include the Programs and the components) and agree that you shall be solely responsible for compliance with any such import, use, or export restrictions.
+6. Third Party Programs. Red Hat may distribute third party software programs with the Programs that are not part of the Programs. These third party software programs are not required to run the Programs, are provided as a convenience to you, and are subject to their own license terms. The license terms either accompany the third party software programs or can be viewed at http://www.redhat.com/licenses/thirdparty/eula.html. If you do not agree to abide by the applicable license terms for the third party software programs, then you may not install them. If you wish to install the third party software programs on more than one system or transfer the third party software programs to another party, then you must contact the licensor of the applicable third party software programs.
+7. General. If any provision of this EULA is held to be unenforceable, the enforceability of the remaining provisions shall not be affected. Any claim, controversy or dispute arising under or relating to this EULA shall be governed by the laws of the State of New York and of the United States, without regard to any conflict of laws provisions. The rights and obligations of the parties to this EULA shall not be governed by the United Nations Convention on the International Sale of Goods.
+Copyright (c) 2013 Red Hat, Inc. All rights reserved. Red Hat, JBoss and the JBoss logo are registered trademarks of Red Hat, Inc. All other trademarks are the property of their respective owners.
+press 1 to continue, 2 to quit, 3 to redisplay.
+1
+
+Select the installation path:  [/opt/jboss-eap/EAP-7.4.0]
+/opt/jboss-eap/eap7
+press 1 to continue, 2 to quit, 3 to redisplay.
+1
+
+
+Select the packs you want to install:
+1    [x] [Required]      [Red Hat JBoss Enterprise Application Platform] (33.15 MB)
+2    [x]                 [AppClient] (31.93 KB)
+3    [x]                 [Docs] (19.94 MB)
+4    [x] [Required]      [Modules] (195.61 MB)
+5    [x] [Required]      [Welcome Content] (2.1 MB)
+Total Size Required: 250.83 MB
+Press 0 to confirm your selections
+Please select which packs you want to install
+0
+Pack Selection Done
+press 1 to continue, 2 to quit, 3 to redisplay.
+1
+
+Create an Administrative User
+This user will be added to the host container's management realm for administrative purposes. It can be used to access the management console, the management CLI, or other applications secured in this realm.
+
+For minimal security, the password should be at least eight characters long, with one alphabetic character, one digit, and one non-alphanumeric symbol excluding "&".
+
+Admin username: [admin]
+admin
+
+Admin password: []
+Passw0rd$
+Confirm admin password: [*********]
+Passw0rd$
+press 1 to continue, 2 to quit, 3 to redisplay.
+1
+
+[ Starting to unpack ]
+[ Processing package: Red Hat JBoss Enterprise Application Platform (1/5) ]
+[ Processing package: AppClient (2/5) ]
+[ Processing package: Docs (3/5) ]
+[ Processing package: Modules (4/5) ]
+[ Processing package: Welcome Content (5/5) ]
+[ Unpacking finished. ]
+
+Configure Runtime Environment
+There are several additional options for configuring Red Hat JBoss Enterprise Application Platform now that the server has been installed. Each option can be individually chosen, and will be configured in the order displayed upon pressing "Next". What would you like to do now?
+0  [x] Perform default configuration
+1  [ ] Perform advanced configuration
+Input Selection:
+0
+
+press 1 to continue, 2 to quit, 3 to redisplay.
+1
+
+[ Starting processing ]
+Starting process Logging installation information (1/3)
+IzPack variable state written to /opt/jboss-eap/eap7/installation/InstallationLog.txt
+Starting process Adding admin user (2/3)
+Starting process Cleanup extraneous folders and tepmorary files (3/3)
+
+Create shortcuts in the start menu (y/n) [y]:
+
+Select a program group for the shortcuts: [JBoss Platform]:
+
+[ Creating shortcuts ....... ]
+Installation has completed successfully.
+Application installed on /opt/jboss-eap/eap7
+
+Would you like to generate an automatic installation script and properties file? (y/n) [n]:
+
+[ Console installation done ]
 ```
 
-Al validar la disponibilidad de los repositorios se podrá activar el módulo de IDM con:
-
-`# dnf module enable idm:DL1`
-
-`# dnf distro-sync`
-
-Finalmente, el proceso de instalación se podrá iniciar con el comando:
-
-`# dnf module install idm:DL1/server`
-
-Considerar que el proceso de instalación puede realizarse con diferentes módulos además del servidor base, también existen otros módulos:
-<br>- server
-<br>- dns
-<br>- adtrust
-<br>- client
-
-Ahora podemos instalar los modulos de dns y el cliente idm
-<br>`# dnf module install idm:DL1/dns`
-<br>`# dnf module install idm:DL1/client`
-
-<strong>## Configuración del servidor Red Hat IDM</strong>
-
-Una vez instalado los paquetes necesarios para el servidor Red Hat IDM procedemos a configurar el servicio, para ello primero debemos validar que el servidor cumpla una resolución de nombres básica con el comando `dig`
-
-`# dig +short idm.domain08.net
-
-En caso de no contar un registro DNS podemos utilizar el registro local en el archivo `/etc/hosts` para cumplir con el proceso de instalación hasta que el administrador de red cree el registro en el DNS corporativo
-
-`# echo "192.168.100.18 idm.domain08.net" >> /etc/hosts`
-
-Validamos el nuevo registro
-
-`# cat /etc/hosts`
-
-Para configurar el sistema usamos el tool `ipa-server-install` el cual realiza las preguntas necesarias para generar la configuracion del sistema
-
-`# ipa-server-install`
-
-En caso el dominio ya exista en la red o internet, el instalador nos mostrara la alerta y no permitirá configurar el sistema, en caso se de el error debemos indicarle al sistema que fuerce la configuración a pesar de existir un dominio similar
-
-`# ipa-server-install  --allow-zone-overlap`
-
-Debemos responder las preguntas de instalar con la siguiente configuración sugerida
-<br>Do you want to configure integrated DNS (BIND)?: <strong>yes</strong>
-<br>Server host name: <strong>idm.domain08.net</strong>
-<br>Please confirm the domain name: <strong>domain08.net</strong>
-<br>Please provide a realm name: <strong>DOMAIN08.NET</strong>
-<br>Directory Manager password: <strong>Passw0rd$</strong>
-<br>Password (confirm): <strong>Passw0rd$</strong>
-<br>IPA admin password: <strong>Passw0rd$</strong>
-<br>Password (confirm): <strong>Passw0rd$</strong>
-<br>Do you want to configure DNS forwarders?: <strong>no</strong>
-<br>Do you want to search for missing reverse zones?: <strong>no</strong>
-<br>Do you want to configure chrony with NTP server or pool address?: <strong>no</strong>
-<br>
-<br>Finalmente se confirman los cambios
-<br>Continue to configure the system with these values?: <strong>yes</strong>
-
-Con la instalación del sistema se debe también aperturar los servicios a través del firewall, para ello configuramos las reglas de firewall de acceso
-
-<br>`# firewall-cmd --permanent --add-service=http`
-<br>`# firewall-cmd --permanent --add-service=https`
-<br>`# firewall-cmd --permanent --add-service=ldap`
-<br>`# firewall-cmd --permanent --add-service=ldaps`
-<br>`# firewall-cmd --permanent --add-service=kerberos`
-<br>`# firewall-cmd --permanent --add-service=dns`
-<br>`# firewall-cmd --permanent --add-service=ntp`
-<br>`# firewall-cmd --reload`
-
-Ahora podemos examinar la plataforma ingresando a la ruta `https://idm.domain08.net`, de ser necesario agregar `192.168.100.18 idm.domain08.net` al archivo hosts de su estación de trabajo.
-
-Cambien podemos examinar el estado de los servicios idm con el comando
+En el mismo terminal del usuario jboss-eap ejecutamos el script de inicio de instancia(recuerde cambiar la IP a su propia instancia)
 ```
-# ipactl status
+[jboss-eap@jboss81 ~]$ /opt/jboss-eap/eap7/bin/standalone.sh -b 192.168.100.181 -bmanagement 192.168.100.181
 ```
 
-<strong>## Desinstalación del servidor Red Hat IDM</strong>
+Como los puertos de jboss y el firewall son los mismos del ejercicio anterior, abra directamente la consola de JBoss y valide el acceso con el usuario admin y clave Passw0rd$ en el url http://192.168.100.181:9990
 
-El proceso de desinstalación permite recuperar el sistema operativo para su uso en otras aplicaciones, para detener los servicios y desinstalarlos del sistema se debe usar el comando:
+<IMAGEN JBOSS03>
 
+Tambien puede valiar el deployment default en http://192.168.100.181:8080
+
+<IMAGEN JBOSS04>
+
+Podemos revisar algunos componentes de la instancia, por ejemplo en la seccion RUNTIME > Instancia jbossX1 > status podemos ver la version de Java con la que esta funcionando la instancia
+
+<IMAGEN JBOSS05>
+
+Por requerimiento del administrador de acplicaciones debemos reemplazar esa version de java por una entregada por IBM en la ruta ftp://192.168.100.203/jboss/java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm
+
+Para cumplir este requerimiento, usamos un terminal root al servidor jbossX1 para instalar y jabilitar el nuevo java
 ```
-# ipa-server-install --uninstall
+[root@jboss81 ~]# yum install -y ftp://192.168.100.203/jboss/java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm
+[root@jboss81 ~]# /usr/sbin/alternatives --config java
+There are 3 programs which provide 'java'.
+
+  Selection    Command
+-----------------------------------------------
+   1           java-1.7.0-openjdk.x86_64 (/usr/lib/jvm/java-1.7.0-openjdk-1.7.0.261-2.6.22.2.el7_8.x86_64/jre/bin/java)
+*+ 2           java-1.8.0-openjdk.x86_64 (/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.262.b10-1.el7.x86_64/jre/bin/java)
+   3           /usr/lib/jvm/java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64/jre/bin/java
+
+Enter to keep the current selection[+], or type selection number: 3
+[root@jboss81 ~]# java -version
+java version "1.8.0_351"
+Java(TM) SE Runtime Environment (build 8.0.7.20 - pxa6480sr7fp20-20221020_01(SR7 FP20))
+IBM J9 VM (build 2.9, JRE 1.8.0 Linux amd64-64-Bit Compressed References 20220929_37824 (JIT enabled, AOT enabled)
+OpenJ9   - 02180fe
+OMR      - 48fc32a
+IBM      - bf759bf)
+JCL - 20220922_01 based on Oracle jdk8u351-b10
 ```
 
-Posterior la desinstalación, se recomienda reiniciar el sistema para depurar cualquier información en memoria del sistema anterior.
+Podemos ir a terminal donde la instancia de jboss esta funcionando y cerramos el proceso con CONTROL+C y volvemos a ejecutar el comando 
+```
+[jboss-eap@jboss81 ~]$ /opt/jboss-eap/eap7/bin/standalone.sh -b 192.168.100.181 -bmanagement 192.168.100.181
+```
 
-`# init 6`
-
-
-<strong>## Instalación del servidor Red Hat IDM avanzada</strong>
-
-Conociendo el proceso de instalación, podemos simplificarlo con parámetros avanzados desde la misma instalación, por ejemplo instalemos el sistema con la siguiente linea de comandos analizando las mejoras propuestas por el instructor
-
-`# ipa-server-install --realm=DOMAIN08.NET --domain=domain08.net --ds-password=Passw0rd$ --admin-password=Passw0rd$ --hostname=idm.domain08.net --ip-address=192.168.100.18 --setup-dns --forwarder 192.168.100.200 --reverse-zone=100.168.192.in-addr.arpa --idstart=60000 --idmax=10000000 --allow-zone-overlap --no-ntp` 
-
-De ser necesario, volver a configurar las reglas de firewall
-<br>`# firewall-cmd --permanent --add-service=http`
-<br>`# firewall-cmd --permanent --add-service=https`
-<br>`# firewall-cmd --permanent --add-service=ldap`
-<br>`# firewall-cmd --permanent --add-service=ldaps`
-<br>`# firewall-cmd --permanent --add-service=kerberos`
-<br>`# firewall-cmd --permanent --add-service=dns`
-<br>`# firewall-cmd --permanent --add-service=ntp`
-<br>`# firewall-cmd --reload`
-
-Una vez instalado el sistema debería realizar respaldos de la infraestructura, podría apoyarse en soluciones de respaldo sobre plataforma de virtualización o en los comandos `ipa-backup` e `ipa-restore` y realizar actualizaciones con el comando `ipa-server-upgrade`
+Actualizamos el navegador de la consola de jboss y verificamos de nuevo el status
+<IMAGEN JBOSS06>
 
 <h3><strong>Laboratorio</strong></h3>
-<br>- Instale su propio servidor IDM en su dominio asignado de forma interactiva
-<br>- Desinstale el servicio IDM para recuperar el sistema operativo
-<br>- Reinicie el sistema
-<br>- Instale el servidor IDM de forma automatizada con integración con el servidor DNS del salon(192.168.100.200) y los usuarios tenga el ID desde 70000 hasta 80000
-
+<br>En su sistema jbossX1 donde X es su numero de alumno:
+<br>- Implemente la instancia de JBoss 6.4
+<br>- Detenga la instancia de jboss 6.4 e implemente la instancia de JBoss 7.4
+<br>- Instale el java disponible en ftp://192.168.100.203/jboss/java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm y valide que su instancia de JBoss 7.4 trabaje con el JVM de IBM
+<br>- Intente intercalar la ejecucion de las instancia 6.4 y 7.4 y valide su funcionamiento
 
 
 <p><br><a href="idm">volver</a></p>
