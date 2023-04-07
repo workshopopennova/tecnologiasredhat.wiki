@@ -522,7 +522,7 @@ Actualizamos el navegador de la consola de jboss y verificamos de nuevo el statu
 
 <strong>## Implementar JBoss EAP como servicio del sistema operativo</strong>
 
-Para la implementacion de este ejercicio vamos a usar el sistema jbossX2 con IP 192.168.100.1X2, como vamos a implementar el sistema JBoss 7.4 se recomienda instalar el Java JDK 1.8
+Para la implementacion de este ejercicio vamos a usar el sistema jbossX2 con IP 192.168.100.1X2, como vamos a implementar el sistema JBoss 7.4 se recomienda instalar el Java JDK 1.8, usando el usuario root
 ```
 [root@jboss82 ~]# yum search java | grep 1.8
 java-1.8.0-openjdk.i686 : OpenJDK Runtime Environment 8
@@ -535,6 +535,21 @@ java-1.8.0-openjdk-headless.x86_64 : OpenJDK Headless Runtime Environment 8
 ```
 
 Creamos el usuario jboss-eap para la ejecucion de los procesos java
+```
+[root@jboss82 ~]# useradd -u 2048 -d /opt/jboss-eap jboss-eap
+[root@jboss82 ~]# echo redhat |  passwd jboss-eap --stdin
+```
+
+Descargamos el instalador de JBoss 7.4 pero en formato ZIP desde el ftp del salon
+```
+[root@jboss82 ~]# yum install -y zip unzip net-tools wget
+[root@jboss82 ~]# cd /tmp
+[root@jboss82 tmp]# wget ftp://192.168.100.203/jboss/jboss-eap-7.4.0.zip
+100%[===========================================>] 220,377,044  616MB/s   in 0.3s
+[root@jboss82 tmp]# cd
+```
+
+
 
 
 
