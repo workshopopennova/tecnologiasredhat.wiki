@@ -47,9 +47,10 @@ Nuestro sistema operativo ha sido implementado con un particionamiento sugerido 
 [root@jboss81 ~]# yum install -y wget
 [root@jboss81 ~]# cd /tmp
 [root@jboss81 tmp]# wget ftp://192.168.100.203/jboss/jboss-eap-6.4.0-installer.jar
+[root@jboss81 ~]# cd
 ```
 
-La documentacion de Red Hat Jboss indica que la version 6.4 es compatible con java jdk 1.7, por ello buscamos e instaamos esta version
+La documentación de Red Hat Jboss indica que la versión 6.4 es compatible con java jdk 1.7, por ello buscamos e instalamos esta version
 ```
 [root@jboss81 ~]# yum search java-1.7
 [root@jboss81 ~]# yum install -y java-1.7.0-openjdk.x86_64
