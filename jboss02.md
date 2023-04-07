@@ -17,24 +17,17 @@
 
 <strong>Requisitos:</strong>
 <br><strong>- Sistema Operativo RHEL 7.9</strong>
-<br><strong>- Alumno 01:</strong><br>  - idm: 192.168.100.11 client: 192.168.100.21 dominio: domain01.net
-<br><strong>- Alumno 02:</strong><br>  - idm: 192.168.100.12 client: 192.168.100.22 dominio: domain02.net
-<br><strong>- Alumno 03:</strong><br>  - idm: 192.168.100.13 client: 192.168.100.23 dominio: domain03.net
-<br><strong>- Alumno 04:</strong><br>  - idm: 192.168.100.14 client: 192.168.100.24 dominio: domain04.net
-<br><strong>- Alumno 05:</strong><br>  - idm: 192.168.100.15 client: 192.168.100.25 dominio: domain05.net
-<br><strong>- Alumno 06:</strong><br>  - idm: 192.168.100.16 client: 192.168.100.26 dominio: domain05.net
-<br><strong>- Alumno 07:</strong><br>  - idm: 192.168.100.17 client: 192.168.100.27 dominio: domain05.net
 </p>
 
 <strong>## Requisitos de instalación del servidor Red Hat JBoss</strong>
 
 La documentación de Red Hat sobre los productos JBoss, sugiere cumplir los siguientes requisitos alineado a las buenas practicas de implementación
 
-<br>Servidor RHEL con una instalación orientada a servicios
-<br>Descargar el ultimo instalador de JBoss disponible con sus respectivos parches acumulativos
-<br>Implementar la versión de Java compatible con la version de JBoss EAP disponible
-<br>Reservar un usuario no-root dedicado al servicio jboss
-<br>Mantener las buenas practicas de seguridad(no desactivar firewall o selinux, no usar chmod 777, etc)
+<br>- Servidor RHEL con una instalación orientada a servicios
+<br>- Descargar el ultimo instalador de JBoss disponible con sus respectivos parches acumulativos
+<br>- Implementar la versión de Java compatible con la version de JBoss EAP disponible
+<br>- Reservar un usuario no-root dedicado al servicio jboss
+<br>- Mantener las buenas practicas de seguridad(no desactivar firewall o selinux, no usar chmod 777, etc)
 
 <strong>## Implementar JBoss EAP con el instalador en JAR</strong>
 
