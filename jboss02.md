@@ -728,7 +728,7 @@ Vuelva a validar los parametros en el log
 
 Agregamos algunas configuraciones globales para la plataforma en la consola web en la seccion CONFIGURATION > SYSTEM PROPERTIES > VIEW > ADD
 
-<IMAGEN JBOSS06>
+<IMAGEN JBOSS07>
 
 Con el jboss-cli podemos validar esos parametros globales
 ```
