@@ -695,7 +695,7 @@ Usando un terminal de root, examinamos el log de inicio de la instancia previame
   JAVA_OPTS:  -server -verbose:gc -Xloggc:"/opt/jboss-eap/standalone/log/gc.log" -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=3M -XX:-TraceClassUnloading -Xms4303m -Xmx4303m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true
 ```
 
-Valide los parametros de opciones de JAVA que afecta a toda la instancia
+Valide los parametros de opciones de JAVA que afecta a toda la instancia, estos son algunos conceptos:
 
 -Xms - Esta opción es para definir el tamaño de pila inicial para JVM, por ejemplo,Xms2048m lo que significa que un tamaño de pila inicial de JVM es de 2 GB aproximadamente. Entonces, cuando se inicia una JVM, la memoria del montón será así de grande. ¡Sorprendentemente sí! Esto se lleva a cabo para evitar el cambio de tamaño durante el inicio y mejorar el tiempo de inicio de JVM.
 
@@ -708,7 +708,24 @@ Valide los parametros de opciones de JAVA que afecta a toda la instancia
 <p>-XX:MinMetaspaceFreeRatio: Relación inactiva mínima. Cuando se produce GC en Metaspace, se calculará la relación inactiva de Metaspace. Si la relación inactiva (espacio libre / tamaño actual de Metaspace) es menor que este valor, se activará la expansión de Metaspace. El valor predeterminado es 40, que es 40%, por ejemplo -XX: MinMetaspaceFreeRatio = 40
 
 <p>-XX:MaxMetaspaceFreeRatio: Relación inactiva máxima. Cuando se produce GC en Metaspace, se calculará la relación inactiva de Metaspace. Si la relación inactiva (espacio libre / tamaño actual de Metaspace) es mayor que este valor, Metaspace se activará para liberar espacio. El valor predeterminado es 70, que es 70%, por ejemplo -XX: MaxMetaspaceFreeRatio = 70
+
+
+Con un terminal como root, modifique el parametro de JAVA_OPTS en
 ```
+[root@jboss82 ~]# vi /opt/jboss-eap/bin/standalone.conf
+```
+
+Para que Xmx sea 2048m y Xms a 3072m y reinicie el servicio de jboss
+```
+[root@jboss82 ~]# systemctl restart jboss-eap-rhel
+```
+
+Vuelva a validar los parametros en el log
+```
+[root@jboss82 ~]# cat /var/log/jboss-eap/console.log | grep --color JAVA_OPTS
+  JAVA_OPTS:  -server -verbose:gc -Xloggc:"/opt/jboss-eap/standalone/log/gc.log" -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=3M -XX:-TraceClassUnloading -Xms2048m -Xmx3072m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true
+```
+
 
 
 
