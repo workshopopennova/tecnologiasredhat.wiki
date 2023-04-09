@@ -15,8 +15,5 @@ Teoria de los productos JBoss
 <h3><strong>JBoss Enterprise Application Platform</strong></h3>
 Teoria de Jboss EAP
 
-<h3><strong>Instalacion basica de instancias de JBoss EAP</strong></h3>
-<p>JBoss EAP se puede ejecutar en varios modos, pero el modo de servidor independiente (standalone) es solo eso: una única instancia de JBoss que se puede usar para implementar y administrar aplicaciones Java a través de la consola proporcionada o la CLI o GUI. En su mayor parte, JBoss EAP puede ejecutarse correctamente desde el primer momento, pero podemos configurar aún más el acceso modificando cualquiera de los archivos de configuración del servidor independiente proporcionados.</p>
-
 
 <p><br><a href="idm">volver</a></p>
