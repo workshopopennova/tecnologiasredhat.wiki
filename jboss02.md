@@ -757,10 +757,13 @@ Tambien podemos crear nuevos parametros
 {"outcome" => "success"}
 ```
 
-
-
-
-
+<h3><strong>Laboratorio 03</strong></h3>
+<br>En su sistema jbossX2 donde X es su numero de alumno:
+<br>- Actualice los parametros Xms y Xmx manipulando el archivo .CONF respectivo
+<br>- Agrege 3 parametros en el system properties via GUI
+<br>- Agrege 3 parametros en el system properties via CLI
+<br>- Reinicie su sistema y verifique que todas sus configuraciones son persistentes
+<br>
 
 
 <p><br><a href="idm">volver</a></p>
