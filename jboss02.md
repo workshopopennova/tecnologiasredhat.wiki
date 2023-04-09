@@ -696,13 +696,18 @@ Usando un terminal de root, examinamos el log de inicio de la instancia previame
 ```
 
 Valide los parametros de opciones de JAVA que afecta a toda la instancia
-```
+
 -Xms - Esta opción es para definir el tamaño de pila inicial para JVM, por ejemplo,Xms2048m lo que significa que un tamaño de pila inicial de JVM es de 2 GB aproximadamente. Entonces, cuando se inicia una JVM, la memoria del montón será así de grande. ¡Sorprendentemente sí! Esto se lleva a cabo para evitar el cambio de tamaño durante el inicio y mejorar el tiempo de inicio de JVM.
--Xmx - Esta opción es para definir el tamaño máximo de pila de JVM, por ejemplo,Xmx2048m lo que significa que el tamaño máximo de almacenamiento dinámico de JVM será solo de 2 GB.
--XX:MetaspaceSize: Tamaño inicial del espacio Metaspace, si no se establece, el valor predeterminado es 20.79M, este tamaño inicial es el umbral que activa el primer GC completo de Metaspace, por ejemplo -XX: MetaspaceSize = 256M
--XX:MaxMetaspaceSize: El valor máximo de Metaspace, el tamaño no está limitado de forma predeterminada, pero se recomienda establecer el entorno en línea, por ejemplo -XX:MaxMetaspaceSize=256M
--XX:MinMetaspaceFreeRatio: Relación inactiva mínima. Cuando se produce GC en Metaspace, se calculará la relación inactiva de Metaspace. Si la relación inactiva (espacio libre / tamaño actual de Metaspace) es menor que este valor, se activará la expansión de Metaspace. El valor predeterminado es 40, que es 40%, por ejemplo -XX: MinMetaspaceFreeRatio = 40
--XX:MaxMetaspaceFreeRatio: Relación inactiva máxima. Cuando se produce GC en Metaspace, se calculará la relación inactiva de Metaspace. Si la relación inactiva (espacio libre / tamaño actual de Metaspace) es mayor que este valor, Metaspace se activará para liberar espacio. El valor predeterminado es 70, que es 70%, por ejemplo -XX: MaxMetaspaceFreeRatio = 70
+
+<p>-Xmx - Esta opción es para definir el tamaño máximo de pila de JVM, por ejemplo,Xmx2048m lo que significa que el tamaño máximo de almacenamiento dinámico de JVM será solo de 2 GB.
+
+<p>-XX:MetaspaceSize: Tamaño inicial del espacio Metaspace, si no se establece, el valor predeterminado es 20.79M, este tamaño inicial es el umbral que activa el primer GC completo de Metaspace, por ejemplo -XX: MetaspaceSize = 256M
+
+<p>-XX:MaxMetaspaceSize: El valor máximo de Metaspace, el tamaño no está limitado de forma predeterminada, pero se recomienda establecer el entorno en línea, por ejemplo -XX:MaxMetaspaceSize=256M
+
+<p>-XX:MinMetaspaceFreeRatio: Relación inactiva mínima. Cuando se produce GC en Metaspace, se calculará la relación inactiva de Metaspace. Si la relación inactiva (espacio libre / tamaño actual de Metaspace) es menor que este valor, se activará la expansión de Metaspace. El valor predeterminado es 40, que es 40%, por ejemplo -XX: MinMetaspaceFreeRatio = 40
+
+<p>-XX:MaxMetaspaceFreeRatio: Relación inactiva máxima. Cuando se produce GC en Metaspace, se calculará la relación inactiva de Metaspace. Si la relación inactiva (espacio libre / tamaño actual de Metaspace) es mayor que este valor, Metaspace se activará para liberar espacio. El valor predeterminado es 70, que es 70%, por ejemplo -XX: MaxMetaspaceFreeRatio = 70
 ```
 
 
