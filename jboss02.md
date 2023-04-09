@@ -631,15 +631,56 @@ JBOSS_CONSOLE_LOG="/var/log/jboss-eap/console.log"
 [root@jboss82 ~]# systemctl status jboss-eap-rhel
 ```
 
+Abrimos los mismos puertos del firewall
+```
+[root@jboss82 ~]# firewall-cmd --permanent --add-port=9990/tcp
+success
+[root@jboss82 ~]# firewall-cmd --permanent --add-port=9999/tcp
+success
+[root@jboss82 ~]# firewall-cmd --permanent --add-port=8080/tcp
+success
+[root@jboss81 ~]# firewall-cmd --reload
+success
+```
 Podemos validar que el servicio inicia solo con el sistema operativo al reiniciar el sistema
 ```
 [root@jboss82 ~]# init 6
 [root@jboss82 ~]# systemctl status jboss-eap-rhel
+[root@jboss82 ~]# top -u jboss-eap -b -n 1
 [root@jboss82 ~]# netstat -antup | grep LISTEN | grep java
 tcp        0      0 127.0.0.1:8443          0.0.0.0:*               LISTEN      1731/java
 tcp        0      0 127.0.0.1:9990          0.0.0.0:*               LISTEN      1731/java
 tcp        0      0 127.0.0.1:8080          0.0.0.0:*               LISTEN      1731/java
 ```
+
+Vemos que la instancia esta funcionando sobre la IP 127.0.0.1, con el jboss-cli podemos reconfigurarla para que ahora escuche sobre la IP de gestion 192.168.100.1X2, al reiniciar el servicio es normal que se desconecte la sesion de jboss-cli porque estamos cambiando de IP
+```
+[jboss-eap@jboss82 ~]$ bin/jboss-cli.sh -c
+[standalone@localhost:9990 /] /interface=public/:write-attribute(name=inet-address,value=192.168.100.182)
+{
+    "outcome" => "success",
+    "response-headers" => {
+        "operation-requires-reload" => true,
+        "process-state" => "reload-required"
+    }
+}
+
+[standalone@localhost:9990 /] /interface=management/:write-attribute(name=inet-address,value=192.168.100.182)
+{
+    "outcome" => "success",
+    "response-headers" => {
+        "operation-requires-reload" => true,
+        "process-state" => "reload-required"
+    }
+}
+
+[standalone@localhost:9990 /] reload
+Failed to establish connection in 6024ms
+
+[disconnected /] exit
+```
+
+
 
 
 
