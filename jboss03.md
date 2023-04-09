@@ -15,32 +15,61 @@
 <br><strong>- JBoss desplegado</strong>
 </p>
 
-<strong><h3>## Implementar aplicaciones via CLI</h3></strong>
+<strong><h3>## Implementar aplicaciones vía CLI</h3></strong>
 
-Para desplegar aplicaciones aplicaciones via cli, primero descargamos un proyecto en formato WAR a nuestro servidor jbossX2
-
+Para desplegar aplicaciones aplicaciones vía cli, primero descargamos un proyecto en formato WAR a nuestro servidor jbossX2
+```
 [jboss-eap@jboss82 ~]$ cd /tmp
 [jboss-eap@jboss82 tmp]$ wget ftp://192.168.100.203/jboss/sample.war
 100%[===========================================>] 4,606       --.-K/s   in 0s
 [jboss-eap@jboss82 tmp]$ cd
+```
 
+Luego nos conectamos al jboss-cli con la IP de gestión
+```
+[jboss-eap@jboss82 ~]$ bin/jboss-cli.sh
+You are disconnected at the moment. Type 'connect' to connect to the server or 'help' for the list of supported commands.
+[disconnected /] connect 192.168.100.182
+[standalone@192.168.100.182:9990 /] deploy /tmp/sample.war
+[standalone@192.168.100.182:9990 /] deployment-info
+NAME       RUNTIME-NAME PERSISTENT ENABLED STATUS
+sample.war sample.war   true       true    OK
+```
 
+Examinamos el despliegue desde un navegador con el url http://192.168.100.1X2:8080/sample
 
-La documentación de Red Hat sobre los productos JBoss, sugiere cumplir los siguientes requisitos alineado a las buenas practicas de implementación
+<IMAGEN JBOSS08>
 
-<br>- Servidor RHEL con una instalación orientada a servicios
-<br>- Descargar el ultimo instalador de JBoss disponible con sus respectivos parches acumulativos
-<br>- Implementar la versión de Java compatible con la version de JBoss EAP disponible
-<br>- Reservar un usuario no-root dedicado al servicio jboss
-<br>- Mantener las buenas practicas de seguridad(no desactivar firewall o selinux, no usar chmod 777, etc)
+<strong><h3>## Implementar aplicaciones vía GUI</h3></strong>
 
+Al igual que el CLI podemos desplegar apps en formato war desde el GUI, en la seccion DEPLOYMENTS > ADD > UPLOAD
 
-<h3><strong>Laboratorio 03</strong></h3>
+<IMAGEN JBOSS09>
+
+Desde nuestro equipo anydesk, descargamos y seleccionamos el proyecto calendar.war
+
+<IMAGEN JBOSS10>
+
+Dejamos el proyecto en ENABLED
+
+<IMAGEN JBOSS11>
+
+Al igual que el proyecto anterior, lo validamos con un navegador en el url http://192.168.100.1X2:8080/calendar
+
+<IMAGEN JBOSS12>
+
+También podemos verificar los despliegues vía GUI
+```
+[standalone@192.168.100.182:9990 /] deployment-info
+NAME         RUNTIME-NAME PERSISTENT ENABLED STATUS
+calendar.war calendar.war true       true    OK
+sample.war   sample.war   true       true    OK
+```
+
+<h3><strong>Laboratorio</strong></h3>
 <br>En su sistema jbossX2 donde X es su numero de alumno:
-<br>- Actualice los parametros Xms y Xmx manipulando el archivo .CONF respectivo
-<br>- Agrege 3 parametros en el system properties via GUI
-<br>- Agrege 3 parametros en el system properties via CLI
-<br>- Reinicie su sistema y verifique que todas sus configuraciones son persistentes
+<br>- Despliegue el proyecto sample.war via CLI
+<br>- Despliegue el proyecto calendar.war via GUI
 <br>
 
 
