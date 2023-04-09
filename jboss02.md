@@ -726,6 +726,39 @@ Vuelva a validar los parametros en el log
   JAVA_OPTS:  -server -verbose:gc -Xloggc:"/opt/jboss-eap/standalone/log/gc.log" -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=3M -XX:-TraceClassUnloading -Xms2048m -Xmx3072m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true
 ```
 
+Agregamos algunas configuraciones globales para la plataforma en la consola web en la seccion CONFIGURATION > SYSTEM PROPERTIES > VIEW > ADD
+
+<IMAGEN JBOSS06>
+
+Con el jboss-cli podemos validar esos parametros globales
+```
+[jboss-eap@jboss82 ~]$ bin/jboss-cli.sh
+You are disconnected at the moment. Type 'connect' to connect to the server or 'help' for the list of supported commands.
+[disconnected /] connect 192.168.100.182
+[standalone@192.168.100.182:9990 /] ls /system-property=test01
+value=1024
+
+[standalone@192.168.100.182:9990 /] ls /system-property=test02
+value=2048
+
+[standalone@192.168.100.182:9990 /] ls /system-property=test03
+value=3072
+```
+
+Tambien podemos crear nuevos parametros
+```
+[standalone@192.168.100.182:9990 /] /system-property=test04:add(value=32)
+{"outcome" => "success"}
+
+[standalone@192.168.100.182:9990 /] /system-property=test05:add(value=64)
+{"outcome" => "success"}
+
+[standalone@192.168.100.182:9990 /] /system-property=test06:add(value=128)
+{"outcome" => "success"}
+```
+
+
+
 
 
 
