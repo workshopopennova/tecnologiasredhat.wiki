@@ -610,6 +610,37 @@ yes/no? yes
 To represent the user add the following to the server-identities definition <secret value="UGFzc3cwcmQk" />
 ```
 
+Ahora con un terminal root, vamos a crear el servicio jboss como parte del sistema operativo
+```
+[root@jboss82 ~]# cp /opt/jboss-eap/bin/init.d/jboss-eap.conf /etc/default/
+[root@jboss82 ~]# cp /opt/jboss-eap/bin/init.d/jboss-eap-rhel.sh /etc/init.d/
+[root@jboss82 ~]# vi /etc/default/jboss-eap.conf
+JBOSS_HOME="/opt/jboss-eap"
+JBOSS_USER=jboss-eap
+JBOSS_MODE=standalone
+JBOSS_CONFIG=standalone.xml
+STARTUP_WAIT=60
+SHUTDOWN_WAIT=60
+JBOSS_CONSOLE_LOG="/var/log/jboss-eap/console.log"
+[root@jboss82 ~]# chmod +x /etc/init.d/jboss-eap-rhel.sh
+[root@jboss82 ~]# chkconfig --add jboss-eap-rhel.sh
+[root@jboss82 ~]# systemctl daemon-reload
+[root@jboss82 ~]# systemctl enable jboss-eap-rhel.sh
+[root@jboss82 ~]# chkconfig jboss-eap-rhel.sh on
+[root@jboss82 ~]# systemctl start jboss-eap-rhel
+[root@jboss82 ~]# systemctl status jboss-eap-rhel
+```
+
+Podemos validar que el servicio inicia solo con el sistema operativo al reiniciar el sistema
+```
+[root@jboss82 ~]# init 6
+[root@jboss82 ~]# systemctl status jboss-eap-rhel
+[root@jboss82 ~]# netstat -antup | grep LISTEN | grep java
+tcp        0      0 127.0.0.1:8443          0.0.0.0:*               LISTEN      1731/java
+tcp        0      0 127.0.0.1:9990          0.0.0.0:*               LISTEN      1731/java
+tcp        0      0 127.0.0.1:8080          0.0.0.0:*               LISTEN      1731/java
+```
+
 
 
 
