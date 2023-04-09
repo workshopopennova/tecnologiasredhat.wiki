@@ -715,7 +715,7 @@ Con un terminal como root, modifique el parametro de JAVA_OPTS en
 [root@jboss82 ~]# vi /opt/jboss-eap/bin/standalone.conf
 ```
 
-Para que Xmx sea 2048m y Xms a 3072m y reinicie el servicio de jboss
+Para que Xms sea 2048m y Xmx a 3072m y reinicie el servicio de jboss
 ```
 [root@jboss82 ~]# systemctl restart jboss-eap-rhel
 ```
