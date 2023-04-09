@@ -513,7 +513,7 @@ Podemos ir a terminal donde la instancia de jboss esta funcionando y cerramos el
 Actualizamos el navegador de la consola de jboss y verificamos de nuevo el status
 <IMAGEN JBOSS06>
 
-<h3><strong>Laboratorio</strong></h3>
+<h3><strong>Laboratorio 01</strong></h3>
 <br>En su sistema jbossX1 donde X es su numero de alumno:
 <br>- Implemente la instancia de JBoss 6.4
 <br>- Detenga la instancia de jboss 6.4 e implemente la instancia de JBoss 7.4
@@ -681,6 +681,13 @@ Failed to establish connection in 6024ms
 ```
 
 Ahora puede gestionar la instancia de JBoss por el url http://192.168.100.1X2:9990 con las credenciales admin/Passw0rd$
+
+<h3><strong>Laboratorio 02</strong></h3>
+<br>En su sistema jbossX2 donde X es su numero de alumno:
+<br>- Implemente la instancia de JBoss 7.4 usando el instalador ZIP
+<br>- La instancia debe estar configurada para funcionar con la IP 192.168.100.1X2
+<br>- La instancia debera iniciar automaticamente con el sistema operativo
+
 
 
 <p><br><a href="idm">volver</a></p>
