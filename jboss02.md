@@ -551,6 +551,69 @@ Descargamos el instalador de JBoss 7.4 pero en formato ZIP desde el ftp del salo
 [root@jboss82 tmp]# cd
 ```
 
+Ahora cambiamos al usuario jboss-eap y descomprimimos el instalador de jboss en zip
+```
+[root@jboss82 ]# su - jboss-eap
+[jboss-eap@jboss82 ~]$ cd /opt/jboss-eap/
+[jboss-eap@jboss82 ~]$ unzip /tmp/jboss-eap-7.4.0.zip
+[jboss-eap@jboss82 ~]$ mv jboss-eap-7.4/* .
+[jboss-eap@jboss82 ~]$ mv jboss-eap-7.4/.installation/ .
+[jboss-eap@jboss82 ~]$ mv jboss-eap-7.4/.well-known/ .
+[jboss-eap@jboss82 ~]$ rmdir jboss-eap-7.4/
+[jboss-eap@jboss82 ~]$ ll
+total 528
+drwxr-xr-x. 3 jboss-eap jboss-eap     27 Jun 23  2021 appclient
+drwxr-xr-x. 4 jboss-eap jboss-eap   4096 Jun 23  2021 bin
+drwxr-xr-x. 5 jboss-eap jboss-eap     52 Jun 23  2021 docs
+drwxr-xr-x. 4 jboss-eap jboss-eap     38 Jun 23  2021 domain
+-rw-r--r--. 1 jboss-eap jboss-eap    419 Jun 23  2021 JBossEULA.txt
+-rw-r--r--. 1 jboss-eap jboss-eap 496975 Jun 23  2021 jboss-modules.jar
+-rw-r--r--. 1 jboss-eap jboss-eap  26530 Jun 23  2021 LICENSE.txt
+drwxr-xr-x. 3 jboss-eap jboss-eap     44 Jun 23  2021 migration
+drwxr-xr-x. 3 jboss-eap jboss-eap     20 Jun 23  2021 modules
+drwxr-xr-x. 6 jboss-eap jboss-eap     68 Jun 23  2021 standalone
+-rw-r--r--. 1 jboss-eap jboss-eap     65 Jun 23  2021 version.txt
+drwxr-xr-x. 4 jboss-eap jboss-eap    158 Jun 23  2021 welcome-content
+```
+
+Creamos un usuario admin para la instancia
+```
+[jboss-eap@jboss82 ~]$ bin/add-user.sh
+
+What type of user do you wish to add?
+ a) Management User (mgmt-users.properties)
+ b) Application User (application-users.properties)
+(a): a
+
+Enter the details of the new user to add.
+Using realm 'ManagementRealm' as discovered from the existing property files.
+Username : admin
+User 'admin' already exists and is disabled, would you like to...
+ a) Update the existing user password and roles
+ b) Enable the existing user
+ c) Type a new username
+(a): a
+Password recommendations are listed below. To modify these restrictions edit the add-user.properties configuration file.
+ - The password should be different from the username
+ - The password should not be one of the following restricted values {root, admin, administrator}
+ - The password should contain at least 8 characters, 1 alphabetic character(s), 1 digit(s), 1 non-alphanumeric symbol(s)
+Password : Passw0rd$
+Re-enter Password : Passw0rd$
+What groups do you want this user to belong to? (Please enter a comma separated list, or leave blank for none)[  ]:
+Updated user 'admin' to file '/opt/jboss-eap/standalone/configuration/mgmt-users.properties'
+Updated user 'admin' to file '/opt/jboss-eap/domain/configuration/mgmt-users.properties'
+Updated user 'admin' with groups  to file '/opt/jboss-eap/standalone/configuration/mgmt-groups.properties'
+Updated user 'admin' with groups  to file '/opt/jboss-eap/domain/configuration/mgmt-groups.properties'
+Is this new user going to be used for one AS process to connect to another AS process?
+e.g. for a slave host controller connecting to the master or for a Remoting connection for server to server Jakarta Enterprise Beans calls.
+yes/no? yes
+To represent the user add the following to the server-identities definition <secret value="UGFzc3cwcmQk" />
+```
+
+
+
+
+
 
 
 
