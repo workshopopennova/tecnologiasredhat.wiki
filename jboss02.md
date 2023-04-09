@@ -680,17 +680,7 @@ Failed to establish connection in 6024ms
 [disconnected /] exit
 ```
 
-
-
-
-
-
-
-
-
-
-
-
+Ahora puede gestionar la instancia de JBoss por el url http://192.168.100.1X2:9990 con las credenciales admin/Passw0rd$
 
 
 <p><br><a href="idm">volver</a></p>
