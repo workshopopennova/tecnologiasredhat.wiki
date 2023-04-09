@@ -1,25 +1,30 @@
-<h1>Instalación de instancias standalone</h1>
+<h1>Despliegue de aplicaciones</h1>
 
 <p>
 <strong>Meta:</strong>
-<br>Entender el proceso de implementación de instancias de JBoss EAP.
+<br>Entender el proceso de despliegue de aplicaciones sobre JBoss EAP.
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Implementar Red Hat JBoss EAP
-<br>- Configurar instancias de JBoss EAP con diferentes metodos
+<br>- Implementar aplicaciones via GUI
+<br>- Implementar aplicaciones via CLI
 </p>
 <p>
-<strong>Secciones:</strong>
-<br>- Instalación de Jboss a traves del JAR
-<br>- Instalación de Red Hat IDM avanzada
-</p>
 
 <strong>Requisitos:</strong>
-<br><strong>- Sistema Operativo RHEL 7.9</strong>
+<br><strong>- JBoss desplegado</strong>
 </p>
 
-<strong><h3>## Requisitos de instalación del servidor Red Hat JBoss</h3></strong>
+<strong><h3>## Implementar aplicaciones via CLI</h3></strong>
+
+Para desplegar aplicaciones aplicaciones via cli, primero descargamos un proyecto en formato WAR a nuestro servidor jbossX2
+
+[jboss-eap@jboss82 ~]$ cd /tmp
+[jboss-eap@jboss82 tmp]$ wget ftp://192.168.100.203/jboss/sample.war
+100%[===========================================>] 4,606       --.-K/s   in 0s
+[jboss-eap@jboss82 tmp]$ cd
+
+
 
 La documentación de Red Hat sobre los productos JBoss, sugiere cumplir los siguientes requisitos alineado a las buenas practicas de implementación
 
