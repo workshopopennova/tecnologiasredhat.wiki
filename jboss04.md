@@ -15,7 +15,105 @@
 <br><strong>- JBoss desplegado</strong>
 </p>
 
-<strong><h3>## Implementar aplicaciones vía CLI</h3></strong>
+<strong><h3>## Subsistema Datasource</h3></strong>
+
+El susbsistema datasource nos permite gestionar las conexiones a la base de datos via el servidor JBoss EAP, por lo tanto, podremos gestionar parámetros de conexión a la base de datos y monitorizar comportamientos que permitan obtener información sobre como afinar las aplicaciones.
+
+Como primer paso para la implementación del datasource, implementamos un servidor postgresql en el server jbossX1
+Primero habilitamos un repositorio para obtener la base de datos postgres en version 9.12
+```
+[root@jboss81 ~]# vi /etc/yum.repos.d/pgsql.repo
+[pgsql]
+name=pgsql
+enabled=1
+baseurl=ftp://192.168.100.203/pgsql
+gpgcheck=0
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+```
+
+Instalamos y configuramos el servidor
+```
+[root@jboss81 ~]# yum install postgresql12 postgresql12-server postgresql12-contrib postgresql12-libs -y
+[root@jboss81 ~]# /usr/pgsql-12/bin/postgresql-12-setup initdb
+[root@jboss81 ~]# systemctl enable postgresql-12.service
+[root@jboss81 ~]# systemctl start postgresql-12.service
+```
+
+Con el servidor instalado, creamos un usuario y base de datos nueva, se recomienda usar su usuario personal
+```
+[root@jboss81 ~]# su - postgres
+-bash-4.2$ psql
+psql (12.14)
+Type "help" for help.
+
+postgres=# create user andy with password 'redhat';
+CREATE ROLE
+postgres=# create database dvdrental owner=andy;
+CREATE DATABASE
+postgres=# alter user andy with superuser;
+ALTER ROLE
+postgres=# \du
+                                   List of roles
+ Role name |                         Attributes                         | Member of
+-----------+------------------------------------------------------------+-----------
+ andy      | Superuser                                                  | {}
+ postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+
+postgres=# \q
+-bash-4.2$ exit
+logout
+```
+
+Obtenemos la data de dvdrental desde el ftp del salon
+```
+[root@jboss81 tmp]# wget ftp://192.168.100.203/jboss/dvdrental.tar
+100%[===========================================>] 2,835,456   --.-K/s   in 
+[root@jboss81 tmp]# cd
+```
+
+Ahora restauramos la información en la base de datos creada
+```
+[root@jboss81 ~]# su - postgres
+-bash-4.2$ pg_restore -U postgres -d dvdrental < /tmp/dvdrental.tar
+-bash-4.2$ exit
+logout
+```
+
+Finalmente le damos acceso remoto al usuario personal en la base de datos dvdrental a la red del salón
+```
+[root@jboss81 ~]# vi /var/lib/pgsql/12/data/postgresql.conf
+listen_addresses = '*' 
+[root@jboss81 ~]# vi /var/lib/pgsql/12/data/pg_hba.conf
+host dvdrental andy 192.168.100.0/24 md5
+[root@jboss81 ~]# systemctl restart postgresql-12.service
+[root@jboss81 ~]# firewall-cmd --permanent --add-port=5432/tcp
+success
+[root@jboss81 ~]# firewall-cmd --reload
+success
+```
+
+Para validar el acceso a la base de datos de forma remota, usamos el equipo jbossX2 para iniciar una sesión remota a jbossx1
+```
+[root@jboss82 ~]# yum install -y postgresql 
+[root@jboss82 ~]# psql -h 192.168.100.181 -U andy -d dvdrental
+Password for user andy:
+psql (9.2.24, server 12.14)
+
+dvdrental=# select * from actor;
+ actor_id | first_name  |  last_name   |      last_update
+----------+-------------+--------------+------------------------
+        1 | Penelope    | Guiness      | 2013-05-26 14:47:57.62
+        2 | Nick        | Wahlberg     | 2013-05-26 14:47:57.62
+        3 | Ed          | Chase        | 2013-05-26 14:47:57.62
+        4 | Jennifer    | Davis        | 2013-05-26 14:47:57.62
+        5 | Johnny      | Lollobrigida | 2013-05-26 14:47:57.62
+
+dvdrental=# \q
+```
+
+
+
+
 
 Para desplegar aplicaciones aplicaciones vía cli, primero descargamos un proyecto en formato WAR a nuestro servidor jbossX2
 ```
