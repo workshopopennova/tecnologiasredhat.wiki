@@ -126,9 +126,35 @@ You are disconnected at the moment. Type 'connect' to connect to the server or '
 {"outcome" => "success"}
 ```
 
-Podemos verificar la disponibilidad del driver en la sección CONFIGURATION > SUBSYSTEMS > DATASOURCES  > JDBC DRIVERS
+Podemos verificar la disponibilidad del driver en la sección CONFIGURATION > SUBSYSTEMS > DATASOURCES  > JDBC DRIVERS en algunos casos es necesario hacer un RELOAD a la instancia en la seccion RUNTIME
 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss13.png?raw=true"></p>
+
+Con el driver de postgres habilitado, creamos un nuevo datasource en la sección CONFIGURATION > SUBSYSTEMS > DATASOURCES  > DATASOURCES  > ADD DATASOURCE
+ 
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss14.png?raw=true"></p>
+
+Seleccionamos postgresql
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss15.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss16.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss17.png?raw=true"></p>
+
+Cambiamos los datos por nuestra base de datos personal en jbossX1
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss18.png?raw=true"></p>
+
+Hacemos una prueba a la conexión
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss19.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss20.png?raw=true"></p>
+
+Finalizamos la creación del datasource, de ser necesario haga reload a su instancia
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss21.png?raw=true"></p>
+
+
+
+
+
+
 
 
 
