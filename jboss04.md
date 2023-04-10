@@ -1,4 +1,4 @@
-<h1>Despliegue de aplicaciones</h1>
+<h1>Subsistemas basicos</h1>
 
 <p>
 <strong>Meta:</strong>
