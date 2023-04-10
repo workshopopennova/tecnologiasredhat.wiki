@@ -290,7 +290,7 @@ success
 
 Ahora podemos abrir un navegador e intentar conectarnos a la plataforma http://192.168.100.1X1:9990 con el usuario y contraseña de instalacion admin/Passw0rd$
 
-<IMAGEN 01>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/jboss_images/jboss01.png?raw=true"></p>
 
 Tambien podemos ver la aplicacion defualt de jboss en la urlhttp://192.168.100.1X1:8080
 
