@@ -38,25 +38,25 @@ sample.war sample.war   true       true    OK
 
 Examinamos el despliegue desde un navegador con el url http://192.168.100.1X2:8080/sample
 
-<IMAGEN JBOSS08>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss08.png?raw=true"></p>
 
 <strong><h3>## Implementar aplicaciones vía GUI</h3></strong>
 
 Al igual que el CLI podemos desplegar apps en formato war desde el GUI, en la seccion DEPLOYMENTS > ADD > UPLOAD
 
-<IMAGEN JBOSS09>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss09.png?raw=true"></p>
 
 Desde nuestro equipo anydesk, descargamos y seleccionamos el proyecto calendar.war
 
-<IMAGEN JBOSS10>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss10.png?raw=true"></p>
 
 Dejamos el proyecto en ENABLED
 
-<IMAGEN JBOSS11>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss11.png?raw=true"></p>
 
 Al igual que el proyecto anterior, lo validamos con un navegador en el url http://192.168.100.1X2:8080/calendar
 
-<IMAGEN JBOSS12>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss12.png?raw=true"></p>
 
 También podemos verificar los despliegues vía GUI
 ```
