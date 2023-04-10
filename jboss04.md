@@ -66,6 +66,7 @@ logout
 
 Obtenemos la data de dvdrental desde el ftp del salon
 ```
+[root@jboss81 ~]# cd /tmp
 [root@jboss81 tmp]# wget ftp://192.168.100.203/jboss/dvdrental.tar
 100%[===========================================>] 2,835,456   --.-K/s   in 
 [root@jboss81 tmp]# cd
