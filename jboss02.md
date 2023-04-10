@@ -294,7 +294,7 @@ Ahora podemos abrir un navegador e intentar conectarnos a la plataforma http://1
 
 Tambien podemos ver la aplicacion defualt de jboss en la urlhttp://192.168.100.1X1:8080
 
-<IMAGEN 02>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss02.png?raw=true"></p>
 
 Recuerde que la instancia permanecera activa mientras el terminal de linux con el usuario jboss-eap este activo, para efectos de reemplazo de instancia a una version superior, detendremos ese proceso con CONTROL+C
 ```
@@ -470,15 +470,15 @@ En el mismo terminal del usuario jboss-eap ejecutamos el script de inicio de ins
 
 Como los puertos de jboss y el firewall son los mismos del ejercicio anterior, abra directamente la consola de JBoss y valide el acceso con el usuario admin y clave Passw0rd$ en el url http://192.168.100.181:9990
 
-<IMAGEN JBOSS03>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss03.png?raw=true"></p>
 
 Tambien puede valiar el deployment default en http://192.168.100.181:8080
 
-<IMAGEN JBOSS04>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss04.png?raw=true"></p>
 
 Podemos revisar algunos componentes de la instancia, por ejemplo en la seccion RUNTIME > Instancia jbossX1 > status podemos ver la version de Java con la que esta funcionando la instancia
 
-<IMAGEN JBOSS05>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss05.png?raw=true"></p>
 
 Por requerimiento del administrador de acplicaciones debemos reemplazar esa version de java por una entregada por IBM en la ruta ftp://192.168.100.203/jboss/java-1.8.0-ibm-1.8.0.7.20-1jpp.1.el7.x86_64.rpm
 
@@ -511,7 +511,8 @@ Podemos ir a terminal donde la instancia de jboss esta funcionando y cerramos el
 ```
 
 Actualizamos el navegador de la consola de jboss y verificamos de nuevo el status
-<IMAGEN JBOSS06>
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss06.png?raw=true"></p>
 
 <h3><strong>Laboratorio 01</strong></h3>
 <br>En su sistema jbossX1 donde X es su numero de alumno:
@@ -728,7 +729,7 @@ Vuelva a validar los parametros en el log
 
 Agregamos algunas configuraciones globales para la plataforma en la consola web en la seccion CONFIGURATION > SYSTEM PROPERTIES > VIEW > ADD
 
-<IMAGEN JBOSS07>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss07.png?raw=true"></p>
 
 Con el jboss-cli podemos validar esos parametros globales
 ```
