@@ -126,11 +126,11 @@ You are disconnected at the moment. Type 'connect' to connect to the server or '
 {"outcome" => "success"}
 ```
 
-Podemos verificar la disponibilidad del driver en la sección CONFIGURATION > SUBSYSTEMS > DATASOURCES  > JDBC DRIVERS en algunos casos es necesario hacer un RELOAD a la instancia en la seccion RUNTIME
+Podemos verificar la disponibilidad del driver en la sección CONFIGURATION > SUBSYSTEMS > DATASOURCES & DRIVERS > JDBC DRIVERS en algunos casos es necesario hacer un RELOAD a la instancia en la seccion RUNTIME
 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss13.png?raw=true"></p>
 
-Con el driver de postgres habilitado, creamos un nuevo datasource en la sección CONFIGURATION > SUBSYSTEMS > DATASOURCES  > DATASOURCES  > ADD DATASOURCE
+Con el driver de postgres habilitado, creamos un nuevo datasource en la sección CONFIGURATION > SUBSYSTEMS > DATASOURCES & DRIVERS > DATASOURCES  > ADD DATASOURCE
  
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss14.png?raw=true"></p>
 
