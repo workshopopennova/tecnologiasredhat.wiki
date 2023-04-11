@@ -150,6 +150,25 @@ Hacemos una prueba a la conexión
 Finalizamos la creación del datasource, de ser necesario haga reload a su instancia
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss21.png?raw=true"></p>
 
+Con la implementación del datasource de postgresql, nos apoyamos en la documentación de Red Hat para incluir la llamada al datasource como parte del código de programación de aplicaciones, se muestra un ejemplo del proyecto testDS que usa esta programación
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss22.png?raw=true"></p>
+
+Desde la ruta ftp://192.168.100.203/jboss/testDS.war descargamos el aplicativo y lo desplegamos en el jbossX2
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss23.png?raw=true"></p>
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss24.png?raw=true"></p>
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss25.png?raw=true"></p>
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss26.png?raw=true"></p>
+
+Validamos el app testDS ingresando al url http://192.168.100.1X2:8080/testDS y validamos la consulta de base de datos vía datasource
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss27.png?raw=true"></p>
+
+
+
+
+
 
 
 
