@@ -166,8 +166,10 @@ Verificamos los detalles del handler con
 ```
 
 Desde el CLI creamos un ASYNC HANDLER como sub-handler del FILE_BY_SIZE
+```
 /subsystem=logging/async-handler=ASYNC:add(level=INFO,queue-length=1024,overflow-action=BLOCK,subhandlers=[FILE_BY_SIZE])
 /subsystem=logging/root-logger=ROOT:add-handler(name=ASYNC)
+```
 
 Ahora abrimos un terminal para ver el log nuevo en tiempo real
 ```
