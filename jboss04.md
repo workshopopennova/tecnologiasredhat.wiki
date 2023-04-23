@@ -18,7 +18,7 @@
 
 <strong><h3>## Subsistema Logging</h3></strong>
 
-Antes de realizar cualquier operacion, hacemos un respaldo temporal de nuestra instancia de jboss
+Antes de realizar cualquier operación, hacemos un respaldo temporal de nuestra instancia de jboss
 ```
 [jboss-eap@server02 ~]$ tar -czvf standalone_bk01.tar.gz standalone/
 ```
@@ -39,7 +39,7 @@ You are disconnected at the moment. Type 'connect' to connect to the server or '
 [standalone@192.168.10.142:9990 /] /subsystem=logging/log-file=server.log:read-log-file
 ```
 
-De igual manera, los logs pueden explorarse desde la GUI en la seccion RUNTIME > SERVER > LOG FILES > server.log
+De igual manera, los logs pueden explorarse desde la GUI en la sección RUNTIME > SERVER > LOG FILES > server.log
 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss28.png?raw=true"></p>
 
@@ -81,11 +81,11 @@ Esta es una combinación de los controladores de registro periódicos y de tama�
 <br>Un controlador de registro asíncrono es un controlador de registro contenedor que proporciona un comportamiento asíncrono para uno o más controladores de registro. Esto es útil para los controladores de registro que pueden tener una latencia alta u otros problemas de rendimiento, como escribir un archivo de registro en un sistema de archivos de red.
 
 
-Podemos revisar los handlers disponibles en la seccion CONFIGURATION > SUBSYSTEMS > LOGGING > CONFIGURATION > VIEW
+Podemos revisar los handlers disponibles en la sección CONFIGURATION > SUBSYSTEMS > LOGGING > CONFIGURATION > VIEW
 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss29.png?raw=true"></p>
 
-Luego ingresar a la seccion de HANDLER
+Luego ingresar a la sección de HANDLER
 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss30.png?raw=true"></p>
 
@@ -112,7 +112,7 @@ Vemos los detalles del console-handler que es un handler activado por default en
 }
 ```
 
-Vamos a crear un SIZE HANDLER inggresando a la seccion CONFIGURATION > SUBSYSTEMS > LOGGING > CONFIGURATION > VIEW --> HANDLER > SIZE HANDLER
+Vamos a crear un SIZE HANDLER ingresando a la seccion CONFIGURATION > SUBSYSTEMS > LOGGING > CONFIGURATION > VIEW --> HANDLER > SIZE HANDLER
 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss32.png?raw=true"></p>
 
@@ -124,7 +124,7 @@ Ingresamos los siguientes datos
 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss34.png?raw=true"></p>
 
-Verificamos la creacion del log en el sistema operativo
+Verificamos la creación del log en el sistema operativo
 ```
 [jboss-eap@server02 ~]$ ll /opt/jboss-eap/standalone/log/
 total 240
@@ -177,14 +177,14 @@ Ahora abrimos un terminal para ver el log nuevo en tiempo real
 ```
 
 Al mismo tiempo, desde el CLI hacemos un reload a la instancia y vemos como el nuevo log obtiene eventos
-[jboss-eap@server02 ~]$ tail -f /opt/jboss-eap/standalone/log/production-server.log
 ```
+[jboss-eap@server02 ~]$ tail -f /opt/jboss-eap/standalone/log/production-server.log
 [standalone@192.168.10.142:9990 /] reload
 ```
 
 Cambiamos el nivel de logging del handler, el detalle de los niveles se pueden ver en https://access.redhat.com/documentation/es-es/red_hat_jboss_enterprise_application_platform/7.0/html/configuration_guide/logging_with_jboss_eap
 
-Verificamos la disponibilidad y confugracion del root-logger
+Verificamos la disponibilidad y configuración del root-logger
 ```
 [standalone@192.168.10.142:9990 /] /subsystem=logging/root-logger=ROOT:read-resource
 {
