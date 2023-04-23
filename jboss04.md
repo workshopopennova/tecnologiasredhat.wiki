@@ -51,34 +51,34 @@ El registro de recolección de basura registra toda la actividad de recolección
 La ubicación del registro de recolección de elementos no utilizados es EAP_HOME/standalone/log/gc.log.DIGIT.current. Los registros de recolección de basura están limitados a 3 MB cada uno y se rotan hasta cinco archivos.
 
 
-Log Handlers
-Los controladores de registro (Log Handlers) definen cómo se registran los mensajes de registro capturados. Los tipos de controladores de registro disponibles son consola, archivo, periódico, tamaño, tamaño periódico, syslog, personalizado y asíncrono.
+<br><strong>Log Handlers</strong>
+<br>Los controladores de registro (Log Handlers) definen cómo se registran los mensajes de registro capturados. Los tipos de controladores de registro disponibles son consola, archivo, periódico, tamaño, tamaño periódico, syslog, personalizado y asíncrono.
 
-Console
-Un controlador de registro de la consola escribe mensajes de registro en el flujo de salida estándar o error estándar del sistema operativo. Estos mensajes se muestran cuando JBoss EAP se ejecuta desde una línea de comandos. Los mensajes de un controlador de registro de la consola no se guardan a menos que el sistema operativo esté configurado para capturar la salida estándar o el flujo de error estándar.
+<br><strong>Console</strong>
+<br>Un controlador de registro de la consola escribe mensajes de registro en el flujo de salida estándar o error estándar del sistema operativo. Estos mensajes se muestran cuando JBoss EAP se ejecuta desde una línea de comandos. Los mensajes de un controlador de registro de la consola no se guardan a menos que el sistema operativo esté configurado para capturar la salida estándar o el flujo de error estándar.
 
-File
-Un controlador de registro de archivos escribe mensajes de registro en un archivo especificado.
+<br><strong>File</strong>
+<br>Un controlador de registro de archivos escribe mensajes de registro en un archivo especificado.
 
-Periodic
-Un controlador de registro periódico escribe mensajes de registro en un archivo con nombre hasta que transcurre un período de tiempo específico. Una vez que ha transcurrido el período de tiempo, se cambia el nombre del archivo agregando la marca de tiempo especificada y el controlador continúa escribiendo en un archivo de registro recién creado con el nombre original.
+<br><strong>Periodic</strong>
+<br>Un controlador de registro periódico escribe mensajes de registro en un archivo con nombre hasta que transcurre un período de tiempo específico. Una vez que ha transcurrido el período de tiempo, se cambia el nombre del archivo agregando la marca de tiempo especificada y el controlador continúa escribiendo en un archivo de registro recién creado con el nombre original.
 
-Size
-Un controlador de registro de tamaño escribe mensajes de registro en un archivo con nombre hasta que el archivo alcanza un tamaño especificado. Cuando el archivo alcanza un tamaño específico, se le cambia el nombre con un sufijo numérico y el controlador continúa escribiendo en un archivo de registro recién creado con el nombre original. Cada controlador de registro de tamaño debe especificar el número máximo de archivos que se mantendrán de esta manera.
+<br><strong>Size</strong>
+<br>Un controlador de registro de tamaño escribe mensajes de registro en un archivo con nombre hasta que el archivo alcanza un tamaño especificado. Cuando el archivo alcanza un tamaño específico, se le cambia el nombre con un sufijo numérico y el controlador continúa escribiendo en un archivo de registro recién creado con el nombre original. Cada controlador de registro de tamaño debe especificar el número máximo de archivos que se mantendrán de esta manera.
 
-Periodic Size
-Un controlador de registro de tamaño periódico escribe mensajes de registro en un archivo con nombre hasta que el archivo alcanza el tamaño especificado o ha transcurrido el período de tiempo especificado. Luego, se cambia el nombre del archivo y el controlador continúa escribiendo en un archivo de registro recién creado con el nombre original.
+<br><strong>Periodic Size</strong>
+<br>Un controlador de registro de tamaño periódico escribe mensajes de registro en un archivo con nombre hasta que el archivo alcanza el tamaño especificado o ha transcurrido el período de tiempo especificado. Luego, se cambia el nombre del archivo y el controlador continúa escribiendo en un archivo de registro recién creado con el nombre original.
 
 Esta es una combinación de los controladores de registro periódicos y de tamaño y admite sus atributos combinados.
 
-Syslog
-Se puede usar un controlador de syslog para enviar mensajes a un servidor de registro remoto. Esto permite que múltiples aplicaciones envíen sus mensajes de registro al mismo servidor, donde todos pueden analizarse juntos.
+<br><strong>Syslog</strong>
+<br>Se puede usar un controlador de syslog para enviar mensajes a un servidor de registro remoto. Esto permite que múltiples aplicaciones envíen sus mensajes de registro al mismo servidor, donde todos pueden analizarse juntos.
 
-Custom
-Un controlador de registro personalizado le permite configurar nuevos tipos de controladores de registro que se han implementado. Un controlador personalizado debe implementarse como una clase de Java que se extiende java.util.logging.Handlery está contenida en un módulo. También puede usar un agregador Log4J como controlador de registro personalizado.
+<br><strong>Custom</strong>
+<br>Un controlador de registro personalizado le permite configurar nuevos tipos de controladores de registro que se han implementado. Un controlador personalizado debe implementarse como una clase de Java que se extiende java.util.logging.Handlery está contenida en un módulo. También puede usar un agregador Log4J como controlador de registro personalizado.
 
-Async
-Un controlador de registro asíncrono es un controlador de registro contenedor que proporciona un comportamiento asíncrono para uno o más controladores de registro. Esto es útil para los controladores de registro que pueden tener una latencia alta u otros problemas de rendimiento, como escribir un archivo de registro en un sistema de archivos de red.
+<br><strong>Async</strong>
+<br>Un controlador de registro asíncrono es un controlador de registro contenedor que proporciona un comportamiento asíncrono para uno o más controladores de registro. Esto es útil para los controladores de registro que pueden tener una latencia alta u otros problemas de rendimiento, como escribir un archivo de registro en un sistema de archivos de red.
 
 
 Podemos revisar los handlers disponibles en la seccion CONFIGURATION > SUBSYSTEMS > LOGGING > CONFIGURATION > VIEW
