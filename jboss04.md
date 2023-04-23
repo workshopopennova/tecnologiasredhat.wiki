@@ -15,6 +15,278 @@
 <br><strong>- JBoss desplegado</strong>
 </p>
 
+
+<strong><h3>## Subsistema Logging</h3></strong>
+
+Antes de realizar cualquier operacion, hacemos un respaldo temporal de nuestra instancia de jboss
+```
+[jboss-eap@server02 ~]$ tar -czvf standalone_bk01.tar.gz standalone/
+```
+
+De forma predeterminada, todas las entradas de registro de JBoss EAP se escriben en el server.log. La ubicación de este archivo depende de su modo operativo.
+
+STANDALONE :EAP_HOME/standalone/log/server.log
+DOMAIN :EAP_HOME/domain/servers/SERVER_NAME/log/server.log
+
+
+Se pueden ver los logs del sistema usando el CLI con el comando /subsystem=logging/log-file=LOG_FILE_NAME:read-log-file
+
+Por ejemplo, para el caso de nuestro servidor jbossX2
+```
+[jboss-eap@server02 ~]$ bin/jboss-cli.sh
+You are disconnected at the moment. Type 'connect' to connect to the server or 'help' for the list of supported commands.
+[disconnected /] connect 192.168.10.142
+[standalone@192.168.10.142:9990 /] /subsystem=logging/log-file=server.log:read-log-file
+```
+
+De igual manera, los logs pueden explorarse desde la GUI en la seccion RUNTIME > SERVER > LOG FILES > server.log
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss28.png?raw=true"></p>
+
+Se pueden aplicar filtros, como por ejemplo, si deseamos ver las primeras 4 lineas del server.log
+/subsystem=logging/log-file=server.log:read-log-file(lines=5,tail=false)
+
+El registro de recolección de basura registra toda la actividad de recolección de basura en archivos de registro de texto sin formato. Estos archivos de registro pueden ser útiles para fines de diagnóstico. El registro de recolección de elementos no utilizados está habilitado de forma predeterminada para un servidor independiente JBoss EAP en todas las configuraciones admitidas, excepto el kit de desarrollo IBM Java.
+
+La ubicación del registro de recolección de elementos no utilizados es EAP_HOME/standalone/log/gc.log.DIGIT.current. Los registros de recolección de basura están limitados a 3 MB cada uno y se rotan hasta cinco archivos.
+
+
+Log Handlers
+Los controladores de registro (Log Handlers) definen cómo se registran los mensajes de registro capturados. Los tipos de controladores de registro disponibles son consola, archivo, periódico, tamaño, tamaño periódico, syslog, personalizado y asíncrono.
+
+Console
+Un controlador de registro de la consola escribe mensajes de registro en el flujo de salida estándar o error estándar del sistema operativo. Estos mensajes se muestran cuando JBoss EAP se ejecuta desde una línea de comandos. Los mensajes de un controlador de registro de la consola no se guardan a menos que el sistema operativo esté configurado para capturar la salida estándar o el flujo de error estándar.
+
+File
+Un controlador de registro de archivos escribe mensajes de registro en un archivo especificado.
+
+Periodic
+Un controlador de registro periódico escribe mensajes de registro en un archivo con nombre hasta que transcurre un período de tiempo específico. Una vez que ha transcurrido el período de tiempo, se cambia el nombre del archivo agregando la marca de tiempo especificada y el controlador continúa escribiendo en un archivo de registro recién creado con el nombre original.
+
+Size
+Un controlador de registro de tamaño escribe mensajes de registro en un archivo con nombre hasta que el archivo alcanza un tamaño especificado. Cuando el archivo alcanza un tamaño específico, se le cambia el nombre con un sufijo numérico y el controlador continúa escribiendo en un archivo de registro recién creado con el nombre original. Cada controlador de registro de tamaño debe especificar el número máximo de archivos que se mantendrán de esta manera.
+
+Periodic Size
+Un controlador de registro de tamaño periódico escribe mensajes de registro en un archivo con nombre hasta que el archivo alcanza el tamaño especificado o ha transcurrido el período de tiempo especificado. Luego, se cambia el nombre del archivo y el controlador continúa escribiendo en un archivo de registro recién creado con el nombre original.
+
+Esta es una combinación de los controladores de registro periódicos y de tamaño y admite sus atributos combinados.
+
+Syslog
+Se puede usar un controlador de syslog para enviar mensajes a un servidor de registro remoto. Esto permite que múltiples aplicaciones envíen sus mensajes de registro al mismo servidor, donde todos pueden analizarse juntos.
+
+Custom
+Un controlador de registro personalizado le permite configurar nuevos tipos de controladores de registro que se han implementado. Un controlador personalizado debe implementarse como una clase de Java que se extiende java.util.logging.Handlery está contenida en un módulo. También puede usar un agregador Log4J como controlador de registro personalizado.
+
+Async
+Un controlador de registro asíncrono es un controlador de registro contenedor que proporciona un comportamiento asíncrono para uno o más controladores de registro. Esto es útil para los controladores de registro que pueden tener una latencia alta u otros problemas de rendimiento, como escribir un archivo de registro en un sistema de archivos de red.
+
+
+Podemos revisar los handlers disponibles en la seccion CONFIGURATION > SUBSYSTEMS > LOGGING > CONFIGURATION > VIEW
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss29.png?raw=true"></p>
+
+Luego ingresar a la seccion de HANDLER
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss30.png?raw=true"></p>
+
+Vemos los detalles del console-handler que es un handler activado por default en el sistema
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss31.png?raw=true"></p>
+
+```
+[standalone@192.168.10.142:9990 /] /subsystem=logging/console-handler=CONSOLE:read-resource
+{
+    "outcome" => "success",
+    "result" => {
+        "autoflush" => true,
+        "enabled" => true,
+        "encoding" => undefined,
+        "filter" => undefined,
+        "filter-spec" => undefined,
+        "formatter" => "%d{HH:mm:ss,SSS} %-5p [%c] (%t) %s%e%n",
+        "level" => "INFO",
+        "name" => "CONSOLE",
+        "named-formatter" => "COLOR-PATTERN",
+        "target" => "System.out"
+    }
+}
+```
+
+Vamos a crear un SIZE HANDLER inggresando a la seccion CONFIGURATION > SUBSYSTEMS > LOGGING > CONFIGURATION > VIEW --> HANDLER > SIZE HANDLER
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss32.png?raw=true"></p>
+
+Agregamos un nuevo handler
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss33.png?raw=true"></p>
+
+Ingresamos los siguientes datos
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss34.png?raw=true"></p>
+
+Verificamos la creacion del log en el sistema operativo
+```
+[jboss-eap@server02 ~]$ ll /opt/jboss-eap/standalone/log/
+total 240
+-rw-r--r--. 1 jboss-eap jboss-eap      0 Apr 10 14:41 audit.log
+-rw-r--r--. 1 jboss-eap jboss-eap   3131 Apr 11 18:22 backupgc.log.current
+-rw-r--r--. 1 jboss-eap jboss-eap   2103 Apr 21 21:25 gc.log.0.current
+-rw-r--r--. 1 jboss-eap jboss-eap      0 Apr 21 22:12 production-server.log
+-rw-r--r--. 1 jboss-eap jboss-eap  49033 Apr 21 21:02 server.log
+-rw-r--r--. 1 jboss-eap jboss-eap 166445 Apr 10 23:08 server.log.2023-04-10
+-rw-r--r--. 1 jboss-eap jboss-eap  18028 Apr 11 18:22 server.log.2023-04-11
+```
+
+Verificamos los detalles del handler con
+```
+[standalone@192.168.10.142:9990 /] /subsystem=logging/size-rotating-file-handler=FILE_BY_SIZE:read-resource
+{
+    "outcome" => "success",
+    "result" => {
+        "append" => true,
+        "autoflush" => true,
+        "enabled" => true,
+        "encoding" => undefined,
+        "file" => {
+            "relative-to" => "jboss.server.log.dir",
+            "path" => "production-server.log"
+        },
+        "filter" => undefined,
+        "filter-spec" => undefined,
+        "formatter" => "%d{HH:mm:ss,SSS} %-5p [%c] (%t) %s%e%n",
+        "level" => "INFO",
+        "max-backup-index" => 1,
+        "name" => "FILE_BY_SIZE",
+        "named-formatter" => undefined,
+        "rotate-on-boot" => false,
+        "rotate-size" => "2m",
+        "suffix" => undefined
+    }
+}
+```
+
+Desde el CLI creamos un ASYNC HANDLER como sub-handler del FILE_BY_SIZE
+/subsystem=logging/async-handler=ASYNC:add(level=INFO,queue-length=1024,overflow-action=BLOCK,subhandlers=[FILE_BY_SIZE])
+/subsystem=logging/root-logger=ROOT:add-handler(name=ASYNC)
+
+Ahora abrimos un terminal para ver el log nuevo en tiempo real
+```
+[jboss-eap@server02 ~]$ tail -f /opt/jboss-eap/standalone/log/production-server.log
+```
+
+Al mismo tiempo, desde el CLI hacemos un reload a la instancia y vemos como el nuevo log obtiene eventos
+[jboss-eap@server02 ~]$ tail -f /opt/jboss-eap/standalone/log/production-server.log
+```
+[standalone@192.168.10.142:9990 /] reload
+```
+
+Cambiamos el nivel de logging del handler, el detalle de los niveles se pueden ver en https://access.redhat.com/documentation/es-es/red_hat_jboss_enterprise_application_platform/7.0/html/configuration_guide/logging_with_jboss_eap
+
+Verificamos la disponibilidad y confugracion del root-logger
+```
+[standalone@192.168.10.142:9990 /] /subsystem=logging/root-logger=ROOT:read-resource
+{
+    "outcome" => "success",
+    "result" => {
+        "filter" => undefined,
+        "filter-spec" => undefined,
+        "handlers" => [
+            "CONSOLE",
+            "FILE",
+            "ASYNC"
+        ],
+        "level" => "INFO"
+    }
+}
+```
+
+
+Observamos que se encuentra en level=INFO, abrimos en paralelo un terminal para ver el production-server.log en vivo y descargamos un WAR de prueba
+```
+[jboss-eap@server02 ~]$ cd /tmp
+[jboss-eap@server02 tmp]$ wget ftp://192.168.100.203/jboss/test.war
+[jboss-eap@server02 ~]$ cd
+[jboss-eap@server02 ~]$ tail -f /opt/jboss-eap/standalone/log/production-server.log
+```
+
+Antes de cambiar el nivel, con el CLI hacemos un despliegue de prueba solo para ver el log del terminal anterior
+```
+[standalone@192.168.10.142:9990 /] deploy /tmp/testDS.war
+[standalone@192.168.10.142:9990 /] undeploy testDS.war
+```
+
+Ahora cambiamos el level=ALL a level=DEBUG y volvamos a ejecutar acciones en el CLI
+```
+/subsystem=logging/size-rotating-file-handler=FILE_BY_SIZE:write-attribute(name=level,value=DEBUG)
+/subsystem=logging/async-handler=ASYNC:write-attribute(name=level,value=DEBUG)
+```
+
+Como el nivel de INFO del root logger tiene prioridad sobre el hanlder FILE y ASYNC; tambien cambiamos su nivel
+```
+/subsystem=logging/root-logger=ROOT:write-attribute(name=level,value=DEBUG)
+```
+
+Volvemos a hacer un deploy y undeploy para verificar el log
+```
+[standalone@192.168.10.142:9990 /] deploy /tmp/testDS.war
+[standalone@192.168.10.142:9990 /] undeploy testDS.war
+```
+
+Compare los resultados de los logs
+
+
+A fin de crear aplicaciones eficientes, cuyos eventos especificos sean monitoreados por reglas, categorias, filtros, etc, se utilizan logging-profiles, los cuales seran invocados por los programadores para su uso, por el lado del administrador creamos un nuevo profile
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss35.png?raw=true"></p>
+
+Nombramos al profile como test-profile
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss36.png?raw=true"></p>
+
+Creamos un nuevo file handler
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss37.png?raw=true"></p>
+
+Ingresamos los datos del file handler
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss38.png?raw=true"></p>
+
+Agregamos un nuevo category
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss39.png?raw=true"></p>
+
+Configuramos el category indicando que apunte al handler anterior test-profile
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss40.png?raw=true"></p>
+
+Agregamos un nuevo root-logger
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss41.png?raw=true"></p>
+
+Configuramos el root-logger apuntando tambien al hanlder test-profile
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss42.png?raw=true"></p>
+
+Como parte de la documentacion de redhat, se sugiere que a nivel de programacion la aplicacion registre el logging profile en el archivo MANIFEST.MF
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss43.png?raw=true"></p>
+
+Tambien se debe incluir el codigo en los elementos java que haga la llamada al logging
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss44.png?raw=true"></p>
+
+El instrucotor exporto el ejemplo anterior en un test.war disponible en ftp://192.168.100.203/jboss/test.war el cual debera desplegar
+
+Desde el JBOSS-CLI relea la instancia para que actualice los cambios
+```
+[standalone@192.168.10.142:9990 /] reload
+```
+
+Luego de desplegar el app test.war desde un terminal vea el log en tiempo real
+```
+[jboss-eap@server02 log]$ tail -f test-profile.log
+```
+
+Actualice la pagina test en su navegador y revise su log
+```
+[jboss-eap@server02 log]$ tail -f test-profile.log
+14:36:52,551 DEBUG [org.apache.jsp.index_jsp] (default task-1) Log generado para la aplicacion test
+14:36:53,188 DEBUG [org.apache.jsp.index_jsp] (default task-1) Log generado para la aplicacion test
+14:36:53,690 DEBUG [org.apache.jsp.index_jsp] (default task-1) Log generado para la aplicacion test
+```
+
 <strong><h3>## Subsistema Datasource</h3></strong>
 
 El susbsistema datasource nos permite gestionar las conexiones a la base de datos via el servidor JBoss EAP, por lo tanto, podremos gestionar parámetros de conexión a la base de datos y monitorizar comportamientos que permitan obtener información sobre como afinar las aplicaciones.
