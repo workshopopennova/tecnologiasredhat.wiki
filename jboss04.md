@@ -439,9 +439,221 @@ Desde la ruta ftp://192.168.100.203/jboss/testDS.war descargamos el aplicativo y
 Validamos el app testDS ingresando al url http://192.168.100.1X2:8080/testDS y validamos la consulta de base de datos vía datasource
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss27.png?raw=true"></p>
 
+<strong><h3>## Subsistema Datasource avanzado</h3></strong>
+
+Ademas de la conexion a la base de datos, el subsistema datasource permite gestionar esta conexion ofreciendo validaciones, restricciones, monitoreo, entre otros funciones, para demostrar esta configuracion avanzada implementamos una base de datos en el servidor jbossX1
+
+Instalamos el mariadb-server
+```
+[root@jboss81 ~]# yum install -y mariadb-server
+[root@jboss81 ~]# systemctl start mariadb
+[root@jboss81 ~]# systemctl enable mariadb
+```
+
+Como parte de las buenas practicas de instalacion, ejecutamos el script recomendado por mariadb
+```
+[root@jboss81 ~]# mysql_secure_installation
+
+NOTE: RUNNING ALL PARTS OF THIS SCRIPT IS RECOMMENDED FOR ALL MariaDB
+      SERVERS IN PRODUCTION USE!  PLEASE READ EACH STEP CAREFULLY!
+
+In order to log into MariaDB to secure it, we'll need the current
+password for the root user.  If you've just installed MariaDB, and
+you haven't set the root password yet, the password will be blank,
+so you should just press enter here.
+
+Enter current password for root (enter for none):
+OK, successfully used password, moving on...
+
+Setting the root password ensures that nobody can log into the MariaDB
+root user without the proper authorisation.
+
+Set root password? [Y/n] Y
+New password: redhat
+Re-enter new password: redhat
+Password updated successfully!
+Reloading privilege tables..
+ ... Success!
 
 
+By default, a MariaDB installation has an anonymous user, allowing anyone
+to log into MariaDB without having to have a user account created for
+them.  This is intended only for testing, and to make the installation
+go a bit smoother.  You should remove them before moving into a
+production environment.
 
+Remove anonymous users? [Y/n] Y
+ ... Success!
+
+Normally, root should only be allowed to connect from 'localhost'.  This
+ensures that someone cannot guess at the root password from the network.
+
+Disallow root login remotely? [Y/n] Y
+ ... Success!
+
+By default, MariaDB comes with a database named 'test' that anyone can
+access.  This is also intended only for testing, and should be removed
+before moving into a production environment.
+
+Remove test database and access to it? [Y/n] Y
+ - Dropping test database...
+ ... Success!
+ - Removing privileges on test database...
+ ... Success!
+
+Reloading the privilege tables will ensure that all changes made so far
+will take effect immediately.
+
+Reload privilege tables now? [Y/n] Y
+ ... Success!
+
+Cleaning up...
+
+All done!  If you've completed all of the above steps, your MariaDB
+installation should now be secure.
+
+Thanks for using MariaDB!
+```
+
+Finalmente reiniciamos el mariadb y abrimos el puerto del firewall
+```
+[root@jboss81 ~]# systemctl restart mariadb
+[root@jboss81 ~]# firewall-cmd --permanent --add-port=3306/tcp
+[root@jboss81 ~]# firewall-cmd --reload
+```
+
+Con la base de datos implementada, podemos crear una base de datos, un usuario perosnal y una conexion remota segura especificando la IP de origen, en este ejemplo le estamos dando permiso al usuario remoto andy desde la IP 192.168.100.182 que coincide con el jbossX2, debera customizar estos parametros a su estacion propia
+```
+[root@jboss81 ~]# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 2
+Server version: 5.5.68-MariaDB MariaDB Server
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> CREATE USER 'andy'@'192.168.100.182' IDENTIFIED BY 'redhat';
+Query OK, 0 rows affected (0.00 sec)
+
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON *.* TO 'andy'@'192.168.100.182' WITH GRANT OPTION;
+Query OK, 0 rows affected (0.00 sec)
+
+MariaDB [(none)]> FLUSH PRIVILEGES;
+Query OK, 0 rows affected (0.00 sec)
+
+MariaDB [(none)]> CREATE DATABASE alumnos;
+
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| alumnos            |
+| mysql              |
+| performance_schema |
++--------------------+
+4 rows in set (0.00 sec)
+
+MariaDB [(none)]> USE alumnos;
+Database changed
+MariaDB [alumnos]> CREATE TABLE mef (id INT NOT NULL, nombre CHAR(64));
+Query OK, 0 rows affected (0.00 sec)
+
+MariaDB [alumnos]> INSERT INTO mef (id, nombre) VALUES (1, 'Andy'),(2, 'Jaime'),(3, 'Alvaro');
+Query OK, 3 rows affected (0.00 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [alumnos]> select * from mef;
++----+--------+
+| id | nombre |
++----+--------+
+|  1 | Andy   |
+|  2 | Jaime  |
+|  3 | Alvaro |
++----+--------+
+3 rows in set (0.00 sec)
+
+MariaDB [alumnos]> exit
+```
+
+Con los recursos creados, debemos validar la conexion desde el servidor jbossX2 hacia el jbossX1, para ello instalamos el cliente mariadb y realizamos querys de prueba
+```
+[root@jboss82 ~]# yum install -y mariadb
+[root@jboss82 ~]# mysql -u andy -h 192.168.100.181 -D alumnos -p
+Enter password:
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 3
+Server version: 5.5.68-MariaDB MariaDB Server
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [alumnos]> select * from mef;
++----+--------+
+| id | nombre |
++----+--------+
+|  1 | Andy   |
+|  2 | Jaime  |
+|  3 | Alvaro |
++----+--------+
+3 rows in set (0.00 sec)
+
+MariaDB [alumnos]> exit
+```
+
+Despues de la validacion, podemos regresar al jbossX2 y con el usuario jboss-eap procedemos a cargar el modulo y driver de mysql, podra descargarlo del ftp del salon
+```
+[jboss-eap@jboss82 ~]$ cd /tmp
+[jboss-eap@jboss82 tmp]$ wget ftp://192.168.100.203/jboss/mysql-connector-j-8.0.32.jar
+[jboss-eap@jboss82 tmp]$ cd
+```
+
+Agregamos el modulo y el driver
+```
+[jboss-eap@jboss82 ~]$ bin/jboss-cli.sh
+You are disconnected at the moment. Type 'connect' to connect to the server or 'help' for the list of supported commands.
+[disconnected /] module add --name=com.mysql --resources=/tmp/mysql-connector-j-8.0.32.jar
+[disconnected /] connect 192.168.100.182
+[standalone@192.168.100.182:9990 /] /subsystem=datasources/jdbc-driver=mysql:add(driver-name=mysql,driver-module-name=com.mysql,driver-class-name=com.mysql.jdbc.Driver)
+{"outcome" => "success"}
+```
+
+Verificamos la disponibilidad del driver, de ser necesario hacemos reload a la instancia
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss45.png?raw=true"></p>
+
+Agregamos el nuevo datasoruce
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss46.png?raw=true"></p>
+
+Seleccionamos el MySQL
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss47.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss48.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss49.png?raw=true"></p>
+
+Ingresamos los datos de la base de datos remota
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss50.png?raw=true"></p>
+
+Verificamos la conexion
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss51.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss52.png?raw=true"></p>
+
+Finalizamos la creacion del datasource
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss53.png?raw=true"></p>
+
+En este punto, el datasource permite la conexion remota a la base de datos y su funcionamiento puede sar validado con el siguiente codigo que hace un query a la tabla mef
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss54.png?raw=true"></p>
+
+Para testear la conexion a la bae de datos a traves del datasource, despliegue la app mysqlDS disponible en ftp://192.168.100.203/jboss/mysqlDS.war
+
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss55.png?raw=true"></p>
+
+Con el datasource de mysql y una aplicacion consumiendo ese datasource, podemos realizar la configuracion avanzada del susbsistema
 
 
 
