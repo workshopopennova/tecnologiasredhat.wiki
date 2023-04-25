@@ -682,12 +682,13 @@ Share Prepared Statements: true
 Prepared Statements Cache Size: 30
 ```
 
-Aplicamos el perfil en la instancia de jboss en el datasource MySqlDS
+Aplicamos el perfil en la instancia de jboss en el datasource MySqlDS, de ser necesario se hara reload a la instancia
 
 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss56.png?raw=true"></p>
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss57.png?raw=true"></p>
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss58.png?raw=true"></p>
+
 
 
 
