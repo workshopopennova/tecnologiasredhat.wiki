@@ -668,7 +668,7 @@ Los datos de customizacion deberan ser aplicados despues de colaborar con el DBA
 ```
 Respecto al pool:
 Tamaño incial: 50
-Tamaño inicial: 50
+Tamaño minimo: 50
 Tamaño maximo: 250
 
 Respecto a la validacion:
