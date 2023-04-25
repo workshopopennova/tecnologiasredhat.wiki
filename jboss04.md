@@ -655,13 +655,37 @@ Para testear la conexion a la bae de datos a traves del datasource, despliegue l
 
 Con el datasource de mysql y una aplicacion consumiendo ese datasource, podemos realizar la configuracion avanzada del susbsistema
 
+Se puede definir cualquier número de entradas <datasource> dentro del subsistema <datasources>. Cada origen de datos requiere un nombre JNDI exclusivo, asignado mediante el atributo jndi-name. Los componentes que necesitan obtener una conexión de base de datos desde un grupo utilizan el valor jndi-name para busque el grupo en el servicio de nombres JNDI. Un nombre JNDI válido para una fuente de datos debe comenzar con "java:" o "java:/jboss", por ejemplo, java:/jboss/datasources/bookstore.
+
+Dentro de la sección <pool> hay varios ajustes de configuración para el grupo de conexiones. Alguno de la configuración del grupo incluyen <min-pool-size>, <max-pool-size> y <prefill>, que intenta llenar el grupo de conexiones cuando se crea inicialmente el grupo.
+
+La sección <validation> permite varias configuraciones para verificar la validez de una base de datos conexión en el pool. Por ejemplo podemos definir un query de validacion y cada cuanto tiempo ejecutar esta validacion en milisegundos.
+
+La sección <statement> es para configurar el comportamiento de las declaraciones preparadas. Use las opciones de <prepared-statement-cache-size> para especificar el número de statements para almacenar en caché por conexión, y <share-prepared-statements> para especificar si las declaraciones preparadas no cerradas se pueden reutilizar.
+
+Los datos de customizacion deberan ser aplicados despues de colaborar con el DBA de la institucion, ya que estos valores estan mas orientados a la especialidad de base de datos, por ejemplo, podemos aplicar el siguient perfil de afinamiento del datasource MySQLDS
+
+Respecto al pool:
+Tamaño incial: 50
+Tamaño inicial: 50
+Tamaño maximo: 250
+
+Respecto a la validacion:
+Query de validacion: select 1
+Validacion por coincidencia: true
+Validacion en segundo plano: true
+Frecuencia de validacion en segundo plano: 15000
+
+Respecto a statements
+Share Prepared Statements: true
+Prepared Statements Cache Size: 30
+
+Aplicamos el perfil en la instancia de jboss en el datasource MySqlDS
 
 
-
-
-
-
-
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss56.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss57.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss58.png?raw=true"></p>
 
 
 
