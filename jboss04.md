@@ -665,6 +665,7 @@ La sección ```<statement>``` es para configurar el comportamiento de las declar
 
 Los datos de customizacion deberan ser aplicados despues de colaborar con el DBA de la institucion, ya que estos valores estan mas orientados a la especialidad de base de datos, por ejemplo, podemos aplicar el siguient perfil de afinamiento del datasource MySQLDS
 
+```
 Respecto al pool:
 Tamaño incial: 50
 Tamaño inicial: 50
@@ -679,6 +680,7 @@ Frecuencia de validacion en segundo plano: 15000
 Respecto a statements
 Share Prepared Statements: true
 Prepared Statements Cache Size: 30
+```
 
 Aplicamos el perfil en la instancia de jboss en el datasource MySqlDS
 
