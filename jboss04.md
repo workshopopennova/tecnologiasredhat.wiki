@@ -655,7 +655,7 @@ Para testear la conexion a la bae de datos a traves del datasource, despliegue l
 
 Con el datasource de mysql y una aplicacion consumiendo ese datasource, podemos realizar la configuracion avanzada del susbsistema
 
-Se puede definir cualquier número de entradas <datasource> dentro del subsistema <datasources>. Cada origen de datos requiere un nombre JNDI exclusivo, asignado mediante el atributo jndi-name. Los componentes que necesitan obtener una conexión de base de datos desde un grupo utilizan el valor jndi-name para busque el grupo en el servicio de nombres JNDI. Un nombre JNDI válido para una fuente de datos debe comenzar con "java:" o "java:/jboss", por ejemplo, java:/jboss/datasources/bookstore.
+Se puede definir cualquier número de entradas ```<datasource>``` dentro del subsistema ```<datasources>```. Cada origen de datos requiere un nombre JNDI exclusivo, asignado mediante el atributo jndi-name. Los componentes que necesitan obtener una conexión de base de datos desde un grupo utilizan el valor jndi-name para busque el grupo en el servicio de nombres JNDI. Un nombre JNDI válido para una fuente de datos debe comenzar con "java:" o "java:/jboss", por ejemplo, java:/jboss/datasources/bookstore.
 
 Dentro de la sección <pool> hay varios ajustes de configuración para el grupo de conexiones. Alguno de la configuración del grupo incluyen <min-pool-size>, <max-pool-size> y <prefill>, que intenta llenar el grupo de conexiones cuando se crea inicialmente el grupo.
 
