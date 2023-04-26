@@ -735,6 +735,9 @@ passwd: all authentication tokens updated successfully.
 
 Con el usuario creado y el Mail Session listo, podemos desplegar al app de prueba disponible en ftp://192.168.100.203/jboss/jboss-as-mail.war
 
+El app fue construido con el siguiente codigo de java donde se referencia el JNDI del Mail Session
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss62.png?raw=true"></p>
+
 Monitoreamos el archivo de correo de test desde el server jbossX2
 ```
 [root@server02 ~]# tail -f /var/spool/mail/test
@@ -764,6 +767,7 @@ Content-Transfer-Encoding: 7bit
 
 Contenido del correo de prueba
 ```
+
 
 
 
