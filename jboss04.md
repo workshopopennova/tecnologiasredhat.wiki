@@ -206,7 +206,7 @@ Verificamos la disponibilidad y configuración del root-logger
 Observamos que se encuentra en level=INFO, abrimos en paralelo un terminal para ver el production-server.log en vivo y descargamos un WAR de prueba
 ```
 [jboss-eap@server02 ~]$ cd /tmp
-[jboss-eap@server02 tmp]$ wget ftp://192.168.100.203/jboss/test.war
+[jboss-eap@server02 tmp]$ wget ftp://192.168.100.203/jboss/testDS.war
 [jboss-eap@server02 ~]$ cd
 [jboss-eap@server02 ~]$ tail -f /opt/jboss-eap/standalone/log/production-server.log
 ```
