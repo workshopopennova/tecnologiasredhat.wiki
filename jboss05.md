@@ -86,3 +86,66 @@ Los administradores no pueden acceder al sistema de registro de auditoría y no 
 <br><strong>Auditor</strong>
 <br>El rol de Auditor tiene todos los permisos del rol de Monitor y también puede ver (pero no modificar) datos confidenciales y tiene acceso total al sistema de registro de auditoría. El rol de Auditor es el único rol además de SuperUser que puede acceder al sistema de registro de auditoría.
 
+Utilizando el jboss-cli activamos el modo RBAC
+```
+[standalone@192.168.10.142:9990 /] /core-service=management/access=authorization:write-attribute(name=provider, value=rbac)
+{
+    "outcome" => "success",
+    "response-headers" => {
+        "operation-requires-reload" => true,
+        "process-state" => "reload-required"
+    }
+}
+
+[standalone@192.168.10.142:9990 /] reload
+```
+
+Si regresamos al GUI vemos que perdimos administrabilidad, eso es porque el usuario admin en el modo RBAC no tiene un rol definido
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss77.png?raw=true"></p>
+
+Regresamos al jboss-cli y regresamos el modo a SIMPLE
+```
+[standalone@192.168.10.142:9990 /] /core-service=management/access=authorization:write-attribute(name=provider, value=simple)
+{
+    "outcome" => "success",
+    "response-headers" => {
+        "operation-requires-reload" => true,
+        "process-state" => "reload-required"
+    }
+}
+
+[standalone@192.168.10.142:9990 /] reload
+```
+
+Ahora que recuperamos administrabilidad, vamos a la sección ACCESS CONTROL
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss78.png?raw=true"></p>
+
+Creamos el usuario admin con el rol de superuser
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss79.png?raw=true"></p>
+
+Cambien podemos crear el usuario personal con un rol diferente
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss80.png?raw=true"></p>
+
+Con al menos el usuario admin definido como RBAC, volvemos a activar el RBAC con el jboss-cli
+```
+[standalone@192.168.10.142:9990 /] /core-service=management/access=authorization:write-attribute(name=provider, value=rbac)
+{
+    "outcome" => "success",
+    "response-headers" => {
+        "operation-requires-reload" => true,
+        "process-state" => "reload-required"
+    }
+}
+
+[standalone@192.168.10.142:9990 /] reload
+```
+
+Abrimos un nuevo navegador, de preferencia en modo incógnito para el usuario admin, vemos la diferencia del usuario admin
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss81.png?raw=true"></p>
+
+De la misma manera vemos el detalle del usuario personal, por su rol de monitor, tiene menos opciones que el superuser admin
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss82.png?raw=true"></p>
+
+
+
+
