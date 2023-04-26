@@ -697,11 +697,10 @@ En su sistema jbossX2 ya existe un Mail Session llamado default
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss59.png?raw=true"></p>
 
 Usando el jboss-cli, creamos un nuevo Mail Session
-
-Crear un Mail Session llamado MiCorreo
 ```
 /subsystem=mail/mail-session=MiCorreo:add(jndi-name=java:jboss/mail/MiCorreo,debug=true)
 ```
+
 Ahora debemos configurar un custom SMTP, POP3, and IMAP socket binding groups
 ```
 /socket-binding-group=standard-sockets/remote-destination-outbound-socket-binding=my-smtp-binding:add(host=localhost,port=25)
