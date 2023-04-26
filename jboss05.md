@@ -59,7 +59,32 @@ To represent the user add the following to the server-identities definition <sec
 Abrimos un nuevo navegador, de preferencia en modo incognito o privado con el usuario nuevo
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss76.png?raw=true"></p>
 
-Ibservamos que tanto el usuario admin como el personal cuentan con el rol de superadmin, no es posible establecer permisos o roles especificos en este modo SIMPLE, para ello podemos activar o desactivar el modo RBAC que permita especificar estos usuarios y los roles asociados, para ello primero definimos la tabla de roles
+Observamos que tanto el usuario admin como el personal cuentan con el rol de superadmin, no es posible establecer permisos o roles especificos en este modo SIMPLE, para ello podemos activar o desactivar el modo RBAC que permita especificar estos usuarios y los roles asociados, para ello primero definimos la tabla de roles
+
+<br><strong>Monitor</strong>
+<br>Los usuarios del rol de Monitor tienen la menor cantidad de permisos y solo pueden leer la configuración actual y el estado del servidor. Este rol está destinado a usuarios que necesitan realizar un seguimiento e informar sobre el rendimiento del servidor.
+Los monitores no pueden modificar la configuración del servidor ni acceder a operaciones o datos confidenciales.
+<br>
+<br><strong>Operador</strong>
+<br>El rol de Operador amplía el rol de Monitor al agregar la capacidad de modificar el estado de tiempo de ejecución del servidor. Esto significa que los operadores pueden volver a cargar y apagar el servidor, así como pausar y reanudar los destinos JMS. El rol de Operador es ideal para los usuarios que son responsables de los hosts físicos o virtuales del servidor de aplicaciones para que puedan asegurarse de que los servidores se puedan apagar y reiniciar correctamente cuando sea necesario.
+Los operadores no pueden modificar la configuración del servidor ni acceder a operaciones o datos confidenciales.
+<br>
+<br><strong>mantenedor</strong>
+<br>El rol de Mantenedor tiene acceso para ver y modificar el estado del tiempo de ejecución y toda la configuración, excepto las operaciones y los datos confidenciales. El rol de Mantenedor es el rol de propósito general que no tiene acceso a datos confidenciales y operaciones. El rol de Mantenedor permite otorgar a los usuarios acceso casi completo para administrar el servidor sin darles acceso a contraseñas y otra información confidencial.
+Los mantenedores no pueden acceder a datos u operaciones confidenciales.
+<br>
+<br><strong>Administrador</strong>
+<br>El rol de administrador tiene acceso sin restricciones a todos los recursos y operaciones en el servidor excepto el sistema de registro de auditoría. El administrador es el único rol (excepto Superusuario) que tiene acceso a operaciones y datos confidenciales. Este rol también puede configurar el sistema de control de acceso. La función de administrador solo se requiere cuando se manejan datos confidenciales o se configuran usuarios y funciones.
+Los administradores no pueden acceder al sistema de registro de auditoría y no pueden cambiar ellos mismos al rol de Auditor o Superusuario.
+<br>
+<br><strong>superusuario</strong>
+<br>El rol de superusuario no tiene restricciones y tiene acceso completo a todos los recursos y operaciones del servidor, incluido el sistema de registro de auditoría. Este rol es equivalente a los usuarios administradores de versiones anteriores de JBoss EAP 6 (6.0 y 6.1). Si RBAC está deshabilitado, todos los usuarios de administración tienen permisos equivalentes a la función de superusuario.
+<br>
+<br><strong>Implementador</strong>
+<br>La función Implementador tiene los mismos permisos que el Monitor, pero puede modificar la configuración y el estado de las implementaciones y cualquier otro tipo de recurso habilitado como recurso de aplicación.
+<br>
+<br><strong>Auditor</strong>
+<br>El rol de Auditor tiene todos los permisos del rol de Monitor y también puede ver (pero no modificar) datos confidenciales y tiene acceso total al sistema de registro de auditoría. El rol de Auditor es el único rol además de SuperUser que puede acceder al sistema de registro de auditoría.
 
 
 
