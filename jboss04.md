@@ -814,6 +814,199 @@ Por default el sistema y cuenta con una listener http y https
 
 Agregamos uno nuevo del tipo ajp
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss70.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss71.png?raw=true"></p>
+
+Podemos examinar los parametros default de los listeners con el CLI, en el caso del http
+```
+[standalone@192.168.100.182:9990 /] /subsystem=undertow/server=default-server/http-listener=default:read-resource
+{
+    "outcome" => "success",
+    "result" => {
+        "allow-encoded-slash" => false,
+        "allow-equals-in-cookie-value" => false,
+        "allow-unescaped-characters-in-url" => false,
+        "always-set-keep-alive" => true,
+        "buffer-pipelined-data" => false,
+        "buffer-pool" => "default",
+        "certificate-forwarding" => false,
+        "decode-url" => true,
+        "disallowed-methods" => ["TRACE"],
+        "enable-http2" => true,
+        "enabled" => true,
+        "http2-enable-push" => true,
+        "http2-header-table-size" => 4096,
+        "http2-initial-window-size" => 65535,
+        "http2-max-concurrent-streams" => undefined,
+        "http2-max-frame-size" => 16384,
+        "http2-max-header-list-size" => undefined,
+        "max-buffered-request-size" => 16384,
+        "max-connections" => undefined,
+        "max-cookies" => 200,
+        "max-header-size" => 1048576,
+        "max-headers" => 200,
+        "max-parameters" => 1000,
+        "max-post-size" => 10485760L,
+        "no-request-timeout" => 60000,
+        "proxy-address-forwarding" => false,
+        "proxy-protocol" => false,
+        "read-timeout" => undefined,
+        "receive-buffer" => undefined,
+        "record-request-start-time" => false,
+        "redirect-socket" => "https",
+        "request-parse-timeout" => undefined,
+        "require-host-http11" => false,
+        "resolve-peer-address" => false,
+        "rfc6265-cookie-validation" => false,
+        "secure" => false,
+        "send-buffer" => undefined,
+        "socket-binding" => "http",
+        "tcp-backlog" => 10000,
+        "tcp-keep-alive" => undefined,
+        "url-charset" => "UTF-8",
+        "worker" => "default",
+        "write-timeout" => undefined
+    }
+}
+```
+
+En el caso del https
+```
+[standalone@192.168.100.182:9990 /] /subsystem=undertow/server=default-server/https-listener=https:read-resource
+{
+    "outcome" => "success",
+    "result" => {
+        "allow-encoded-slash" => false,
+        "allow-equals-in-cookie-value" => false,
+        "allow-unescaped-characters-in-url" => false,
+        "always-set-keep-alive" => true,
+        "buffer-pipelined-data" => false,
+        "buffer-pool" => "default",
+        "certificate-forwarding" => false,
+        "decode-url" => true,
+        "disallowed-methods" => ["TRACE"],
+        "enable-http2" => true,
+        "enable-spdy" => false,
+        "enabled" => true,
+        "enabled-cipher-suites" => undefined,
+        "enabled-protocols" => undefined,
+        "http2-enable-push" => true,
+        "http2-header-table-size" => 4096,
+        "http2-initial-window-size" => 65535,
+        "http2-max-concurrent-streams" => undefined,
+        "http2-max-frame-size" => 16384,
+        "http2-max-header-list-size" => undefined,
+        "max-buffered-request-size" => 16384,
+        "max-connections" => undefined,
+        "max-cookies" => 200,
+        "max-header-size" => 1048576,
+        "max-headers" => 200,
+        "max-parameters" => 1000,
+        "max-post-size" => 10485760L,
+        "no-request-timeout" => 60000,
+        "proxy-address-forwarding" => false,
+        "proxy-protocol" => false,
+        "read-timeout" => undefined,
+        "receive-buffer" => undefined,
+        "record-request-start-time" => false,
+        "request-parse-timeout" => undefined,
+        "require-host-http11" => false,
+        "resolve-peer-address" => false,
+        "rfc6265-cookie-validation" => false,
+        "secure" => false,
+        "security-realm" => "ApplicationRealm",
+        "send-buffer" => undefined,
+        "socket-binding" => "https",
+        "ssl-context" => undefined,
+        "ssl-session-cache-size" => undefined,
+        "ssl-session-timeout" => undefined,
+        "tcp-backlog" => 10000,
+        "tcp-keep-alive" => undefined,
+        "url-charset" => "UTF-8",
+        "verify-client" => "NOT_REQUESTED",
+        "worker" => "default",
+        "write-timeout" => undefined
+    }
+}
+```
+
+Para el ajp que fue creado recientemente
+```
+[standalone@192.168.100.182:9990 /] /subsystem=undertow/server=default-server/ajp-listener=ajp:read-resource
+{
+    "outcome" => "success",
+    "result" => {
+        "allow-encoded-slash" => false,
+        "allow-equals-in-cookie-value" => false,
+        "allow-unescaped-characters-in-url" => false,
+        "always-set-keep-alive" => true,
+        "buffer-pipelined-data" => false,
+        "buffer-pool" => "default",
+        "decode-url" => true,
+        "disallowed-methods" => ["TRACE"],
+        "enabled" => true,
+        "max-ajp-packet-size" => 8192,
+        "max-buffered-request-size" => 16384,
+        "max-connections" => undefined,
+        "max-cookies" => 200,
+        "max-header-size" => 1048576,
+        "max-headers" => 200,
+        "max-parameters" => 1000,
+        "max-post-size" => 10485760L,
+        "no-request-timeout" => 60000,
+        "read-timeout" => undefined,
+        "receive-buffer" => undefined,
+        "record-request-start-time" => false,
+        "redirect-socket" => undefined,
+        "request-parse-timeout" => undefined,
+        "resolve-peer-address" => false,
+        "rfc6265-cookie-validation" => false,
+        "scheme" => undefined,
+        "secure" => false,
+        "send-buffer" => undefined,
+        "socket-binding" => "ajp",
+        "tcp-backlog" => 10000,
+        "tcp-keep-alive" => undefined,
+        "url-charset" => "UTF-8",
+        "worker" => "default",
+        "write-timeout" => undefined
+    }
+}
+```
+
+
+Si quisieramos customizar el parametro de maximas conexiones de los listeners http y https usamos el CLI
+```
+[standalone@192.168.100.182:9990 /] /subsystem=undertow/server=default-server/http-listener=default:write-attribute(name=max-connections,value=600)
+{
+    "outcome" => "success",
+    "response-headers" => {
+        "operation-requires-reload" => true,
+        "process-state" => "reload-required"
+    }
+}
+
+[standalone@192.168.100.182:9990 /] /subsystem=undertow/server=default-server/https-listener=https:write-attribute(name=max-connections,value=600)
+{
+    "outcome" => "success",
+    "response-headers" => {
+        "operation-requires-reload" => true,
+        "process-state" => "reload-required"
+    }
+}
+
+[standalone@192.168.100.182:9990 /] reload
+```
+
+Pero podemos hacer el mismo procedimiento por la GUI, dependiendo de la version de JBoss no todas las opciones de la CLI estan en la GUI
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss72.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss73.png?raw=true"></p>
+
+Grabamos el cambio y de ser necesario hacemos reload a la instancia
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss71.png?raw=true"></p>
+
+
+
+
 
 
 
