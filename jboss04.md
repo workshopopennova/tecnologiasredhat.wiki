@@ -689,6 +689,90 @@ Aplicamos el perfil en la instancia de jboss en el datasource MySqlDS, de ser ne
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss57.png?raw=true"></p>
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss58.png?raw=true"></p>
 
+<strong><h3>## Subsistema Mail</h3></strong>
+
+El subsistema Mail le permite configurar sesiones de correo en JBoss EAP y luego inyectar esas sesiones en aplicaciones que usan JNDI. También admite la configuración mediante Java EE 7 @MailSessionDefinitiony @MailSessionDefinitions.
+
+En su sistema jbossX2 ya existe un Mail Session llamado default
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss59.png?raw=true"></p>
+
+Usando el jboss-cli, creamos un nuevo Mail Session
+
+Crear un Mail Session llamado MiCorreo
+```
+/subsystem=mail/mail-session=MiCorreo:add(jndi-name=java:jboss/mail/MiCorreo,debug=true)
+```
+Ahora debemos configurar un custom SMTP, POP3, and IMAP socket binding groups
+```
+/socket-binding-group=standard-sockets/remote-destination-outbound-socket-binding=my-smtp-binding:add(host=localhost,port=25)
+/socket-binding-group=standard-sockets/remote-destination-outbound-socket-binding=my-pop3-binding:add(host=localhost,port=110)
+/socket-binding-group=standard-sockets/remote-destination-outbound-socket-binding=my-imap-binding:add(host=localhost,port=143)
+```
+
+Ahora asignamos el custom socket binding groups al mail session localhost
+```
+/subsystem=mail/mail-session=MiCorreo/server=smtp:add(outbound-socket-binding-ref=my-smtp-binding,username=nobody,password=pass,tls=true)
+/subsystem=mail/mail-session=MiCorreo/server=pop3:add(outbound-socket-binding-ref=my-pop3-binding)
+/subsystem=mail/mail-session=MiCorreo/server=imap:add(outbound-socket-binding-ref=my-imap-binding,username=nobody,password=pass)
+```
+Hacemos reload a la instancia
+```
+reload
+```
+
+Varificamos la creacion del Mail Session
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss60.png?raw=true"></p>
+
+Desde un terminal root en el servidor jbssX2, implementamos un mail server con un usuario test
+```
+[root@server02 ~]# yum install -y postfix
+[root@server02 ~]# systemctl enable postfix
+[root@server02 ~]# systemctl start postfix
+[root@server02 ~]# useradd test
+[root@jboss82 ~]# echo redhat | passwd test --stdin
+Changing password for user test.
+passwd: all authentication tokens updated successfully.
+```
+
+Con el usuario creado y el Mail Session listo, podemos desplegar al app de prueba disponible en ftp://192.168.100.203/jboss/jboss-as-mail.war
+
+Monitoreamos el archivo de correo de test desde el server jbossX2
+```
+[root@server02 ~]# tail -f /var/spool/mail/test
+```
+
+Abrimos el app de prueba jboss-as-mail y enviamos un correo a test@jbossX2.opennova.pe
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss61.png?raw=true"></p>
+
+Verificamos el archivo de correo
+```
+[root@jboss82 ~]# tail -f /var/spool/mail/test
+From test@jboss82.opennova.pe  Tue Apr 25 20:57:58 2023
+Return-Path: <test@jboss82.opennova.pe>
+X-Original-To: test@jboss82.opennova.pe
+Delivered-To: test@jboss82.opennova.pe
+Received: from jboss82.opennova.pe (localhost [127.0.0.1])
+        by jboss82.opennova.pe (Postfix) with ESMTP id C3D2B100505F
+        for <test@jboss82.opennova.pe>; Tue, 25 Apr 2023 20:57:58 -0500 (-05)
+Date: Tue, 25 Apr 2023 20:57:58 -0500 (PET)
+From: test@jboss82.opennova.pe
+To: test@jboss82.opennova.pe
+Message-ID: <1544170124.0.1682474278727@jboss82.opennova.pe>
+Subject: correo de prueba
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Contenido del correo de prueba
+```
+
+
+
+
+
+
+
+
 
 
 
