@@ -59,6 +59,8 @@ To represent the user add the following to the server-identities definition <sec
 Abrimos un nuevo navegador, de preferencia en modo incognito o privado con el usuario nuevo
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss76.png?raw=true"></p>
 
+Ibservamos que tanto el usuario admin como el personal cuentan con el rol de superadmin, no es posible establecer permisos o roles especificos en este modo SIMPLE, para ello podemos activar o desactivar el modo RBAC que permita especificar estos usuarios y los roles asociados, para ello primero definimos la tabla de roles
+
 
 
 
