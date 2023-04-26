@@ -768,6 +768,31 @@ Content-Transfer-Encoding: 7bit
 Contenido del correo de prueba
 ```
 
+<strong><h3>## Subsistema Web</h3></strong>
+
+El undertow subsistema web le permite configurar el servidor web y los ajustes del contenedor de servlet. Implementa la [especificación Java Servlet, así como websockets y admite la actualización HTTP y el uso de controladores sin bloqueo de alto rendimiento en implementaciones de servlet. El subsistema web también tiene la capacidad de actuar como un proxy inverso de alto rendimiento compatible con mod_cluster.
+
+Podemos examinar el subsistema web y vemos que tenemos un server-default
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss63.png?raw=true"></p>
+
+Ingresamos al server-default y en el host, vemos las propiedades, el app default es ROOT.war
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss64.png?raw=true"></p>
+
+El app ROOT corresponde a http://192.168.100.1X2;8080
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss65.png?raw=true"></p>
+
+Desplegamos desde el servidor ftp del salon el app ftp://192.168.100.203/jboss/hola.war
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss66.png?raw=true"></p>
+
+Regresamos a las propiedades del server-default y cambiamos el ROOT.war por hola.war, de ser necesario se hace reload a la instancia
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss67.png?raw=true"></p>
+
+Volvemos a explorar la ruta http://192.168.100.1X2;8080
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss68.png?raw=true"></p>
+
+
+
+
 
 
 
