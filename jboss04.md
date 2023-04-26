@@ -1035,9 +1035,15 @@ Puedes volver a usar los comandos de jboss-cli para validar su nueva configuraci
 
 
 <h3><strong>Laboratorio</strong></h3>
-<br>En su sistema jbossX2 donde X es su numero de alumno:
-<br>- Despliegue el proyecto sample.war via CLI
-<br>- Despliegue el proyecto calendar.war via GUI
+<br>Con lo aprendido en clase, en su sistema jbossX2 donde X es su numero de alumno:
+<br>- Respalde su plataforma
+<br>- Habilite el subsistema logging para contar con un nuevo log que monitoree su sistema en modo DEBUG
+<br>- Cree un logging profile llamado test-profile y valide su funcionamiento con el app indicada en el capitulo
+<br>- Cree un datasource compatible con postgres acorde a las indicaciones del capitulo, valide con el app indicada
+<br>- Cree un datasource compatible con mysql/mariadb con opciones avanzadas acorde a las indicaciones del capitulo, valide con el app indicada
+<br>- Active el subsistema mail para que envie correos a su servidor jbossX2 acorde a las indicaciones del capitulo, valide con el app indicada
+<br>- Modifique el app de inicio default del subsistema web/undertown a la app hola.war disponible en el ftp del salon
+<br>- Tenga los listeners de http, https y ajp disponible en su server-default ademas que en los 3 casos se permita hasta 500 conexiones,
 <br>
 
 
