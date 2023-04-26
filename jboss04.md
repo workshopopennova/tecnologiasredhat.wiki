@@ -809,6 +809,14 @@ Como parte de la configuracion avanzada del subsistema web podemos configurar 3 
 | url-charset | The charset to decode the URL to. |
 | always-set-keep-alive | If the 'Connection: keep-alive' header should be added to all responses, even if not required by spec. |
 
+Por default el sistema y cuenta con una listener http y https
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss69.png?raw=true"></p>
+
+Agregamos uno nuevo del tipo ajp
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss70.png?raw=true"></p>
+
+
+
 
 
 
