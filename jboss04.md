@@ -790,6 +790,26 @@ Regresamos a las propiedades del server-default y cambiamos el ROOT.war por hola
 Volvemos a explorar la ruta http://192.168.100.1X2;8080
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss68.png?raw=true"></p>
 
+Como parte de la configuracion avanzada del subsistema web podemos configurar 3 listeners, http, https y ajp donde podemos configurar los siguientes parametros comunes
+
+| Attribute | Description | 
+| --- | --- |
+| socket-binding | The socket binding to use. This determines the address and port the listener listens on. |
+| worker | A reference to an XNIO worker, as defined in the IO subsystem. The worker that is in use controls the IO and blocking thread pool. |
+| buffer-pool | A reference to a buffer pool as defined in the IO subsystem. These buffers are used internally to read and write requests. In general these should be at least 8k, unless you are in a memory constrained environment. |
+| enabled | If the connector is enabled. |
+| max-post-size | The maximum size of incoming post requests that is allowed. |
+| buffer-pipelined-data | If responses to HTTP pipelined requests should be buffered, and send out in a single write. This can improve performance if HTTP pipe lining is in use and responses are small. |
+| max-header-size | The maximum size of a HTTP header block that is allowed. Responses with to much data in their header block will have the request terminated and a bad request response send. |
+| max-parameters | The maximum number of query or path parameters that are allowed. This limit exists to prevent hash collision based DOS attacks. |
+| max-headers | The maximum number of headers that are allowed. This limit exists to prevent hash collision based DOS attacks. |
+| max-cookies | The maximum number of cookies that are allowed. This limit exists to prevent hash collision based DOS attacks. |
+| allow-encoded-slash | Set this to true if you want the server to decode percent encoded slash characters. This is probably a bad idea, as it can have security implications, due to different servers interpreting the slash differently. Only enable this if you have a legacy application that requires it. |
+| decode-url | If the URL should be decoded. If this is not set to true then percent encoded characters in the URL will be left as is. |
+| url-charset | The charset to decode the URL to. |
+| always-set-keep-alive | If the 'Connection: keep-alive' header should be added to all responses, even if not required by spec. |
+
+
 
 
 
