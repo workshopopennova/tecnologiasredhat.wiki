@@ -1002,9 +1002,14 @@ Pero podemos hacer el mismo procedimiento por la GUI, dependiendo de la version 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss73.png?raw=true"></p>
 
 Grabamos el cambio y de ser necesario hacemos reload a la instancia
-<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss71.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss74.png?raw=true"></p>
 
-
+Puedes volver a usar los comandos de jboss-cli para validar su nueva configuracion de listeners
+```
+[standalone@192.168.100.182:9990 /] /subsystem=undertow/server=default-server/http-listener=default:read-resource
+[standalone@192.168.100.182:9990 /] /subsystem=undertow/server=default-server/https-listener=https:read-resource
+[standalone@192.168.100.182:9990 /] /subsystem=undertow/server=default-server/ajp-listener=ajp:read-resource
+```
 
 
 
