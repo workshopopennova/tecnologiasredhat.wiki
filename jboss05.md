@@ -184,6 +184,20 @@ Necesariamente debemos loguearnos con un usuario con el rol permitido que pueda 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss83.png?raw=true"></p>
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss84.png?raw=true"></p>
 
+<strong><h3>## Ingreación con LDAP</h3></strong>
+Antes de realizar la integracion con ldap, nos aseguramos de desactivar la funcionalidad de RBAC
+```
+[standalone@192.168.10.142:9990 /] /core-service=management/access=authorization:write-attribute(name=provider, value=simple)
+{
+    "outcome" => "success",
+    "response-headers" => {
+        "operation-requires-reload" => true,
+        "process-state" => "reload-required"
+    }
+}
+
+[standalone@192.168.10.142:9990 /] reload
+```
 
 
 
