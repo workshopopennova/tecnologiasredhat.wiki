@@ -184,7 +184,7 @@ Necesariamente debemos loguearnos con un usuario con el rol permitido que pueda 
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss83.png?raw=true"></p>
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss84.png?raw=true"></p>
 
-<strong><h3>## Ingreación con LDAP</h3></strong>
+<strong><h3>## Ingreación con LDAP(IDM)</h3></strong>
 Antes de realizar la integracion con ldap, nos aseguramos de desactivar la funcionalidad de RBAC
 ```
 [standalone@192.168.10.142:9990 /] /core-service=management/access=authorization:write-attribute(name=provider, value=simple)
@@ -295,6 +295,118 @@ result: 0 Success
 # numResponses: 2
 # numEntries: 1
 ```
+
+Con el recurso ldap validado, usamos el jboss-cli para crear un nuevo conector ldap, recuerde customizar el usuario jbossX
+```
+/core-service=management/ldap-connection=LdapConnection:add(url="ldap://192.168.100.200:389",search-dn="uid=jboss08,cn=users,cn=accounts,dc=opennova,dc=pe",search-credential="Passw0rd$")
+```
+
+Agregamos el security-realm asociado al ldap
+```
+/core-service=management/security-realm=LdapRealm:add()
+```
+
+Agregamos el atributo que conecta el usuario con consultas ldap, en el caso del IDM el usuario se identifica con UID
+```
+/core-service=management/security-realm=LdapRealm/authentication=ldap:add(base-dn="cn=users,cn=accounts,dc=opennova,dc=pe", username-attribute="uid",connection="LdapConnection")
+```
+
+Conectamos el ldap con la interface de gestion
+```
+/core-service=management/management-interface=http-interface:write-attribute(name=security-realm,value=LdapRealm)
+```
+
+Ahora hacemos un reload e intentamos loguearnos con el usuario jbossX
+```
+[standalone@192.168.100.182:9990 /] reload
+Username: jboss08
+Password: Passw0rd$
+[standalone@192.168.100.182:9990 /]
+```
+
+Verificamos la consola web y vemos que el usuario jbossX es superusuario, para afinar este punto usamos lo aprendido en la seccion de RBAC y agregamos a admin y a jbossX como super usuarios.
+
+<strong><h3>## Ingreación con LDAP(Active Directory)</h3></strong>
+Antes de realizar la integracion con ldap, nos aseguramos de desactivar la funcionalidad de RBAC
+```
+[standalone@192.168.10.142:9990 /] /core-service=management/access=authorization:write-attribute(name=provider, value=simple)
+{
+    "outcome" => "success",
+    "response-headers" => {
+        "operation-requires-reload" => true,
+        "process-state" => "reload-required"
+    }
+}
+
+[standalone@192.168.10.142:9990 /] reload
+```
+
+Descartamos la integracion con IDM para empezar de nuevo con una nueva integracion con AD
+```
+[jboss-eap@jboss82 ~]$ cd standalone/configuration/
+[jboss-eap@jboss82 configuration]$ cat standalone.xml.bk001 > standalone.xml
+[jboss-eap@jboss82 configuration]$ systemctl stop jboss-eap-rhel
+==== AUTHENTICATING FOR org.freedesktop.systemd1.manage-units ===
+Authentication is required to manage system services or units.
+Authenticating as: root
+Password:
+==== AUTHENTICATION COMPLETE ===
+[jboss-eap@jboss82 configuration]$ systemctl start jboss-eap-rhel
+==== AUTHENTICATING FOR org.freedesktop.systemd1.manage-units ===
+Authentication is required to manage system services or units.
+Authenticating as: root
+Password:
+==== AUTHENTICATION COMPLETE ===
+[jboss-eap@jboss82 configuration]$
+```
+
+Validamos que el sistema perdio la integracion con IDM, procedemos a validar el usuario jbossX con una consulta ldap al AD 
+```
+[root@jboss82 ~]# ldapsearch -x -D "jboss08@opennovalabs.pe" -w "Passw0rd$" -b "OU=jboss-admins,DC=opennovalabs,DC=pe" -H "ldap://ad.opennova.pe" | grep sAMAccountName
+sAMAccountName: jboss01
+sAMAccountName: jboss02
+sAMAccountName: jboss03
+sAMAccountName: jboss04
+sAMAccountName: jboss05
+sAMAccountName: jboss06
+sAMAccountName: jboss07
+sAMAccountName: jboss08
+sAMAccountName: jboss09
+```
+
+Con el jboss-cli creamos la conexion con el AD
+```
+[standalone@192.168.100.182:9990 /] /core-service=management/ldap-connection=LdapConnection:add(url="ldap://192.168.100.206:389",search-dn="CN=jboss08,OU=jboss-admins,DC=opennovalabs,DC=pe",search-credential="Passw0rd$")
+{"outcome" => "success"}
+```
+
+Agregamos el security-realm de ldap
+```
+[standalone@192.168.100.182:9990 /] /core-service=management/security-realm=LdapRealm:add()
+{"outcome" => "success"}
+```
+
+Creamos la conexion especificando el OU de usuarios jboss
+```
+/core-service=management/security-realm=LdapRealm/authentication=ldap:add(base-dn="OU=jboss-admins,DC=opennovalabs,DC=pe", username-attribute="sAMAccountName",connection="LdapConnection")
+```
+
+Agregamos el ldap al sistema de gestion
+```
+/core-service=management/management-interface=http-interface:write-attribute(name=security-realm,value=LdapRealm)
+```
+
+Finalmente hacemos un reload y validamos la conexion al AD
+```
+[standalone@192.168.100.182:9990 /] reload
+Username: jboss08
+Password: Passw0rd$
+[standalone@192.168.100.182:9990 /]
+```
+
+Al igual del IDM, podemos crear los RBAC con el usuario admin y jbossX para complementar la integracion
+
+
 
 
 
