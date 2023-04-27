@@ -207,11 +207,14 @@ Como accion de respaldo, copiamos el archivo standalone.xml en un carchivo de re
 Ahora procedemos a integrar su servidor jbossX2 en la plataforma IDM del curso, para ello apoyese en la siguiente tabla de contraseñas de un solo uso
 | server| clave | 
 | --- | --- |
+| jboss11| clave | 
 | jboss12| clave | 
-| jboss12| clave | 
-| jboss12| clave | 
-| jboss12| clave | 
-| jboss12| clave | 
+| jboss13| clave | 
+| jboss14| clave | 
+| jboss15| clave | 
+| jboss16| clave | 
+| jboss17| clave | 
+| jboss18| 8OrdCoGezKQwelui6JE6edQ | 
 
 
 
