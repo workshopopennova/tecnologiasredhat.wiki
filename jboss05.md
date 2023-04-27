@@ -199,6 +199,22 @@ Antes de realizar la integracion con ldap, nos aseguramos de desactivar la funci
 [standalone@192.168.10.142:9990 /] reload
 ```
 
+Como accion de respaldo, copiamos el archivo standalone.xml en un carchivo de respaldo
+```
+[jboss-eap@jboss82 configuration]$ cp standalone.xml standalone.xml.bk001
+```
+
+Ahora procedemos a integrar su servidor jbossX2 en la plataforma IDM del curso, para ello apoyese en la siguiente tabla de contraseñas de un solo uso
+| server| clave | 
+| --- | --- |
+| jboss12| clave | 
+| jboss12| clave | 
+| jboss12| clave | 
+| jboss12| clave | 
+| jboss12| clave | 
+
+
+
 
 
 
