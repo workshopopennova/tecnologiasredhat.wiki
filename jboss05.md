@@ -205,16 +205,103 @@ Como accion de respaldo, copiamos el archivo standalone.xml en un carchivo de re
 ```
 
 Ahora procedemos a integrar su servidor jbossX2 en la plataforma IDM del curso, para ello apoyese en la siguiente tabla de contraseñas de un solo uso
-| server| clave | 
+| server | clave | 
 | --- | --- |
-| jboss11| clave | 
-| jboss12| clave | 
-| jboss13| clave | 
-| jboss14| clave | 
-| jboss15| clave | 
-| jboss16| clave | 
-| jboss17| clave | 
-| jboss18| 8OrdCoGezKQwelui6JE6edQ | 
+| jboss11 | clave | 
+| jboss22 | clave | 
+| jboss32 | clave | 
+| jboss42 | clave | 
+| jboss52 | clave | 
+| jboss62 | clave | 
+| jboss72 | clave | 
+| jboss82 | 8OrdCoGezKQwelui6JE6edQ | 
+
+
+Instalamos y registramos el cliente idm en el servidor idm
+```
+[root@jboss82 ~]# yum install -y ipa-client
+[root@jboss82 ~]# ipa-client-install --password 8OrdCoGezKQwelui6JE6edQ --ntp 192.168.100.200 --mkhomedir
+Discovery was successful!
+Client hostname: jboss82.opennova.pe
+Realm: OPENNOVA.PE
+DNS Domain: opennova.pe
+IPA Server: idm.opennova.pe
+BaseDN: dc=opennova,dc=pe
+
+Continue to configure the system with these values? [no]: yes
+Synchronizing time with KDC...
+Attempting to sync time using ntpd.  Will timeout after 15 seconds
+Do you want to download the CA cert from http://idm.opennova.pe/ipa/config/ca.crt ?
+(this is INSECURE) [no]: yes
+The ipa-client-install command was successful
+```
+
+Instalamos un cliente ldap para validar la disponibilidad del usuario jbossX en el servidor idm con la clave Passw0rd$
+```
+[root@jboss82 ~]# yum install -y openldap-clients
+[root@jboss82 ~]# kinit jboss08@OPENNOVA.PE
+Password for jboss08@OPENNOVA.PE:
+[root@jboss82 ~]# klist
+Ticket cache: KEYRING:persistent:0:0
+Default principal: jboss08@OPENNOVA.PE
+
+Valid starting       Expires              Service principal
+04/27/2023 17:23:39  04/28/2023 16:31:39  krbtgt/OPENNOVA.PE@OPENNOVA.PE
+```
+
+Ejecutamos una consulta ldap al idem server
+```
+[root@jboss82 ~]# ldapsearch -x -b "uid=jboss08,cn=users,cn=accounts,dc=opennova,dc=pe"
+# extended LDIF
+#
+# LDAPv3
+# base <uid=jboss08,cn=users,cn=accounts,dc=opennova,dc=pe> with scope subtree
+# filter: (objectclass=*)
+# requesting: ALL
+#
+
+# jboss08, users, accounts, opennova.pe
+dn: uid=jboss08,cn=users,cn=accounts,dc=opennova,dc=pe
+givenName: jboss08
+sn: eap
+uid: jboss08
+cn: jboss08 eap
+displayName: jboss08 eap
+initials: je
+gecos: jboss08 eap
+objectClass: top
+objectClass: person
+objectClass: organizationalperson
+objectClass: inetorgperson
+objectClass: inetuser
+objectClass: posixaccount
+objectClass: krbprincipalaux
+objectClass: krbticketpolicyaux
+objectClass: ipaobject
+objectClass: ipasshuser
+objectClass: ipaSshGroupOfPubKeys
+objectClass: mepOriginEntry
+objectClass: ipantuserattrs
+loginShell: /bin/sh
+homeDirectory: /home/jboss08
+uidNumber: 1000014
+gidNumber: 1000014
+ipaNTSecurityIdentifier: S-1-5-21-3556462021-1636213896-1672722184-1014
+
+# search result
+search: 2
+result: 0 Success
+
+# numResponses: 2
+# numEntries: 1
+```
+
+
+
+
+
+
+
 
 
 
