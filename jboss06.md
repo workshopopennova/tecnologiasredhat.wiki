@@ -71,6 +71,103 @@ Con la base de datos implementada crearemos un nuevo datasource llamado ```ejemp
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss87.png?raw=true"></p>
 
 Customizamos el nombre del datasource a ```ejemplo_autenticacion``` y el jndi a ```java:jboss/datasources/ejemplo_autenticacion```
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss88.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss89.png?raw=true"></p>
+
+Ingresamos los datos de conexión a la base de datos InnoDB
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss90.png?raw=true"></p>
+
+Testeamos la conexión
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss91.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss92.png?raw=true"></p>
+
+Ahora vamos al subsistema security donde vemos 4 security-domains creados por default, agregamos uno nuevo para nuestro ejemplo
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss93.png?raw=true"></p>
+
+Lo creamos con el nombre ```ejemplo-autenticacion-security-domain``` y el tipo default
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss94.png?raw=true"></p>
+
+Ingresamos al nuevo security-domain, a la seccion de autenticacion donde agregaremos un nuevo modulo
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss95.png?raw=true"></p>
+
+El modulo sera Database
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss96.png?raw=true"></p>
+
+Debido a un bug del entorno gráfico, las opciones del modulo lo agregaremos manipulando el XML, recuerde realizar un respaldo del archivo
+```
+[jboss-eap@jboss82 ~]$ cd standalone/configuration/
+[jboss-eap@jboss82 configuration]$ cp standalone.xml standalone.xml.bk002
+```
+
+Ahora ingresamos al archivo standalone.xml y buscamos el modulo del tipo Database y reemplezamos las lineas
+```
+                </security-domain>
+                <security-domain name="ejemplo-autenticacion-security-domain" cache-type="default">
+                    <authentication>
+                        <login-module code="Database" flag="required"/>
+                    </authentication>
+                </security-domain>
+```
+
+Por las lineas
+```
+                <security-domain name="ejemplo-autenticacion-security-domain" cache-type="default">
+                    <authentication>
+                        <login-module code="Database" flag="required">
+                            <module-option name="dsJndiName" value="java:jboss/datasources/ejemplo_autenticacion"/>
+                            <module-option name="principalsQuery" value="SELECT password FROM usuario WHERE login=?"/>
+                            <module-option name="rolesQuery" value="SELECT 'registrado', 'Roles' FROM usuario WHERE login=?"/>
+                            <module-option name="hashAlgorithm" value="SHA1"/>
+                            <module-option name="hashEncoding" value="hex"/>
+                            <module-option name="ignorePasswordCase" value="true"/>
+                        </login-module>
+                    </authentication>
+                </security-domain>
+```
+
+Hacemos un reload a la instancia para que aplique los cambios, en caso de una mala manipluacion la instancia no iniciara por lo que deberá usar el respaldo para retornar a la configuración anterior
+
+Con el datasource y el security-domain creados con los nombre indicados, podemos desplegar el app web-1.0-SNAPSHOT desde el ftp del salon en el server jbossX2
+```
+[jboss-eap@jboss82 ~]$ cd /tmp
+[jboss-eap@jboss82 tmp]$ wget ftp://192.168.100.203/jboss/web-1.0-SNAPSHOT.war
+100%[=========================================================>] 16,681      --.-K/s   in 0s
+
+[jboss-eap@jboss82 tmp]$ cd
+[jboss-eap@jboss82 ~]$ jboss-cli.sh
+You are disconnected at the moment. Type 'connect' to connect to the server or 'help' for the list of supported commands.
+[disconnected /] connect 192.168.100.182
+[standalone@192.168.100.182:9990 /] deploy /tmp/web-1.0-SNAPSHOT.war
+```
+
+Verificamos la web del app  al enlace que indica acceso con login
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss97.png?raw=true"></p>
+
+Accedemos con alguno de los usuarios en la base de datos
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss98.png?raw=true"></p>
+
+Verificamos el acceso al app
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss99.png?raw=true"></p>
+
+En caso ingresemos un usuario que no existe o una contraseña incorrecta veremos
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss100.png?raw=true"></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
