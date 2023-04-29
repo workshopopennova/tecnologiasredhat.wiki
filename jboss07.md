@@ -106,36 +106,36 @@ jms-queue add --queue-address=testQueue --entries=queue/test,java:jboss/exported
 
 Tambien creamos un usuario de aplicacion con el rol de guest con las credenciales indicadas
 ```
-[jboss-eap@server02 ~]$ add-user.sh -a -u 'quickstartUser' -p 'quickstartPwd1!' -g 'guest'
+[jboss-eap@jboss82 ~]$ add-user.sh -a -u 'quickstartUser' -p 'quickstartPwd1!' -g 'guest'
 ```
 Con esto los reqerimientos el el lado de jboss estaran cubiertos, ahora debemos compilar un app desde internet, por ello necesitoamos instalar y configurar git y maven
 ```
-[root@server02 ~]# yum install -y java-1.8.0-openjdk-devel.x86_64
-[root@server02 ~]# yum install -y git
+[root@jboss82 ~]# yum install -y java-1.8.0-openjdk-devel.x86_64
+[root@jboss82 ~]# yum install -y git
 ```
 
 Descargamos desde internet la fuente de maven
 ```
-[root@server02 ~]# wget https://archive.apache.org/dist/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.tar.gz -P /tmp
-[root@server02 ~]# tar xf /tmp/apache-maven-3.6.0-bin.tar.gz -C /opt
-[root@server02 ~]# ln -s /opt/apache-maven-3.6.0 /opt/maven
+[root@jboss82 ~]# wget https://archive.apache.org/dist/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.tar.gz -P /tmp
+[root@jboss82 ~]# tar xf /tmp/apache-maven-3.6.0-bin.tar.gz -C /opt
+[root@jboss82 ~]# ln -s /opt/apache-maven-3.6.0 /opt/maven
 ```
 
 Configuramos el maven
 ```
-[root@server02 ~]# vi /etc/profile.d/maven.sh
+[root@jboss82 ~]# vi /etc/profile.d/maven.sh
 export JAVA_HOME=/usr/lib/jvm/jre-openjdk
 export M2_HOME=/opt/maven
 export MAVEN_HOME=/opt/maven
 export PATH=${M2_HOME}/bin:${PATH}
 
-[root@server02 ~]# chmod +x /etc/profile.d/maven.sh
-[root@server02 ~]# source /etc/profile.d/maven.sh
+[root@jboss82 ~]# chmod +x /etc/profile.d/maven.sh
+[root@jboss82 ~]# source /etc/profile.d/maven.sh
 ```
 
 Verificamos la disponibilidad del maven
 ```
-[root@server02 ~]# mvn -version
+[root@jboss82 ~]# mvn -version
 Apache Maven 3.6.0 (97c98ec64a1fdfee7767ce5ffb20918da4f719f3; 2018-10-24T13:41:47-05:00)
 Maven home: /opt/maven
 Java version: 1.8.0_262, vendor: Oracle Corporation, runtime: /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.262.b10-1.el7.x86_64/jre
