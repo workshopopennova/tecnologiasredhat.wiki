@@ -96,10 +96,9 @@ reload
 ```
 
 Verificamos la creación de los recursos nuevos
-```
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss107.png?raw=true"></p>
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss108.png?raw=true"></p>
-```
+
 
 
 
