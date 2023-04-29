@@ -174,6 +174,27 @@ Modificamos la sección de variables para que coincida con la IP de nuestro serv
     private static final String INITIAL_CONTEXT_FACTORY = "org.wildfly.naming.client.WildFlyInitialContextFactory";
     private static final String PROVIDER_URL = "http-remoting://192.168.100.182:8080";
 ```
+Verificamos la cola de mensajes de 
+Compilamos y ejecutamos con testQueue
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss109.png?raw=true"></p>
+
+```
+[root@jboss82 helloworld-jms]# mvn clean compile exec:java
+INFO: Found destination "jms/queue/test" in JNDI
+Apr 28, 2023 7:39:51 PM org.jboss.as.quickstarts.jms.HelloWorldJMSClient main
+INFO: Sending 5 messages with content: Hola JBoss82
+Apr 28, 2023 7:39:51 PM org.jboss.as.quickstarts.jms.HelloWorldJMSClient main
+INFO: Received message with content Hola JBoss82
+Apr 28, 2023 7:39:51 PM org.jboss.as.quickstarts.jms.HelloWorldJMSClient main
+INFO: Received message with content Hola JBoss82
+Apr 28, 2023 7:39:51 PM org.jboss.as.quickstarts.jms.HelloWorldJMSClient main
+INFO: Received message with content Hola JBoss82
+Apr 28, 2023 7:39:51 PM org.jboss.as.quickstarts.jms.HelloWorldJMSClient main
+INFO: Received message with content Hola JBoss82
+Apr 28, 2023 7:39:51 PM org.jboss.as.quickstarts.jms.HelloWorldJMSClient main
+INFO: Received message with content Hola JBoss82
+```
+
 
 
 
