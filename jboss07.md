@@ -143,6 +143,41 @@ Default locale: en_US, platform encoding: UTF-8
 OS name: "linux", version: "3.10.0-1160.el7.x86_64", arch: "amd64", family: "unix"
 ```
 
+Desde la pagina de github podemos obtenemos la fuente del proyecto
+```
+[root@jboss82 ~]# git clone https://github.com/jboss-developer/jboss-eap-quickstarts.git
+Cloning into 'jboss-eap-quickstarts'...
+remote: Enumerating objects: 162787, done.
+remote: Counting objects: 100% (22/22), done.
+remote: Compressing objects: 100% (22/22), done.
+remote: Total 162787 (delta 13), reused 0 (delta 0), pack-reused 162765
+Receiving objects: 100% (162787/162787), 62.99 MiB | 12.97 MiB/s, done.
+Resolving deltas: 100% (74426/74426), done.
+```
+
+Ingresamos a la carpeta hellowwrld-jms
+```
+[root@jboss82 ~]# cd jboss-eap-quickstarts/helloworld-jms/
+```
+
+Modificamos la sección de variables para que coincida con la IP de nuestro servidor
+```
+[root@jboss82 helloworld-jms]# vi src/main/java/org/jboss/as/quickstarts/jms/HelloWorldJMSClient.java
+
+    // Set up all the default values
+    private static final String DEFAULT_MESSAGE = "Hola JBoss82";
+    private static final String DEFAULT_CONNECTION_FACTORY = "jms/RemoteConnectionFactory";
+    private static final String DEFAULT_DESTINATION = "jms/queue/test";
+    private static final String DEFAULT_MESSAGE_COUNT = "1";
+    private static final String DEFAULT_USERNAME = "quickstartUser";
+    private static final String DEFAULT_PASSWORD = "quickstartPwd1!";
+    private static final String INITIAL_CONTEXT_FACTORY = "org.wildfly.naming.client.WildFlyInitialContextFactory";
+    private static final String PROVIDER_URL = "http-remoting://192.168.100.182:8080";
+```
+
+
+
+
 
 
 
