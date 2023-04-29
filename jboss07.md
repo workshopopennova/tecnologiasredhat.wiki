@@ -61,11 +61,22 @@ Failed to establish connection in 6011ms
 [standalone@192.168.100.182:9990 /]
 ```
 
+Volvemos a examinar los subsistemas y ya podemos visualizar el MESSAGING
 
+Este subsistema trae un server default el cual permitirá la interconexión vía JMS
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss101.png?raw=true"></p>
 
+En el server default podemos ver los Connecions
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss102.png?raw=true"></p>
 
+Con el instructor examine las propiedades de esta sección, donde destacan los Connection Factory
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss103.png?raw=true"></p>
 
-```
+Otra seccion que debemos revisar son los Destinations
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss104.png?raw=true"></p>
 
+Dentro de esta seccion destaca los JMS Queue los cuales son los puntos críticos al momento de derivar nuestras peticiones de aplicaciones
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss105.png?raw=true"></p>
 
-
+Podemos examinar las estadísticas de consumo de las colas en la seccion de RUNTIME
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss106.png?raw=true"></p>
