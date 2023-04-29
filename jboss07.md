@@ -80,3 +80,18 @@ Dentro de esta seccion destaca los JMS Queue los cuales son los puntos críticos
 
 Podemos examinar las estadísticas de consumo de las colas en la seccion de RUNTIME
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss106.png?raw=true"></p>
+
+Con el jboss-cli podemos crear colas nuevas
+```
+/subsystem=messaging-activemq/server=default/jms-queue=TestQ/:add(entries=["java:/jboss/exported/jms/queue/TestQ"])
+
+/subsystem=messaging-activemq/server=default/jms-queue=testQueue/:add(entries=["jboss/exported/jms/queue/test"])
+```
+
+También podemos crear nuevos ConnectionFactory
+```
+/subsystem=messaging-activemq/server=default/connection-factory=MyConnectionFactory:add(entries=[java:/MyConnectionFactory],connectors=[in-vm])
+/subsystem=messaging-activemq/server=default/connection-factory=MyConnectionFactory:write-attribute(name=thread-pool-max-size,value=40)
+reload
+```
+
