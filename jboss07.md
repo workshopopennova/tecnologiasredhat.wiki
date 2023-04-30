@@ -199,6 +199,68 @@ Volvemos a verificar la cola
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss110.png?raw=true"></p>
 
 
+<strong><h3>## Subsistema JMX</h3></strong>
+
+Analizamos el subsistema JMX en su servidor jbossX2
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss111.png?raw=true"></p>
+
+Veerificamos que permite el monitoreo remoto
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss112.png?raw=true"></p>
+
+Usando su sistema con entorno grafico anydesk, inicie un terminal y cambiaelo a root
+```
+[student@rhel08 ~]$ su - root
+[root@rhel08 ~]#
+```
+
+Habilitie un nuevo repositorio para instalar paquetes de rhel
+```
+[root@server08 ~]# vi /etc/yum.repos.d/rhel.repo
+[baseos]
+name=baseos
+baseurl=ftp://192.168.100.203/rhel87/BaseOS
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+[appstream]
+name=appstream
+baseurl=ftp://192.168.100.203/rhel87/AppStream
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+```
+
+Instale jdk 1.8 y sus complementos
+```
+[root@rhel08 ~]# yum install -y java-1.8.0-openjdk.x86_64 java-1.8.0-openjdk-devel.x86_64 zip unzip wget
+```
+
+Descarge desde el ftp del salon el instalador de jboss 7.4 y lo descomprimimos
+```
+[root@rhel08 ~]# wget ftp://192.168.100.203/jboss/jboss-eap-7.4.0.zip
+[root@rhel08 ~]# unzip jboss-eap-7.4.0.zip
+```
+
+Ingrese a la carpeta donde esta el script de jconsole
+```
+[root@rhel08 ~]# cd jboss-eap-7.4/bin/
+[root@rhel08 bin]# sh jconsole.sh
+```
+En el entorno grafico se abrira una consola donde seleccionamos la opcion remotta e ingresamos service:jmx:remote+http://<IP del jbossX2>:9990 y las credenciales del jbossX2
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss113.png?raw=true"></p>
+
+La consola monstrara el monitoreo en tiempo real de la plataforma, podemos generar carga en el servidor para visualizar las estadisticas de diferentes aspectos del proceso java del servidor
+<p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss114.png?raw=true"></p>
+
+
+
+
+
+
+
+
+
+
 
 
 
