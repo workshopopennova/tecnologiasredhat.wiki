@@ -26,6 +26,7 @@ JBoss es un servidor de aplicaciones Java EE de código abierto implementado en 
 <br>Incrustable, orientado a arquitectura de servicios.
 <br>Servicios del middleware para cualquier objeto de Java.
 
+
 <h3><strong>Funciones de JBoss EAP</strong></h3>
 
 | Característica | Descripción |
@@ -36,6 +37,22 @@ JBoss es un servidor de aplicaciones Java EE de código abierto implementado en 
 | Distribución de directorio simplificada | El directorio de módulos contiene todos los módulos del servidor de aplicaciones. Los directorios de dominio y autónomo contienen los artefactos y archivos de configuración para implementaciones de dominio y autónomas respectivamente. |
 | Mecanismo modular de carga de clases | Los módulos se cargan y se descargan a pedido. Esto mejora el rendimiento, otorga beneficios para la seguridad y reduce los tiempos de inicio e reinicio. |
 | Gestión optimizada de fuentes de datos | Los controladores de la base de datos se implementan como otros servicios. Asimismo, las fuentes de datos se crean y se gestionan mediante la consola de administración y la CLI de administración. |
+
+
+<h3><strong>Subsistemas</strong></h3>
+
+Muchas de las API y capacidades expuestas a aplicaciones implementadas en JBoss EAP se organizan en subsistemas. Estos subsistemas pueden ser configurados por administradores para proporcionar un comportamiento diferente, según la meta de la aplicación. Por ejemplo, si una aplicación requiere una base de datos, se puede configurar una fuente de datos en el subsistema datasources a la que puede acceder la aplicación después de ser implementada en ese servidor o dominio JBoss EAP.
+
+
+<h3><strong>Alta disponibilidad</strong></h3>
+
+La alta disponibilidad (HA) en JBoss EAP se refiere a varias instancias de JBoss EAP que trabajan a la par para proporcionar aplicaciones más resistentes a fluctuaciones en el tráfico, la carga del servidor y la falla del servidor. HA incorpora conceptos como escalabilidad, balanceo de carga y tolerancia a fallas.
+
+
+<h3><strong>Modos operativos</strong></h3>
+
+Además de ofrecer funcionalidad y API a sus aplicaciones, JBoss EAP tiene capacidades de administración potentes. Estas capacidades de administración difieren según el modo operativo que se usa para iniciar JBoss EAP. JBoss EAP ofrece un modo operativo de servidor autónomo para gestionar instancias discretas y un modo operativo de servidor administrado para gestionar grupos de instancias desde un único punto de control.
+
 
 
 
