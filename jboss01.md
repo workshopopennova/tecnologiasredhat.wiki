@@ -67,6 +67,59 @@ En este ejemplo se ilustra una configuración más compleja que implica tres ins
 Todas las solicitudes entrantes destinadas a la aplicación, el servicio web o EJB son recibidas en primer lugar por el balanceador de carga o el servidor web. En función del algoritmo de balanceo de carga configurado y la información provista por cada instancia de JBoss EAP, el servidor web o el balanceador de carga dirige esa solicitud a la instancia de JBoss EAP adecuada. La instancia de JBoss EAP maneja las solicitudes a través del subsistema undertow y dirige estas solicitudes a la aplicación adecuada. Las aplicaciones usan las API expuestas por JBoss EAP para conectarse a la base de datos y el servidor Kerberos, y llevar a cabo su lógica empresarial implementada. Después de finalizar, las aplicaciones envían una respuesta al solicitante a través del subsistema undertow. Toda información no persistida, como, por ejemplo, la información de la sesión, se propaga entre las instancias de JBoss EAP a través del subsistema infinispan.
 
 
+<h3><strong>¿Qué es el modelo de suscripciones de Red Hat?</strong></h3>
+
+El modelo de suscripciones de Red Hat está en vigencia desde hace más de 20 años, y se tienen en cuenta los comentarios de los clientes a la hora de actualizarlas. La suscripción a Red Hat permite que los clientes descarguen el software empresarial probado y certificado de Red Hat. Además, proporciona orientación, estabilidad y seguridad para que implemente con confianza estos productos, incluso en los entornos más importantes.
+
+Una suscripción activa de Red Hat le permite acceder a nuestros sistemas de software en cualquier momento, incluso cuando encuentran en la etapa de desarrollo. Solo necesita mantener una suscripción activa por cada recurso que utiliza los sistemas de software de Red Hat, lo cual le permitirá aprovechar al máximo nuestras ofertas.
+
+
+<h3><strong>¿Cuáles son los aspectos de las suscripciones de Red Hat que marcan la diferencia?</strong></h3>
+
+Las suscripciones de Red Hat le ofrecen códigos listos para la producción, gestión del ciclo de vida, interoperabilidad de los sistemas de software y acceso a especialistas y herramientas, para que avance su empresa. Además, le ofrecen:
+
+<br>Tecnologías de open source estables, lo suficientemente organizadas y optimizadas para utilizarlas en las empresas
+<br>Un asesor de confianza responsable que le brindará seguridad
+<br>El conocimiento de las comunidades open source y la posibilidad de influir en ellas, para generar innovaciones y desarrollar aplicaciones
+<br>Acceso al servicio de asistencia técnica, la documentación y las herramientas
+<br>Flexibilidad para trabajar en sus proyectos, con soluciones compatibles que no dependen de ningún proveedor, además de ciclos de vida más largos
+<br>Trabajo en conjunto con Red Hat, desde la prueba de la viabilidad de los conceptos (POC) hasta la implementación, y mucho más
+<br>Acceso a un amplio ecosistema de partners
+
+
+<h3><strong>¿Qué incluyen las suscripciones?</strong></h3>
+
+Las suscripciones activas de Red Hat le proporcionan todo lo necesario para que ejecute sus sistemas de manera confiable y segura, incluso los que son cruciales para la empresa. Es mucho más que un software: brinda acceso a una comunidad de expertos, recursos para adquirir conocimientos, actualizaciones de seguridad y herramientas de asistencia
+
+<br><strong>Distribución continua</strong>
+<br>Parches
+<br>Corrección de errores
+<br>Actualizaciones
+<br>Mejoras
+<br><strong>Asistencia técnica</strong>
+<br>Disponibilidad permanente
+<br>Cantidad ilimitada de incidentes
+<br>Enrutamiento basado en especializaciones
+<br>Responsabilidad por los casos que involucran productos de otros proveedores
+<br>Múltiples canales
+<br><strong>Compromisos</strong>
+<br>Certificaciones de hardware
+<br>Certificaciones de software
+<br>Certificaciones de proveedores de nube
+<br>Garantía del software
+<br><strong>Experiencia</strong>
+<br>Red Hat Product Security
+<br>Portal de clientes de Red Hat
+<br>Base de conocimientos
+<br>Laboratorios del Portal de clientes
+<br>Planes de estudios de las capacitaciones
+
+
+<h3><strong>¿Cómo acceden los clientes a los beneficios de las suscripciones?</strong></h3>
+
+El galardonado Portal de clientes de Red Hat le permite aprovechar al máximo los beneficios de las suscripciones. Desde allí, puede gestionarlas; descargar soluciones y productos específicos para su entorno, y obtener más información sobre ellos; comunicarse con los partners y la comunidad de Red Hat, y buscar contenido técnico para aprovechar al máximo nuestras soluciones.
+
+
 
 
 
