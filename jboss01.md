@@ -18,7 +18,7 @@ Teoria de los productos JBoss
 
 JBoss es un servidor de aplicaciones Java EE de código abierto implementado en Java puro.  Al estar basado en Java, JBoss puede ser utilizado en cualquier sistema operativo, para así estar disponible la máquina virtual de Java.  JBoss implementa todo el estándar JEE.  El  «JBoss Enterprise Application Platform» es el primer servidor de aplicaciones de código abierto, preparado para la producción y certificado JEE 6.0, disponible en el mercado, ofreciendo una plataforma de alto rendimiento para aplicaciones de e-business.
 
-Las características destacadas de JBoss incluyen :
+<h3><strong>Las características destacadas de JBoss incluyen :</strong></h3>
 
 <br>Producto de licencia de código abierto sin coste adicional.
 <br>Cumple todos los estándares.
@@ -26,7 +26,7 @@ Las características destacadas de JBoss incluyen :
 <br>Incrustable, orientado a arquitectura de servicios.
 <br>Servicios del middleware para cualquier objeto de Java.
 
-Funciones de JBoss EAP
+<h3><strong>Funciones de JBoss EAP</strong></h3>
 
 | Característica | Descripción |
 | --- | --- |
