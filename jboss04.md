@@ -1041,6 +1041,7 @@ Puedes volver a usar los comandos de jboss-cli para validar su nueva configuraci
 <br>- Cree un logging profile llamado test-profile y valide su funcionamiento con el app indicada en el capitulo
 <br>Implemente el datasource necesario para la base de datos postgresql llamada dvdrental con el app de prueba testDS.war
 <br>Implemente el datasource necesario para la base de datos mysql llamada alumnos con el app de prueba mysqlDS.war ademas deberia customizar los parametros
+
 ```
 <br>   Respecto al pool:
 <br>   -   Tamaño incial: 50
