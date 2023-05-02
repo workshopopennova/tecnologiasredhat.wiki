@@ -122,4 +122,4 @@ El galardonado Portal de clientes de Red Hat le permite aprovechar al máximo lo
 <p align="center"><img src="https://raw.githubusercontent.com/workshopopennova/tecnologiasredhat/master/jboss_images/jboss145.png">
 
 
-<p><br><a href="idm">volver</a></p>
+<p><br><a href="jboss">volver</a></p>
