@@ -1039,12 +1039,24 @@ Puedes volver a usar los comandos de jboss-cli para validar su nueva configuraci
 <br>- Respalde su plataforma
 <br>- Habilite el subsistema logging para contar con un nuevo log que monitoree su sistema en modo DEBUG
 <br>- Cree un logging profile llamado test-profile y valide su funcionamiento con el app indicada en el capitulo
-<br>- Cree un datasource compatible con postgres acorde a las indicaciones del capitulo, valide con el app indicada
-<br>- Cree un datasource compatible con mysql/mariadb con opciones avanzadas acorde a las indicaciones del capitulo, valide con el app indicada
+<br>Implemente el datasource necesario para la base de datos postgresql llamada dvdrental con el app de prueba testDS.war
+<br>Implemente el datasource necesario para la base de datos mysql llamada alumnos con el app de prueba mysqlDS.war ademas deberia customizar los parametros
+<br>   Respecto al pool:
+<br>   -   Tamaño incial: 50
+<br>   -   Tamaño minimo: 50
+<br>   -   Tamaño maximo: 250
+<br>   Respecto a la validacion:
+<br>   -   Query de validacion: select 1
+<br>   -   Validacion por coincidencia: true
+<br>   -   Validacion en segundo plano: true
+<br>   -   Frecuencia de validacion en segundo plano: 15000
+<br>   Respecto a statements
+<br>   -   Share Prepared Statements: true
+<br>   -   Prepared Statements Cache Size: 30
 <br>- Active el subsistema mail para que envie correos a su servidor jbossX2 acorde a las indicaciones del capitulo, valide con el app indicada
 <br>- Modifique el app de inicio default del subsistema web/undertown a la app hola.war disponible en el ftp del salon
 <br>- Tenga los listeners de http, https y ajp disponible en su server-default ademas que en los 3 casos se permita hasta 500 conexiones,
 <br>
 
 
-<p><br><a href="idm">volver</a></p>
+<p><br><a href="jboss">volver</a></p>
