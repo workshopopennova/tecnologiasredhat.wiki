@@ -1055,6 +1055,7 @@ Puedes volver a usar los comandos de jboss-cli para validar su nueva configuraci
 <br>   -   Share Prepared Statements: true
 <br>   -   Prepared Statements Cache Size: 30
 ```
+
 <br>- Active el subsistema mail para que envie correos a su servidor jbossX2 acorde a las indicaciones del capitulo, valide con el app indicada
 <br>- Modifique el app de inicio default del subsistema web/undertown a la app hola.war disponible en el ftp del salon
 <br>- Tenga los listeners de http, https y ajp disponible en su server-default ademas que en los 3 casos se permita hasta 500 conexiones,
