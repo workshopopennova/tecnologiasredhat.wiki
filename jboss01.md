@@ -119,12 +119,7 @@ Las suscripciones activas de Red Hat le proporcionan todo lo necesario para que 
 
 El galardonado Portal de clientes de Red Hat le permite aprovechar al máximo los beneficios de las suscripciones. Desde allí, puede gestionarlas; descargar soluciones y productos específicos para su entorno, y obtener más información sobre ellos; comunicarse con los partners y la comunidad de Red Hat, y buscar contenido técnico para aprovechar al máximo nuestras soluciones.
 
-
-
-
-
-
-
+<p align="center"><img src="https://raw.githubusercontent.com/workshopopennova/tecnologiasredhat/master/jboss_images/jboss145.png">
 
 
 <p><br><a href="idm">volver</a></p>
