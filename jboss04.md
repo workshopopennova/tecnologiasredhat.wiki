@@ -1039,8 +1039,8 @@ Puedes volver a usar los comandos de jboss-cli para validar su nueva configuraci
 <br>- Respalde su plataforma
 <br>- Habilite el subsistema logging para contar con un nuevo log que monitoree su sistema en modo DEBUG
 <br>- Cree un logging profile llamado test-profile y valide su funcionamiento con el app indicada en el capitulo
-<br>Implemente el datasource necesario para la base de datos postgresql llamada dvdrental con el app de prueba testDS.war
-<br>Implemente el datasource necesario para la base de datos mysql llamada alumnos con el app de prueba mysqlDS.war ademas deberia customizar los parametros
+<br>- Implemente el datasource necesario para la base de datos postgresql llamada dvdrental con el app de prueba testDS.war
+<br>- Implemente el datasource necesario para la base de datos mysql llamada alumnos con el app de prueba mysqlDS.war ademas deberia customizar los parametros
 
 ```
    Respecto al pool:
