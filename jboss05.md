@@ -407,6 +407,15 @@ Password: Passw0rd$
 Al igual del IDM, podemos crear los RBAC con el usuario admin y jbossX para complementar la integracion
 
 
+<h3><strong>Laboratorio</strong></h3>
+<br>- Cree un usuario personal con el rol de superusuario
+<br>- Cree otro usuario personal con el rol de auditor
+<br>- Integre su servidor jboss con la plataforma de IDM
+<br>- Integre su servidor jboss con la plataforma de AD
+
+<p><br><a href="jboss">volver</a></p>
+
+
 
 
 
