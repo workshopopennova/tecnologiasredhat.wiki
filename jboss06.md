@@ -153,8 +153,7 @@ En caso ingresemos un usuario que no existe o una contraseña incorrecta veremos
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss100.png?raw=true"></p>
 
 
-<h3><strong>Laboratorio<
-/strong></h3>
+<h3><strong>Laboratorio</strong></h3>
 <br>- Habilite el subsistema security para el acceso seguro de su aplicacion web-1.0-SNAPSHOT.war con autenticacion de base de datos
 
 
