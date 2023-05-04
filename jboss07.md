@@ -252,6 +252,12 @@ En el entorno grafico se abrira una consola donde seleccionamos la opcion remott
 La consola monstrara el monitoreo en tiempo real de la plataforma, podemos generar carga en el servidor para visualizar las estadisticas de diferentes aspectos del proceso java del servidor
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/jboss_images/jboss114.png?raw=true"></p>
 
+<h3><strong>Laboratorio</strong></h3>
+<br>- Acorde a lo aprendido en la demostracion, habilite y configure el subsistema de Messaging con la aplicacion disponible para su validacion
+<br>- Valide el subsistema JMX con la aplicacion jconsole desde su equipo anydesk
+
+
+<p><br><a href="jboss">volver</a></p>
 
 
 
